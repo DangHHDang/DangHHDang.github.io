@@ -35,6 +35,15 @@
             icon: ROOT + 'icons/encore-flash.png',
             color: '#ffc21a',
             newUntil: '2027-01-12'
+        },
+        {
+            id: 'lich-viet',
+            name: 'Lịch Việt',
+            desc: 'Lịch âm dương Việt Nam. Ngày lễ có hình theo dịp, giỗ và rằm lặp theo âm lịch, nhắc qua Hub.',
+            url: ROOT + 'lich-viet/',
+            icon: ROOT + 'icons/lich-viet.png',
+            color: '#e5483b',
+            newUntil: '2027-01-12'
         }
     ];
 
