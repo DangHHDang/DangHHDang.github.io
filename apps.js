@@ -10,7 +10,8 @@
  *
  * data-current hides the page's own app; leave it empty to list every app. The link inside stays as it is
  * when scripts are off or this file cannot load. To add an app, add one entry below: every page picks it up.
- * newUntil (YYYY-MM-DD) shows a "Mới" badge until that day. On an app's page the cards end with a link back to
+ * newUntil (YYYY-MM-DD) shows a "Mới" badge until that day. color is the app's own accent; data-style="large"
+ * (the family page) draws bigger cards in it. On an app's page the cards end with a link back to
  * the family page, so every app page leads home without editing it.
  *
  * Plain ES5 and string building only: the BlackBerry 10 browser is old.
@@ -23,7 +24,8 @@
             name: 'Encore Music',
             desc: 'Trình phát nhạc cho BlackBerry 10. Bộ chỉnh âm 10 dải, lời bài hát, playlist.',
             url: ROOT + 'encore-music/',
-            icon: ROOT + 'icons/encore-music.png'
+            icon: ROOT + 'icons/encore-music.png',
+            color: '#2bd9a0'
         },
         {
             id: 'encore-flash',
@@ -31,6 +33,7 @@
             desc: 'Nháy đèn flash khi có cuộc gọi và tin nhắn, kể cả khi màn hình tắt.',
             url: ROOT + 'encore-flash/',
             icon: ROOT + 'icons/encore-flash.png',
+            color: '#ffc21a',
             newUntil: '2027-01-12'
         }
     ];
@@ -44,6 +47,13 @@
         '.ef-new{display:inline-block;margin-left:6px;padding:1px 8px;background:#ffc21a;color:#1a1400;' +
         'border-radius:10px;font-size:11px;font-weight:bold;vertical-align:middle}' +
         '.ef-all{margin:6px 0 0;font-family:sans-serif;font-size:14px}' +
+        '.ef-large{margin:14px 0;padding:18px 16px 16px;border-radius:20px;border-top:3px solid #2e333d;' +
+        'background:#161920}' +
+        '.ef-large img{width:72px;height:72px;margin-right:14px;border-radius:16px}' +
+        '.ef-large b{font-size:19px;line-height:1.3}' +
+        '.ef-large .ef-desc{font-size:14px;margin-top:4px}' +
+        '.ef-go{display:block;clear:both;margin-top:14px;padding:11px 0 0;border-top:1px solid #262a33;' +
+        'font-size:14px;font-weight:bold}' +
         '.ef-all a{color:#ffc21a;text-decoration:none}';
 
     function esc(s) {
@@ -56,11 +66,15 @@
         return new Date() < new Date(+p[0], +p[1] - 1, +p[2]);
     }
 
-    function card(app) {
-        return '<a class="ef-app" href="' + esc(app.url) + '">' +
+    function card(app, large) {
+        var color = app.color || '#ffc21a';
+        return '<a class="ef-app' + (large ? ' ef-large' : '') + '" href="' + esc(app.url) + '"' +
+            (large ? ' style="border-top-color:' + esc(color) + '"' : '') + '>' +
             '<img src="' + esc(app.icon) + '" alt="">' +
             '<b>' + esc(app.name) + '</b>' + (isNew(app) ? '<span class="ef-new">Mới</span>' : '') +
-            '<span class="ef-desc">' + esc(app.desc) + '</span></a>';
+            '<span class="ef-desc">' + esc(app.desc) + '</span>' +
+            (large ? '<span class="ef-go" style="color:' + esc(color) + '">Xem chi tiết và tải về &rsaquo;</span>' : '') +
+            '</a>';
     }
 
     function addStyle() {
@@ -77,9 +91,10 @@
         var box = document.getElementById('encore-family');
         if (!box) return;
         var current = box.getAttribute('data-current') || '';
+        var large = box.getAttribute('data-style') === 'large';
         var html = '';
         for (var i = 0; i < APPS.length; i++) {
-            if (APPS[i].id !== current) html += card(APPS[i]);
+            if (APPS[i].id !== current) html += card(APPS[i], large);
         }
         if (!html) return; // nothing else to show: keep the page's own fallback
         if (current) html += '<p class="ef-all"><a href="' + ROOT + '">Xem tất cả app cùng họ Encore &rsaquo;</a></p>';
