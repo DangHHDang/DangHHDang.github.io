@@ -10,7 +10,8 @@
  *
  * data-current hides the page's own app; leave it empty to list every app. The link inside stays as it is
  * when scripts are off or this file cannot load. To add an app, add one entry below: every page picks it up.
- * newUntil (YYYY-MM-DD) shows a "Mới" badge until that day.
+ * newUntil (YYYY-MM-DD) shows a "Mới" badge until that day. On an app's page the cards end with a link back to
+ * the family page, so every app page leads home without editing it.
  *
  * Plain ES5 and string building only: the BlackBerry 10 browser is old.
  */
@@ -41,7 +42,9 @@
         '.ef-app b{font-size:16px}' +
         '.ef-desc{display:block;margin-top:2px;color:#98a0ac;font-size:14px}' +
         '.ef-new{display:inline-block;margin-left:6px;padding:1px 8px;background:#ffc21a;color:#1a1400;' +
-        'border-radius:10px;font-size:11px;font-weight:bold;vertical-align:middle}';
+        'border-radius:10px;font-size:11px;font-weight:bold;vertical-align:middle}' +
+        '.ef-all{margin:6px 0 0;font-family:sans-serif;font-size:14px}' +
+        '.ef-all a{color:#ffc21a;text-decoration:none}';
 
     function esc(s) {
         return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
@@ -79,6 +82,7 @@
             if (APPS[i].id !== current) html += card(APPS[i]);
         }
         if (!html) return; // nothing else to show: keep the page's own fallback
+        if (current) html += '<p class="ef-all"><a href="' + ROOT + '">Xem tất cả app cùng họ Encore &rsaquo;</a></p>';
         addStyle();
         box.innerHTML = html;
     }
