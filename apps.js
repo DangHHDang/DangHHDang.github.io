@@ -44,6 +44,15 @@
             icon: ROOT + 'icons/lich-viet.png',
             color: '#e5483b',
             newUntil: '2027-01-12'
+        },
+        {
+            id: 'b-clock',
+            name: 'BClock',
+            desc: 'Đổi font, màu và mặt cho app Đồng hồ của BB10; tự tạo mặt từ một ảnh. Cần máy đã root.',
+            url: ROOT + 'b-clock/',
+            icon: ROOT + 'icons/b-clock.png',
+            color: '#7fd86a',
+            newUntil: '2027-01-14'
         }
     ];
 

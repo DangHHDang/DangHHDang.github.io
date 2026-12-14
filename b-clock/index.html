@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BClock cho BlackBerry 10 · Hướng dẫn sử dụng</title>
+<meta name="description" content="Đổi font, màu và mặt đồng hồ của app Đồng hồ trên BlackBerry 10 đã root. Tự tạo mặt đồng hồ từ một ảnh. Lời nhắn trên màn hình khoá.">
+<!-- The look is shared by every app page (app-page.css); this page sets its accent, BClock's green, and a few
+     blocks of its own: the gallery tiles, the picture frames and the file table. -->
+<link rel="alternate" hreflang="vi" href="https://danghhdang.github.io/b-clock/">
+<link rel="alternate" hreflang="en" href="https://danghhdang.github.io/b-clock/en.html">
+<link rel="stylesheet" href="https://danghhdang.github.io/app-page.css">
+<style>
+.hero { background: #12151b;
+        background: -webkit-radial-gradient(50% 0%, circle, rgba(127, 216, 106, 0.24), rgba(18, 21, 27, 0) 65%), #12151b;
+        background: radial-gradient(circle at 50% 0%, rgba(127, 216, 106, 0.24), rgba(18, 21, 27, 0) 65%), #12151b; }
+.btn { background: #7fd86a; color: #0c1a08; }
+a, .steps li:before { color: #7fd86a; }
+.feat li:before { background: #7fd86a; }
+
+.toc { margin: 0; padding: 0; list-style: none; }
+.toc li { display: inline-block; margin: 0 4px 6px 0; }
+.toc a { display: inline-block; padding: 5px 11px; border-radius: 14px; background: #161920; color: #c9ced6;
+         font-size: 13px; text-decoration: none; }
+.shot { display: block; width: 100%; max-width: 520px; margin: 10px auto 4px; border-radius: 14px; }
+.cap { color: #8c93a3; font-size: 12px; text-align: center; margin: 0 0 6px; }
+.tiles { text-align: center; margin: 8px -4px 0; }
+.tile { display: inline-block; width: 30%; max-width: 150px; margin: 0 1% 10px; vertical-align: top;
+        color: #98a0ac; font-size: 12px; line-height: 1.3; }
+.tile img { display: block; width: 100%; margin-bottom: 4px; }
+.files { width: 100%; border-collapse: collapse; font-size: 14px; }
+.files td { padding: 8px 6px; border-bottom: 1px solid #232731; color: #98a0ac; vertical-align: top; }
+.files td.f { color: #f2f3f5; font-family: monospace; font-size: 13px; white-space: nowrap; }
+.files td.r { color: #7fd86a; font-size: 12px; white-space: nowrap; text-align: right; }
+.k { display: inline-block; padding: 0 6px; border-radius: 6px; background: #232731; color: #f2f3f5; font-size: 13px; }
+h3 { font-size: 16px; font-weight: bold; margin: 18px 0 4px; color: #f2f3f5; }
+/* language switch in the top bar: VI | EN, the current one lit */
+.lang { float: right; margin: 3px 0 0 12px; border: 1px solid #262a33; border-radius: 16px; background: #13161c;
+        font-size: 12px; font-weight: bold; overflow: hidden; }
+.lang a, .lang span { float: left; padding: 4px 10px; color: #8c93a3; text-decoration: none; }
+.lang span { background: #7fd86a; color: #0c1a08; }
+/* AI prompts: copyable blocks, [SLOTS] to fill in highlighted */
+.pbox { position: relative; margin: 8px 0 10px; }
+.prompt { margin: 0; padding: 34px 12px 12px; border: 1px solid #262a33; border-radius: 12px; background: #0f1217;
+          color: #d6dae0; font-family: monospace; font-size: 12px; line-height: 1.5; white-space: pre-wrap;
+          word-wrap: break-word; }
+.ph { color: #ffd479; background: rgba(255, 212, 121, 0.1); border-radius: 3px; }
+.copy { position: absolute; top: 6px; right: 6px; padding: 3px 12px; border: 0; border-radius: 12px;
+        background: #7fd86a; color: #0c1a08; font-size: 12px; font-weight: bold; }
+.slots { margin: 0; padding: 0 0 0 18px; color: #98a0ac; font-size: 14px; }
+.slots li { margin: 0 0 6px; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="bar">
+    <a class="fam" href="https://danghhdang.github.io/"><span class="dots"><i class="d1"></i><i class="d2"></i><i class="d3"></i></span>Họ Encore</a>
+    <div class="lang"><span>VI</span><a href="en.html" hreflang="en" lang="en">EN</a></div>
+  </div>
+
+  <div class="hero">
+    <img class="appicon" src="icon.png" alt="">
+    <h1>BClock</h1>
+    <p class="lead">Đổi font, màu và mặt đồng hồ cho app Đồng hồ có sẵn của BlackBerry 10</p>
+    <div class="pills"><span class="pill">Phiên bản 1.0.41</span><span class="pill">3,2 MB</span><span class="pill">Tiếng Việt · English</span><span class="pill">Miễn phí</span></div>
+    <a class="btn" href="BClock-1.0.41.bar">Tải về (.bar)</a>
+    <p class="req">BB10 10.3, máy đã root bằng AutoRoot &middot; đã thử trên BlackBerry Classic (Q20)</p>
+  </div>
+
+  <h2>MỤC LỤC</h2>
+  <ul class="toc">
+    <li><a href="#cai">Cài đặt</a></li>
+    <li><a href="#bat-dau">Bắt đầu</a></li>
+    <li><a href="#so">Đồng hồ số</a></li>
+    <li><a href="#kim">Đồng hồ kim</a></li>
+    <li><a href="#tu-tao">Tự tạo mặt</a></li>
+    <li><a href="#ai">Prompt AI</a></li>
+    <li><a href="#khoa">Lời nhắn khoá</a></li>
+    <li><a href="#goc">Trả về gốc</a></li>
+    <li><a href="#hoi">Hỏi đáp</a></li>
+  </ul>
+
+  <h2>BCLOCK LÀM ĐƯỢC GÌ</h2>
+  <ul class="feat">
+    <li><b>Đồng hồ số</b>Chọn font và màu chữ số cho mặt ban ngày và mặt ban đêm.</li>
+    <li><b>Đồng hồ kim</b>Chọn mặt có sẵn trong bộ sưu tập, hoặc tự tạo mặt chỉ từ một ảnh: app tự thêm kim.</li>
+    <li><b>Lời nhắn trên màn hình khoá</b>Hai dòng chữ dưới đồng hồ, có thể tự đổi sang một câu mới mỗi ngày.</li>
+    <li><b>Trả về gốc bất cứ lúc nào</b>File gốc của app Đồng hồ luôn được giữ lại.</li>
+  </ul>
+
+  <h2 id="cai">CÀI ĐẶT</h2>
+  <ol class="steps">
+    <li>Máy cần được <b>root bằng AutoRoot</b>. BClock ghi vào app Đồng hồ bằng quyền root (công cụ <span class="k">/base/bin/u_root</span> của AutoRoot). </li>
+    <li>Tải file <b>BClock-1.0.41.bar</b> bằng nút ở trên.</li>
+    <li>Cài file đó bằng một trong hai cách:<br>
+      <b>Ngay trên điện thoại</b>: dùng app <a href="https://bberrylife.github.io/Pages/Bar-Installer.html">Bar Installer</a> (của tác giả Aleksandr, hướng dẫn trên trang BBerryLife). App này cũng cần máy đã root. Mở Bar Installer, chọn file <b>BClock-1.0.41.bar</b>, bấm <b>Install</b>.<br>
+      <b>Từ máy tính</b>: bật <b>Development Mode</b> trên máy (Cài đặt (Settings) &rarr; Security and Privacy &rarr; Development Mode), rồi cài bằng một công cụ cài file .bar trên máy tính, qua cáp USB.</li>
+    <li>Mở <b>BClock</b> trên màn hình chính.</li>
+  </ol>
+
+  <h2 id="bat-dau">BẮT ĐẦU</h2>
+  <p class="soft">BClock không thay app Đồng hồ: nó sửa giao diện của chính app Đồng hồ có sẵn trên máy. Cách làm luôn gồm 3 bước:</p>
+  <ol class="steps">
+    <li>Mở thanh bên: bấm nút ở góc dưới bên trái, hoặc vuốt từ mép trái sang phải. Chọn mặt muốn đổi: <b>Số · ban ngày</b>, <b>Số · ban đêm</b>, <b>Kim · ban ngày</b> hoặc <b>Kim · ban đêm</b>.</li>
+    <li>Chọn font, màu hoặc mặt đồng hồ. Ảnh xem trước đổi ngay.</li>
+    <li>Bấm <b>Áp dụng</b> ở thanh dưới. BClock ghi cả 4 mặt vào app Đồng hồ cùng lúc và đóng app Đồng hồ. Mở lại app Đồng hồ để xem.</li>
+  </ol>
+  <div class="note"><b>Ban ngày và ban đêm là gì?</b> Mặt ban ngày là đồng hồ bạn thấy khi mở app Đồng hồ. Mặt ban đêm là đồng hồ ở chế độ ban đêm (khi máy để đầu giường, nền đen). Mỗi kiểu đồng hồ (số và kim) có cả hai mặt này.</div>
+
+  <h2 id="so">ĐỒNG HỒ SỐ</h2>
+  <img class="shot" src="img/digital.png" alt="Đồng hồ số với font LED 7 đoạn màu xanh ngọc">
+  <p class="cap">Font LED 7 đoạn, màu Xanh ngọc</p>
+  <div class="box">
+    <p><b>Font</b>: hơn 40 font, gồm font có sẵn trong máy và font đi kèm app (LED 7 đoạn, Roboto, Inter, Be Vietnam Pro, Noto Sans…). <b>Gốc của BlackBerry</b> là font ban đầu.</p>
+    <p><b>Màu số</b>: bấm một chấm màu. Chấm có chữ <b>G</b> là màu gốc của mặt đó.</p>
+    <p>Ảnh xem trước nằm cố định ở trên cùng, danh sách font và màu cuộn được bên dưới.</p>
+  </div>
+
+  <h2 id="kim">ĐỒNG HỒ KIM</h2>
+  <h3>Bộ sưu tập mặt</h3>
+  <p class="soft">Bấm một mặt để chọn. Viền xanh đánh dấu mặt đang chọn. <b>Mặc định</b> là mặt gốc của BlackBerry. Mỗi mặt dùng được cho cả ban ngày lẫn ban đêm.</p>
+  <div class="tiles">
+    <div class="tile"><img src="img/ocean.png" alt="">Xanh đại dương</div>
+    <div class="tile"><img src="img/cream.png" alt="">Kem cổ điển</div>
+    <div class="tile"><img src="img/minimal_white.png" alt="">Trắng tối giản</div>
+    <div class="tile"><img src="img/graphite.png" alt="">Than chì thể thao</div>
+    <div class="tile"><img src="img/sunset.png" alt="">Hoàng hôn</div>
+    <div class="tile"><img src="img/stripe_orange.png" alt="">Sọc cam · có mặt ngủ</div>
+    <div class="tile"><img src="img/amber_night.png" alt="">Đêm hổ phách</div>
+    <div class="tile"><img src="img/green_night.png" alt="">Đêm lục dạ quang</div>
+    <div class="tile"><img src="img/roman_night.png" alt="">Đêm La Mã</div>
+  </div>
+
+  <h3>Ban đêm: lúc thức và khi máy ngủ</h3>
+  <img class="shot" src="img/night.png" alt="Mặt Sọc cam lúc thức và khi máy ngủ">
+  <p class="cap">Mặt Sọc cam: bên trái lúc thức, bên phải khi máy ngủ</p>
+  <p class="soft">Sau một lúc không dùng, máy ngủ và app Đồng hồ chuyển sang mặt tối hơn. Mặt bình thường được làm tối đi một nửa. Mặt nào có <b>mặt ngủ</b> riêng (như Sọc cam) thì hiện mặt ngủ đó, kim vẫn sáng và không có kim giây. Gói .zip tự tạo còn có thể kèm <b>kim riêng khi ngủ</b> (xem <a href="#tu-tao">Tự tạo mặt</a>).</p>
+
+  <h3>Font và màu trên mặt kim</h3>
+  <div class="box">
+    <p><b>Font</b>: chọn một font thì app vẽ số lên mặt đồng hồ bằng font đó. Để <b>Gốc của BlackBerry</b> thì mặt giữ nguyên như ảnh.</p>
+    <p><b>Màu</b>: tô màu ngày tháng và AM/PM bên dưới đồng hồ, và cả các chữ số nếu bạn đã chọn font.</p>
+  </div>
+
+  <h3>Thay từng ảnh</h3>
+  <p class="soft">Ở mục <b>Thay từng ảnh</b>, bấm ô <b>Mặt</b>, <b>Kim giờ</b>, <b>Kim phút</b>, <b>Kim giây</b> (và <b>Khi ngủ</b> ở mặt ban đêm) để thay riêng ảnh đó. Muốn giữ mặt vừa ghép, bấm <b>Lưu vào bộ sưu tập</b>.</p>
+
+  <h3>Xoá mặt</h3>
+  <p class="soft">Chọn một mặt bạn đã thêm, rồi bấm <b>Xoá mặt này khỏi bộ sưu tập</b>. Mặt có sẵn của app không xoá được. Bộ sưu tập giữ được tối đa <b>6 mặt của bạn</b>.</p>
+
+  <h2 id="tu-tao">TỰ TẠO MẶT ĐỒNG HỒ</h2>
+  <h3>Cách đơn giản nhất: một ảnh</h3>
+  <ol class="steps">
+    <li>Chuẩn bị một ảnh mặt đồng hồ <b>hình vuông</b>, mặt nằm giữa, không cần kim. Chép ảnh vào máy.</li>
+    <li>Trong BClock, mở <b>Kim · ban ngày</b> hoặc <b>Kim · ban đêm</b>, bấm ô <b>+ Thêm mặt</b> và chọn ảnh.</li>
+    <li>App tự thêm kim: <b>kim sáng</b> cho mặt tối, <b>kim tối</b> cho mặt sáng. Mặt mới vào bộ sưu tập và được chọn luôn. Bấm <b>Áp dụng</b>.</li>
+  </ol>
+
+  <h3 id="ai">Tạo ảnh mặt bằng AI</h3>
+  <p class="soft">Chưa có ảnh? Dán một trong các câu lệnh (prompt) dưới đây vào công cụ tạo ảnh AI như ChatGPT, Gemini, Copilot hoặc Midjourney. Thay các chỗ <span class="ph">[IN HOA]</span> bằng ý của bạn, viết tiếng Anh cho kết quả tốt nhất. Các prompt đã ghi sẵn những gì app cần: ảnh vuông, mặt nằm giữa, không có kim, nền ngoài mặt trong suốt hoặc đen.</p>
+  <p class="soft"><b>1. Mặt ban ngày</b></p>
+    <div class="pbox"><button class="copy" data-done="Đã chép" type="button" onclick="copyPrompt('p_day', this)">Chép</button><pre class="prompt" id="p_day">Flat, front-facing analog watch dial, seen straight from above. A perfect circle centred in a square 1:1 image, filling 95% of the width.
+Style: <span class="ph">[STYLE]</span>.
+Main colours: <span class="ph">[COLOURS]</span>.
+Hour markers: <span class="ph">[MARKERS]</span>.
+Details: <span class="ph">[DETAILS]</span>.
+No hands, no watch case, no bezel, no strap, no logo or text, no shadow, no reflection, no perspective. The centre of the dial is exactly the centre of the image. Background outside the dial: transparent, or pure black #000000 if transparency is not possible. High resolution, at least 1024 x 1024 px.</pre></div>
+  <p class="soft"><b>2. Mặt ban đêm</b> (tối, chỉ vạch giờ phát sáng nhẹ)</p>
+    <div class="pbox"><button class="copy" data-done="Đã chép" type="button" onclick="copyPrompt('p_night', this)">Chép</button><pre class="prompt" id="p_night">Flat, front-facing analog watch dial for a bedside clock on a black screen at night, seen straight from above. A perfect circle centred in a square 1:1 image, filling 95% of the width.
+Style: <span class="ph">[STYLE]</span>.
+Mostly very dark; only the hour markers glow softly in <span class="ph">[GLOW COLOUR]</span>.
+Hour markers: <span class="ph">[MARKERS]</span>.
+Details: <span class="ph">[DETAILS]</span>.
+No large bright areas. No hands, no watch case, no bezel, no strap, no logo or text, no shadow, no reflection, no perspective. The centre of the dial is exactly the centre of the image. Background outside the dial: pure black #000000. High resolution, at least 1024 x 1024 px.</pre></div>
+  <p class="soft"><b>3. Mặt khi máy ngủ</b> <span class="k">ngu.png</span>: gửi kèm ảnh mặt ban đêm vừa tạo, rồi dán prompt này. Không bắt buộc.</p>
+    <div class="pbox"><button class="copy" data-done="Đã chép" type="button" onclick="copyPrompt('p_asleep', this)">Chép</button><pre class="prompt" id="p_asleep">Using the attached clock dial, make its "asleep" version for an always-on screen: exactly the same size and position, pure black everywhere, only the hour markers left, thin and dim in <span class="ph">[COLOUR]</span> at about 30% brightness. No hands, no text, no other details. Square 1:1, the same resolution as the attached image.</pre></div>
+  <p class="soft"><b>4. Kim tự vẽ</b>: không bắt buộc, vì app tự thêm kim. Chỉ dùng khi công cụ xuất được ảnh nền trong suốt. Tạo mỗi kim một lần.</p>
+    <div class="pbox"><button class="copy" data-done="Đã chép" type="button" onclick="copyPrompt('p_hand', this)">Chép</button><pre class="prompt" id="p_hand">One <span class="ph">[HAND]</span> hand of an analog watch, alone on a fully transparent background. Square 1:1 image, at least 1024 x 1024 px. The hand points straight up to 12 o'clock and turns around the exact centre of the image; it reaches <span class="ph">[LENGTH]</span> of the image width above the centre. Style: <span class="ph">[STYLE]</span>. Flat, seen straight from above, no shadow, nothing else in the image. PNG with transparency.</pre></div>
+  <p class="soft"><b>Điền vào các chỗ <span class="ph">[ ]</span></b></p>
+  <ul class="slots">
+    <li><span class="ph">[STYLE]</span> phong cách: <i>minimalist Swiss</i>, <i>vintage pilot</i>, <i>luxury diver</i>, <i>Art Deco</i>, <i>sporty chronograph</i>…</li>
+    <li><span class="ph">[COLOURS]</span> màu chủ đạo: <i>deep navy blue with gold accents</i>, <i>cream with black markings</i>…</li>
+    <li><span class="ph">[MARKERS]</span> vạch giờ và số: <i>thin baton indices</i>, <i>Arabic numerals 12, 3, 6, 9</i>, <i>Roman numerals</i>, <i>no numerals, dots only</i>. Muốn app vẽ số bằng font của app thì chọn <i>no numerals</i>.</li>
+    <li><span class="ph">[DETAILS]</span> chi tiết thêm: <i>sunburst texture</i>, <i>fine minute track</i>, <i>none</i>…</li>
+    <li><span class="ph">[GLOW COLOUR]</span>, <span class="ph">[COLOUR]</span> màu phát sáng ban đêm: <i>amber</i>, <i>soft green</i>, <i>dim red</i>…</li>
+    <li><span class="ph">[HAND]</span> loại kim: <i>hour</i>, <i>minute</i> hoặc <i>second</i>. <span class="ph">[LENGTH]</span> độ dài: kim giờ <i>25%</i>, kim phút <i>40%</i>, kim giây <i>43%</i>.</li>
+  </ul>
+  <div class="note"><b>Trước khi thêm vào app, kiểm tra ảnh:</b> ảnh phải vuông (nếu không, cắt thành hình vuông với mặt nằm giữa); ngoài mặt tròn phải trong suốt hoặc đen tuyền (nếu còn màu khác, trên máy sẽ thấy một khung vuông); không có kim (AI hay tự vẽ thêm kim: tạo lại và nhắc <i>no hands</i>). Ảnh nền trong suốt phải lưu PNG, vì JPG không giữ được nền trong suốt. Với Midjourney, thêm <span class="k">--ar 1:1</span> vào cuối prompt.</div>
+
+  <h3>Tự vẽ kim: gói .zip</h3>
+  <p class="soft">Nén các ảnh dưới đây thành một file .zip rồi chọn file đó ở ô <b>+ Thêm mặt</b>. Chỉ ảnh mặt là bắt buộc, thiếu kim nào thì app tự thêm kim đó.</p>
+  <table class="files">
+    <tr><td class="f">mat.png</td><td>mặt đồng hồ</td><td class="r">bắt buộc</td></tr>
+    <tr><td class="f">kim_gio.png</td><td>kim giờ</td><td class="r">không bắt buộc</td></tr>
+    <tr><td class="f">kim_phut.png</td><td>kim phút</td><td class="r">không bắt buộc</td></tr>
+    <tr><td class="f">kim_giay.png</td><td>kim giây</td><td class="r">không bắt buộc</td></tr>
+    <tr><td class="f">ngu.png</td><td>mặt khi máy ngủ (chỉ dùng ban đêm)</td><td class="r">không bắt buộc</td></tr>
+    <tr><td class="f">kim_gio_ngu.png<br>kim_phut_ngu.png<br>kim_giay_ngu.png</td><td>kim riêng khi máy ngủ (chỉ dùng ban đêm). Thiếu thì dùng kim thường. Có mặt ngủ mà không có <span class="k">kim_giay_ngu</span> thì khi ngủ không hiện kim giây.</td><td class="r">không bắt buộc</td></tr>
+    <tr><td class="f">ten.txt</td><td>tên hiện trong bộ sưu tập; không có thì lấy tên file .zip</td><td class="r">không bắt buộc</td></tr>
+  </table>
+  <div class="note">
+    <b>Ảnh kim</b>: cùng cỡ với ảnh mặt, nền trong suốt, kim chỉ thẳng lên số 12, tâm quay ở giữa ảnh.
+    Muốn bỏ kim giây, dùng một ảnh PNG trong suốt hoàn toàn làm <span class="k">kim_giay.png</span>.
+  </div>
+  <div class="note">
+    <b>Tên mặt: <span class="k">ten.txt</span></b><br>
+    Một file chữ chỉ có một dòng là tên mặt, ví dụ <span class="k">Xanh dương (gói mẫu)</span>. Tên này hiện dưới ô mặt trong bộ sưu tập.
+    App chỉ đọc dòng đầu tiên, tối đa 40 ký tự. Lưu file theo UTF-8 để tên tiếng Việt có dấu hiện đúng (Notepad trên Windows 10/11 mặc định đã lưu UTF-8).
+    Không có <span class="k">ten.txt</span> thì app lấy tên file .zip, ví dụ <span class="k">MatCuaToi.zip</span> thành “MatCuaToi”. Đặt tên file là <span class="k">name.txt</span> cũng được.
+    Thêm lại một gói cùng tên thì gói mới thay gói cũ, không tạo thêm mặt.
+  </div>
+  <p class="soft">Cần mẫu? Ở mục <b>Thay từng ảnh</b>, bấm <b>Lưu gói mẫu .zip vào Downloads</b>. App lưu hai gói mẫu vào Downloads: <span class="k">MatDongHoMau.zip</span> (mặt xanh) và <span class="k">MatDemMau.zip</span> (nền đen cho ban đêm). Trong mỗi gói có file hướng dẫn <span class="k">HUONG_DAN.txt</span>.</p>
+
+  <h3 id="kich-thuoc">Kích thước ảnh hợp lệ</h3>
+  <div class="box">
+    <p><b>Mọi ảnh</b>: PNG hoặc JPG, tối đa 8 MB, mỗi cạnh tối đa 4000 px. File .zip tối đa 32 MB.</p>
+    <p><b>Ảnh mặt</b> (mat, ngu, hoặc ảnh lẻ): hình vuông, mỗi cạnh từ 300 px. Nên dùng 432 × 432 px trở lên.</p>
+    <p><b>Ảnh kim</b>: vuông như ảnh mặt (từ 300 px), hoặc một dải hẹp dựng đứng cao ít nhất 100 px. Ảnh nằm ngang không được nhận.</p>
+    <p>Ảnh sai quy định sẽ bị từ chối, app báo lý do kèm kích thước thật của ảnh. Ví dụ: <i>“ảnh mặt phải vuông (1086 x 1448 px)”</i>.</p>
+  </div>
+
+  <h2 id="khoa">LỜI NHẮN MÀN HÌNH KHOÁ</h2>
+  <ol class="steps">
+    <li>Mở <b>Lời nhắn khoá</b> ở thanh bên.</li>
+    <li>Gõ <b>Dòng 1</b> và <b>Dòng 2</b>. Dòng 2 có thể xuống dòng nhiều lần. Hoặc bấm <b>Câu ngẫu nhiên</b> để lấy một câu có sẵn.</li>
+    <li>Bấm <b>Áp dụng lời nhắn</b>, rồi khoá máy để xem. Bấm <b>Xoá</b> để bỏ lời nhắn.</li>
+  </ol>
+  <p class="soft">Bật <b>Tự đổi câu mỗi ngày</b> thì mỗi ngày dòng 2 tự đổi sang một câu mới, kể cả sau khi khởi động lại máy. Tắt đi thì lời nhắn đang hiện được giữ nguyên.</p>
+
+  <h2>CÀI ĐẶT VÀ NGÔN NGỮ</h2>
+  <p class="soft">Mục <b>Cài đặt</b> ở cuối thanh bên cho chọn <b>Tiếng Việt</b> hoặc <b>English</b>. Phiên bản app ghi ngay dưới mục này.</p>
+
+  <h2 id="goc">TRẢ VỀ GỐC</h2>
+  <p class="soft">Bấm nút ba chấm ở thanh dưới, chọn <b>Trả tất cả về gốc</b>, rồi xác nhận <b>Trả về gốc</b>. Cả 4 mặt của app Đồng hồ trở về như ban đầu của BlackBerry. Các mặt trong bộ sưu tập vẫn được giữ, chọn lại lúc nào cũng được.</p>
+  <p class="soft">Lần đầu sửa một file của app Đồng hồ, BClock cất bản gốc thành file <span class="k">.orig</span> cạnh nó. Vì vậy trả về gốc luôn lấy đúng bản ban đầu.</p>
+
+  <h2 id="hoi">HỎI ĐÁP</h2>
+  <div class="box">
+    <p><b>Áp dụng xong nhưng app Đồng hồ chưa đổi?</b><br>BClock đóng app Đồng hồ khi áp dụng: mở lại app Đồng hồ là thấy. Nếu app báo “Áp dụng chưa xong”, bấm <b>Áp dụng</b> lần nữa.</p>
+    <p><b>App báo “Máy chưa được root bằng AutoRoot”?</b><br>BClock cần công cụ root của AutoRoot để ghi vào app Đồng hồ. Không có quyền root thì chỉ xem trước được, không áp dụng được.</p>
+    <p><b>Chọn font cho mặt kim nhưng số trên mặt bị chồng?</b><br>Mặt đã có số sẵn trong ảnh thì để font <b>Gốc của BlackBerry</b>. Font chỉ nên dùng cho mặt trơn, không có số.</p>
+    <p><b>Thêm ảnh bị từ chối?</b><br>Xem phần <a href="#kich-thuoc">Kích thước ảnh hợp lệ</a>. Lỗi hay gặp nhất là ảnh mặt không vuông.</p>
+    <p><b>Bộ sưu tập báo đã đủ?</b><br>Bạn giữ được tối đa 6 mặt của mình. Chọn một mặt cũ, bấm <b>Xoá mặt này khỏi bộ sưu tập</b> để có chỗ.</p>
+  </div>
+
+  <h2>CÙNG TÁC GIẢ</h2>
+  <!-- Filled from the shared list at danghhdang.github.io/apps.js; the link stays when scripts are off. -->
+  <div id="encore-family" data-current="b-clock">
+    <p><a href="https://danghhdang.github.io/">Xem các app cùng họ Encore</a></p>
+  </div>
+
+  <p class="foot">Tác giả: DangDHH &middot; Telegram <a href="https://t.me/dangdhh">@dangdhh</a></p>
+</div>
+<script src="https://danghhdang.github.io/apps.js"></script>
+<script>
+// Copies one prompt; old browsers (BB10) fall back to selecting the text for a manual copy.
+function copyPrompt(id, btn) {
+    var el = document.getElementById(id), text = el.innerText || el.textContent, label = btn.innerHTML;
+    function done() { btn.innerHTML = btn.getAttribute('data-done'); setTimeout(function () { btn.innerHTML = label; }, 1500); }
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(done, function () {});
+        return;
+    }
+    var r = document.createRange(); r.selectNodeContents(el);
+    var s = window.getSelection(); s.removeAllRanges(); s.addRange(r);
+    try { if (document.execCommand('copy')) done(); } catch (e) {}
+}
+</script>
+</body>
+</html>
