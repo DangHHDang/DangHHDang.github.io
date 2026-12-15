@@ -48,6 +48,15 @@ h3 { font-size: 16px; font-weight: bold; margin: 18px 0 4px; color: #f2f3f5; }
         background: #7fd86a; color: #0c1a08; font-size: 12px; font-weight: bold; }
 .slots { margin: 0; padding: 0 0 0 18px; color: #98a0ac; font-size: 14px; }
 .slots li { margin: 0 0 6px; }
+/* animated faces to download: each card is one link, awake (moving) and asleep pictures side by side */
+.face { display: block; margin: 0 0 12px; padding: 14px; border-radius: 16px; background: #161920; color: #98a0ac;
+        font-size: 14px; text-decoration: none; overflow: hidden; }
+.face .pics { display: block; margin-bottom: 8px; text-align: center; background: #000; border-radius: 12px; }
+.face .pic { display: inline-block; width: 49%; max-width: 240px; padding-bottom: 8px; color: #8c93a3; font-size: 12px; vertical-align: top; }
+.face img { display: block; width: 100%; height: auto; margin-bottom: 4px; }
+.face b { display: block; color: #f2f3f5; font-size: 16px; }
+.face .get { display: inline-block; margin-top: 8px; padding: 6px 16px; border-radius: 16px; background: #7fd86a;
+             color: #0c1a08; font-size: 13px; font-weight: bold; }
 </style>
 </head>
 <body>
@@ -61,13 +70,14 @@ h3 { font-size: 16px; font-weight: bold; margin: 18px 0 4px; color: #f2f3f5; }
     <img class="appicon" src="icon.png" alt="">
     <h1>BClock</h1>
     <p class="lead">New fonts, colours and faces for the Clock app built into BlackBerry 10</p>
-    <div class="pills"><span class="pill">Version 1.0.41</span><span class="pill">3.2 MB</span><span class="pill">Vietnamese · English</span><span class="pill">Free</span></div>
-    <a class="btn" href="BClock-1.0.41.bar">Download (.bar)</a>
+    <div class="pills"><span class="pill">Version 1.0.45</span><span class="pill">3.8 MB</span><span class="pill">Vietnamese · English</span><span class="pill">Free</span></div>
+    <a class="btn" href="BClock-1.0.45.bar">Download (.bar)</a>
     <p class="req">BB10 10.3, rooted with AutoRoot &middot; tested on a BlackBerry Classic (Q20)</p>
   </div>
 
   <h2>CONTENTS</h2>
   <ul class="toc">
+    <li><a href="#animated">Get LED faces</a></li>
     <li><a href="#install">Install</a></li>
     <li><a href="#start">Getting started</a></li>
     <li><a href="#digital">Digital clock</a></li>
@@ -84,15 +94,40 @@ h3 { font-size: 16px; font-weight: bold; margin: 18px 0 4px; color: #f2f3f5; }
     <li><b>Digital clock</b>Choose the font and the colour of the digits for the day face and the night face.</li>
     <li><b>Analog clock</b>Choose a face from the gallery, or make your own from a single picture: the app adds the hands.</li>
     <li><b>Lock screen message</b>Two lines of text under the clock, with an optional new quote every day.</li>
+    <li><b>Animated LED faces</b>Running lights, flying birds and drifting snow on the analog clock. <a href="#animated">Download a ready-made one</a> or make your own.</li>
     <li><b>Back to stock at any time</b>The Clock app's original files are always kept.</li>
   </ul>
+
+  <h2 id="animated">GET ANIMATED LED FACES</h2>
+  <p class="soft">Tap a face to download its .zip pack. They need BClock <b>1.0.45</b> or newer.</p>
+    <a class="face" href="faces/ThienHaLED.zip" download>
+      <span class="pics"><span class="pic"><img src="img/thien_ha.gif" width="240" height="240" alt="LED Galaxy">Awake</span><span class="pic"><img src="img/thien_ha_asleep.jpg" width="240" height="240" alt="">Asleep</span></span>
+      <b>LED Galaxy</b>Some 300 LEDs set in a sunflower spiral, with light sweeping through them like a turning galaxy.<br>
+      <span class="get">Download .zip (735 KB)</span>
+    </a>
+    <a class="face" href="faces/TrongDongLED.zip" download>
+      <span class="pics"><span class="pic"><img src="img/trong_dong.gif" width="240" height="240" alt="LED Bronze Drum">Awake</span><span class="pic"><img src="img/trong_dong_asleep.jpg" width="240" height="240" alt="">Asleep</span></span>
+      <b>LED Bronze Drum</b>The engraving of a Vietnamese Dong Son bronze drum, cut in light, with Lac birds flying around the dial.<br>
+      <span class="get">Download .zip (726 KB)</span>
+    </a>
+    <a class="face" href="faces/ChristmasSnow.zip" download>
+      <span class="pics"><span class="pic"><img src="img/christmas.gif" width="240" height="240" alt="Christmas Snow">Awake</span><span class="pic"><img src="img/christmas_asleep.jpg" width="240" height="240" alt="">Asleep</span></span>
+      <b>Christmas Snow</b>Gingerbread men, a Christmas tree and slowly drifting snow.<br>
+      <span class="get">Download .zip (765 KB)</span>
+    </a>
+  <ol class="steps">
+    <li>Copy the .zip file to the phone, or open this page on the phone and download it there.</li>
+    <li>In BClock, open <b>Analog · day</b>, tap the <b>+ Add a face</b> tile and choose the .zip file.</li>
+    <li>To use it at night too, open <b>Analog · night</b> and choose the face in the gallery.</li>
+    <li>Tap <b>Apply</b>, then open the Clock app again.</li>
+  </ol>
 
   <h2 id="install">INSTALL</h2>
   <ol class="steps">
     <li>The phone must be <b>rooted with AutoRoot</b>. BClock writes into the Clock app as root, through AutoRoot's tool <span class="k">/base/bin/u_root</span>. </li>
-    <li>Download <b>BClock-1.0.41.bar</b> with the button above.</li>
+    <li>Download <b>BClock-1.0.45.bar</b> with the button above.</li>
     <li>Install it in one of two ways:<br>
-      <b>On the phone itself</b>: with the <a href="https://bberrylife.github.io/Pages/Bar-Installer.html">Bar Installer</a> app (by Aleksandr; the guide on BBerryLife is in Vietnamese). It also needs a rooted phone. Open Bar Installer, choose <b>BClock-1.0.41.bar</b> and tap <b>Install</b>.<br>
+      <b>On the phone itself</b>: with the <a href="https://bberrylife.github.io/Pages/Bar-Installer.html">Bar Installer</a> app (by Aleksandr; the guide on BBerryLife is in Vietnamese). It also needs a rooted phone. Open Bar Installer, choose <b>BClock-1.0.45.bar</b> and tap <b>Install</b>.<br>
       <b>From a computer</b>: turn on <b>Development Mode</b> on the phone (Settings &rarr; Security and Privacy &rarr; Development Mode), then install with a .bar installer on the computer, over USB.</li>
     <li>Open <b>BClock</b> from the home screen.</li>
     <li>The app opens in Vietnamese. To switch: open the sidebar, choose <b>Cài đặt</b> (the last entry, with the gear), then <b>English</b>.</li>
@@ -129,6 +164,7 @@ h3 { font-size: 16px; font-weight: bold; margin: 18px 0 4px; color: #f2f3f5; }
     <div class="tile"><img src="img/amber_night.png" alt="">Amber night</div>
     <div class="tile"><img src="img/green_night.png" alt="">Green glow night</div>
     <div class="tile"><img src="img/roman_night.png" alt="">Roman night</div>
+    <div class="tile"><img src="img/led_ring.png" alt="">LED ring · animated</div>
   </div>
 
   <h3>Night: awake and asleep</h3>
@@ -212,6 +248,26 @@ No large bright areas. No hands, no watch case, no bezel, no strap, no logo or t
   </div>
   <p class="soft">Want an example? Under <b>Single pictures</b>, tap <b>Save sample .zip packs to Downloads</b>. Two sample packs go to Downloads: <span class="k">MatDongHoMau.zip</span> (blue face) and <span class="k">MatDemMau.zip</span> (black, for night). Each has a guide file inside, <span class="k">HUONG_DAN.txt</span>, written in Vietnamese.</p>
 
+  <h3 id="led">Make an animated LED face</h3>
+  <p class="soft">Add the pictures below to the .zip pack. They are the same size as the dial, with the centre in the middle. The phone stacks three layers: the light turns at the bottom, a second turning picture lies over it, and a mask with holes stands still on top. The light only shows through the holes, so every hole is an LED.</p>
+  <table class="files">
+    <tr><td class="f">led.png</td><td>the coloured light, turning evenly at the bottom</td><td class="r">needed</td></tr>
+    <tr><td class="f">led_mask.png</td><td>the dial with clear holes, standing still on top</td><td class="r">needed</td></tr>
+    <tr><td class="f">led_spin.png</td><td>a second turning picture on a transparent background: words, clouds, birds…</td><td class="r">optional</td></tr>
+    <tr><td class="f">led_mask_asleep.png</td><td>the mask while the phone sleeps, with dimmer holes. Without it the LEDs are off while asleep.</td><td class="r">optional</td></tr>
+    <tr><td class="f">led.txt</td><td>turning speeds and the colour of the date</td><td class="r">optional</td></tr>
+  </table>
+  <p class="soft">What goes into <span class="k">led.txt</span>, one entry a line:</p>
+  <pre class="prompt" style="padding-top:12px">wheel = 16        seconds for one turn of led.png
+spin = -27        seconds for one turn of led_spin.png, minus = counterclockwise
+color = #DDE0FF   colour of the date and AM/PM</pre>
+  <div class="note"><b>Good to know</b><br>
+    In the real file write only the part like <span class="k">wheel = 16</span>, without the explanation after it.<br>
+    <span class="k">face.png</span> is still needed: the small cover of the Clock app uses it.<br>
+    Keep the places of the date (right of the centre) and AM/PM (below the centre) clear, so they are easy to read.<br>
+    The quickest way is to download a pack <a href="#animated">above</a>, unpack it and replace its pictures.
+  </div>
+
   <h3 id="sizes">Valid picture sizes</h3>
   <div class="box">
     <p><b>Every picture</b>: PNG or JPG, at most 8 MB, at most 4000 px a side. A .zip file at most 32 MB.</p>
@@ -240,6 +296,8 @@ No large bright areas. No hands, no watch case, no bezel, no strap, no logo or t
     <p><b>I applied, but the Clock app has not changed?</b><br>BClock closes the Clock app when it applies: open the Clock app again to see the change. If the app says “Apply did not finish”, tap <b>Apply</b> once more.</p>
     <p><b>The app says “The phone is not rooted with AutoRoot”?</b><br>BClock needs AutoRoot's root tool to write into the Clock app. Without root you can only preview, not apply.</p>
     <p><b>I chose a font for an analog face and the numerals overlap?</b><br>When the dial picture already has numerals, keep the font at <b>BlackBerry stock</b>. Fonts are meant for plain dials without numerals.</p>
+    <p><b>Do LED faces use more battery?</b><br>Yes, because the screen is redrawn all the time. Measured on a Q20: an LED face takes about 35–45% of one CPU core while the Clock app is open and about 20% while asleep in bedside mode; a normal face takes about 1%. Keep the phone on its charger at the bedside.</p>
+    <p><b>The LED face stands still?</b><br>The pack needs BClock 1.0.44 or newer. If the app says that your phone has another version of the Clock app, the face works but does not move.</p>
     <p><b>My picture was refused?</b><br>See <a href="#sizes">Valid picture sizes</a>. The most common reason is a dial picture that is not square.</p>
     <p><b>The gallery says it is full?</b><br>You can keep up to 6 faces of your own. Choose an old one and tap <b>Delete this face from the gallery</b> to make room.</p>
   </div>
