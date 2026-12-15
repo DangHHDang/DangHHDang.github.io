@@ -70,8 +70,8 @@ h3 { font-size: 16px; font-weight: bold; margin: 18px 0 4px; color: #f2f3f5; }
     <img class="appicon" src="icon.png" alt="">
     <h1>BClock</h1>
     <p class="lead">New fonts, colours and faces for the Clock app built into BlackBerry 10</p>
-    <div class="pills"><span class="pill">Version 1.0.45</span><span class="pill">3.8 MB</span><span class="pill">Vietnamese · English</span><span class="pill">Free</span></div>
-    <a class="btn" href="BClock-1.0.45.bar">Download (.bar)</a>
+    <div class="pills"><span class="pill">Version 1.0.46</span><span class="pill">3.8 MB</span><span class="pill">Vietnamese · English</span><span class="pill">Free</span></div>
+    <a class="btn" href="BClock-1.0.46.bar">Download (.bar)</a>
     <p class="req">BB10 10.3, rooted with AutoRoot &middot; tested on a BlackBerry Classic (Q20)</p>
   </div>
 
@@ -94,12 +94,12 @@ h3 { font-size: 16px; font-weight: bold; margin: 18px 0 4px; color: #f2f3f5; }
     <li><b>Digital clock</b>Choose the font and the colour of the digits for the day face and the night face.</li>
     <li><b>Analog clock</b>Choose a face from the gallery, or make your own from a single picture: the app adds the hands.</li>
     <li><b>Lock screen message</b>Two lines of text under the clock, with an optional new quote every day.</li>
-    <li><b>Animated LED faces</b>Running lights, flying birds and drifting snow on the analog clock. <a href="#animated">Download a ready-made one</a> or make your own.</li>
+    <li><b>Animated LED faces</b>Running lights, flying birds and falling snow on the analog clock. <a href="#animated">Download a ready-made one</a> or make your own.</li>
     <li><b>Back to stock at any time</b>The Clock app's original files are always kept.</li>
   </ul>
 
   <h2 id="animated">GET ANIMATED LED FACES</h2>
-  <p class="soft">Tap a face to download its .zip pack. They need BClock <b>1.0.45</b> or newer.</p>
+  <p class="soft">Tap a face to download its .zip pack. They need BClock <b>1.0.46</b> or newer.</p>
     <a class="face" href="faces/ThienHaLED.zip" download>
       <span class="pics"><span class="pic"><img src="img/thien_ha.gif" width="240" height="240" alt="LED Galaxy">Awake</span><span class="pic"><img src="img/thien_ha_asleep.jpg" width="240" height="240" alt="">Asleep</span></span>
       <b>LED Galaxy</b>Some 300 LEDs set in a sunflower spiral, with light sweeping through them like a turning galaxy.<br>
@@ -112,8 +112,8 @@ h3 { font-size: 16px; font-weight: bold; margin: 18px 0 4px; color: #f2f3f5; }
     </a>
     <a class="face" href="faces/ChristmasSnow.zip" download>
       <span class="pics"><span class="pic"><img src="img/christmas.gif" width="240" height="240" alt="Christmas Snow">Awake</span><span class="pic"><img src="img/christmas_asleep.jpg" width="240" height="240" alt="">Asleep</span></span>
-      <b>Christmas Snow</b>Gingerbread men, a Christmas tree and slowly drifting snow.<br>
-      <span class="get">Download .zip (765 KB)</span>
+      <b>Christmas Snow</b>Gingerbread men, a Christmas tree and falling snow. Needs 1.0.46: older versions turn the snow in circles.<br>
+      <span class="get">Download .zip (982 KB)</span>
     </a>
   <ol class="steps">
     <li>Copy the .zip file to the phone, or open this page on the phone and download it there.</li>
@@ -125,9 +125,9 @@ h3 { font-size: 16px; font-weight: bold; margin: 18px 0 4px; color: #f2f3f5; }
   <h2 id="install">INSTALL</h2>
   <ol class="steps">
     <li>The phone must be <b>rooted with AutoRoot</b>. BClock writes into the Clock app as root, through AutoRoot's tool <span class="k">/base/bin/u_root</span>. </li>
-    <li>Download <b>BClock-1.0.45.bar</b> with the button above.</li>
+    <li>Download <b>BClock-1.0.46.bar</b> with the button above.</li>
     <li>Install it in one of two ways:<br>
-      <b>On the phone itself</b>: with the <a href="https://bberrylife.github.io/Pages/Bar-Installer.html">Bar Installer</a> app (by Aleksandr; the guide on BBerryLife is in Vietnamese). It also needs a rooted phone. Open Bar Installer, choose <b>BClock-1.0.45.bar</b> and tap <b>Install</b>.<br>
+      <b>On the phone itself</b>: with the <a href="https://bberrylife.github.io/Pages/Bar-Installer.html">Bar Installer</a> app (by Aleksandr; the guide on BBerryLife is in Vietnamese). It also needs a rooted phone. Open Bar Installer, choose <b>BClock-1.0.46.bar</b> and tap <b>Install</b>.<br>
       <b>From a computer</b>: turn on <b>Development Mode</b> on the phone (Settings &rarr; Security and Privacy &rarr; Development Mode), then install with a .bar installer on the computer, over USB.</li>
     <li>Open <b>BClock</b> from the home screen.</li>
     <li>The app opens in Vietnamese. To switch: open the sidebar, choose <b>Cài đặt</b> (the last entry, with the gear), then <b>English</b>.</li>
@@ -255,15 +255,19 @@ No large bright areas. No hands, no watch case, no bezel, no strap, no logo or t
     <tr><td class="f">led_mask.png</td><td>the dial with clear holes, standing still on top</td><td class="r">needed</td></tr>
     <tr><td class="f">led_spin.png</td><td>a second turning picture on a transparent background: words, clouds, birds…</td><td class="r">optional</td></tr>
     <tr><td class="f">led_mask_asleep.png</td><td>the mask while the phone sleeps, with dimmer holes. Without it the LEDs are off while asleep.</td><td class="r">optional</td></tr>
-    <tr><td class="f">led.txt</td><td>turning speeds and the colour of the date</td><td class="r">optional</td></tr>
+    <tr><td class="f">led.txt</td><td>turning or falling speeds and the colour of the date</td><td class="r">optional</td></tr>
   </table>
   <p class="soft">What goes into <span class="k">led.txt</span>, one entry a line:</p>
   <pre class="prompt" style="padding-top:12px">wheel = 16        seconds for one turn of led.png
 spin = -27        seconds for one turn of led_spin.png, minus = counterclockwise
-color = #DDE0FF   colour of the date and AM/PM</pre>
+color = #DDE0FF   colour of the date and AM/PM
+color_asleep = #8A8CA0   the same while the phone sleeps (else color, darkened)
+wheel_fall = 22   led.png falls instead of turning: seconds for one picture height
+spin_fall = 14    the same for led_spin.png, minus = rising</pre>
   <div class="note"><b>Good to know</b><br>
     In the real file write only the part like <span class="k">wheel = 16</span>, without the explanation after it.<br>
     <span class="k">face.png</span> is still needed: the small cover of the Clock app uses it.<br>
+    The top and bottom edges of a falling picture (like snow) must fit together, or a cut shows.<br>
     Keep the places of the date (right of the centre) and AM/PM (below the centre) clear, so they are easy to read.<br>
     The quickest way is to download a pack <a href="#animated">above</a>, unpack it and replace its pictures.
   </div>
