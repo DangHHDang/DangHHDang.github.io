@@ -54,6 +54,8 @@ h3 { font-size: 16px; font-weight: bold; margin: 18px 0 4px; color: #f2f3f5; }
         font-size: 14px; text-decoration: none; overflow: hidden; }
 .face .pics { display: block; margin-bottom: 8px; text-align: center; background: #000; border-radius: 12px; }
 .face .pic { display: inline-block; width: 49%; max-width: 240px; padding-bottom: 8px; color: #8c93a3; font-size: 12px; vertical-align: top; }
+.face .three .pic { width: 32.5%; }
+@media (max-width: 480px) { .face .three .pic { width: 49%; } .face .three .pic:first-child { width: 100%; } }
 .face img { display: block; width: 100%; height: auto; margin-bottom: 4px; }
 .face b { display: block; color: #f2f3f5; font-size: 16px; }
 .face .get { display: inline-block; margin-top: 8px; padding: 6px 16px; border-radius: 16px; background: #7fd86a;
@@ -71,13 +73,14 @@ h3 { font-size: 16px; font-weight: bold; margin: 18px 0 4px; color: #f2f3f5; }
     <img class="appicon" src="icon.png" alt="">
     <h1>BClock</h1>
     <p class="lead">Đổi font, màu và mặt đồng hồ cho app Đồng hồ có sẵn của BlackBerry 10</p>
-    <div class="pills"><span class="pill">Phiên bản 1.0.46</span><span class="pill">3,8 MB</span><span class="pill">Tiếng Việt · English</span><span class="pill">Miễn phí</span></div>
-    <a class="btn" href="BClock-1.0.46.bar">Tải về (.bar)</a>
+    <div class="pills"><span class="pill">Phiên bản 1.0.55</span><span class="pill">3,9 MB</span><span class="pill">Tiếng Việt · English</span><span class="pill">Miễn phí</span></div>
+    <a class="btn" href="BClock-1.0.55.bar">Tải về (.bar)</a>
     <p class="req">BB10 10.3, máy đã root bằng AutoRoot &middot; đã thử trên BlackBerry Classic (Q20)</p>
   </div>
 
   <h2>MỤC LỤC</h2>
   <ul class="toc">
+    <li><a href="#moi">Có gì mới</a></li>
     <li><a href="#mat-dong">Tải mặt LED</a></li>
     <li><a href="#cai">Cài đặt</a></li>
     <li><a href="#bat-dau">Bắt đầu</a></li>
@@ -90,6 +93,17 @@ h3 { font-size: 16px; font-weight: bold; margin: 18px 0 4px; color: #f2f3f5; }
     <li><a href="#hoi">Hỏi đáp</a></li>
   </ul>
 
+  <h2 id="moi">CÓ GÌ MỚI TỪ BẢN 1.0.46</h2>
+  <ul class="feat">
+    <li><b>Năm mặt LED mới</b>Cửu Kiếm Vấn Nguyệt, Phàm Nhân Tu Tiên, Trận Đồ Bát Quái, Hố Đen, Lõi Năng Lượng. <a href="#mat-dong">Xem và tải</a>.</li>
+    <li><b>Cảnh ngày và cảnh đêm</b>Cùng một mặt, từ 6 giờ sáng đến 6 giờ tối tự đổi sang cảnh ban ngày.</li>
+    <li><b>Mặt to</b>Mặt kim lớn hơn khi mở app Đồng hồ, và gần đầy màn hình khi để đầu giường.</li>
+    <li><b>Chữ tiếng Anh trên đồng hồ</b>Hiện “16 WED” và AM/PM thay cho “TH 4, 16” và SA/CH.</li>
+    <li><b>Dấu báo thức riêng</b>Gói mặt có thể mang dấu báo thức của mình, thay cho chấm đỏ.</li>
+    <li><b>10 mặt trong bộ sưu tập</b>Trước đây là 6. Thêm gói trùng tên thì mặt cũ được cập nhật.</li>
+  </ul>
+  <p class="soft">Đang dùng bản cũ? Cài bản mới đè lên, các mặt và lựa chọn của bạn vẫn còn. Cài xong bấm <b>Áp dụng</b> một lần.</p>
+
   <h2>BCLOCK LÀM ĐƯỢC GÌ</h2>
   <ul class="feat">
     <li><b>Đồng hồ số</b>Chọn font và màu chữ số cho mặt ban ngày và mặt ban đêm.</li>
@@ -100,20 +114,45 @@ h3 { font-size: 16px; font-weight: bold; margin: 18px 0 4px; color: #f2f3f5; }
   </ul>
 
   <h2 id="mat-dong">TẢI MẶT LED CHUYỂN ĐỘNG</h2>
-  <p class="soft">Bấm một mặt để tải gói .zip. Cần BClock <b>1.0.46</b> trở lên.</p>
+  <p class="soft">Bấm một mặt để tải gói .zip. Nên dùng BClock <b>1.0.55</b>: bản cũ không có phim, cảnh ban ngày và dấu báo thức riêng của các mặt mới.</p>
+    <a class="face" href="faces/CuuKiemVanNguyet.zip" download>
+      <span class="pics three"><span class="pic"><img src="img/cuu_kiem_awake.jpg" data-gif="img/cuu_kiem.gif" width="240" height="240" alt="Cửu Kiếm Vấn Nguyệt">Ban đêm</span><span class="pic"><img src="img/cuu_kiem_day.jpg" width="240" height="240" alt="">Ban ngày</span><span class="pic"><img src="img/cuu_kiem_asleep.jpg" width="240" height="240" alt="">Khi ngủ</span></span>
+      <b>Cửu Kiếm Vấn Nguyệt</b>Kiếm tu đứng trên phi kiếm trước vầng trăng lớn, chín thanh kiếm bay quanh mặt, 12 giờ là 12 địa chi. Ban ngày: mặt trời, núi ngọc và đàn hạc.<br>
+      <span class="get">Tải gói .zip (9,0 MB)</span>
+    </a>
+    <a class="face" href="faces/PhamNhanTuTien.zip" download>
+      <span class="pics"><span class="pic"><img src="img/pham_nhan_awake.jpg" data-gif="img/pham_nhan.gif" width="240" height="240" alt="Phàm Nhân Tu Tiên">Lúc thức</span><span class="pic"><img src="img/pham_nhan_asleep.jpg" width="240" height="240" alt="">Khi ngủ</span></span>
+      <b>Phàm Nhân Tu Tiên</b>Người tu luyện ngồi thiền giữa kiếm trận 72 thanh trúc kiếm, sét vàng nhảy giữa các thanh kiếm, 12 giờ là 12 cảnh giới. Mặt do người hâm mộ làm, lấy cảm hứng từ truyện cùng tên.<br>
+      <span class="get">Tải gói .zip (6,4 MB)</span>
+    </a>
     <a class="face" href="faces/ThienHaLED.zip" download>
-      <span class="pics"><span class="pic"><img src="img/thien_ha.gif" width="240" height="240" alt="Thiên hà LED">Lúc thức</span><span class="pic"><img src="img/thien_ha_asleep.jpg" width="240" height="240" alt="">Khi máy ngủ</span></span>
+      <span class="pics"><span class="pic"><img src="img/thien_ha_awake.jpg" data-gif="img/thien_ha.gif" width="240" height="240" alt="Thiên hà LED">Lúc thức</span><span class="pic"><img src="img/thien_ha_asleep.jpg" width="240" height="240" alt="">Khi ngủ</span></span>
       <b>Thiên hà LED</b>Khoảng 300 bóng LED xếp theo xoắn ốc hoa hướng dương, ánh sáng cuộn qua như một thiên hà đang quay.<br>
       <span class="get">Tải gói .zip (735 KB)</span>
     </a>
     <a class="face" href="faces/TrongDongLED.zip" download>
-      <span class="pics"><span class="pic"><img src="img/trong_dong.gif" width="240" height="240" alt="Trống đồng LED">Lúc thức</span><span class="pic"><img src="img/trong_dong_asleep.jpg" width="240" height="240" alt="">Khi máy ngủ</span></span>
+      <span class="pics"><span class="pic"><img src="img/trong_dong_awake.jpg" data-gif="img/trong_dong.gif" width="240" height="240" alt="Trống đồng LED">Lúc thức</span><span class="pic"><img src="img/trong_dong_asleep.jpg" width="240" height="240" alt="">Khi ngủ</span></span>
       <b>Trống đồng LED</b>Hoa văn trống đồng Đông Sơn khắc bằng ánh sáng, đàn chim Lạc bay quanh mặt.<br>
       <span class="get">Tải gói .zip (726 KB)</span>
     </a>
+    <a class="face" href="faces/TranDoBatQuai.zip" download>
+      <span class="pics three"><span class="pic"><img src="img/tran_do_awake.jpg" data-gif="img/tran_do.gif" width="240" height="240" alt="Trận Đồ Bát Quái">Ban đêm</span><span class="pic"><img src="img/tran_do_day.jpg" width="240" height="240" alt="">Ban ngày</span><span class="pic"><img src="img/tran_do_asleep.jpg" width="240" height="240" alt="">Khi ngủ</span></span>
+      <b>Trận Đồ Bát Quái</b>Thái cực ở giữa, 8 quẻ và 24 tiết khí quay ngược chiều nhau. Ban đêm màu ngọc, ban ngày màu vàng kim.<br>
+      <span class="get">Tải gói .zip (5,7 MB)</span>
+    </a>
+    <a class="face" href="faces/HoDen.zip" download>
+      <span class="pics three"><span class="pic"><img src="img/ho_den_awake.jpg" data-gif="img/ho_den.gif" width="240" height="240" alt="Hố Đen">Ban đêm</span><span class="pic"><img src="img/ho_den_day.jpg" width="240" height="240" alt="">Ban ngày</span><span class="pic"><img src="img/ho_den_asleep.jpg" width="240" height="240" alt="">Khi ngủ</span></span>
+      <b>Hố Đen</b>Đĩa khí nóng xoáy quanh hố đen, ánh sáng bị bẻ cong quanh nó. Ban đêm xanh tím, ban ngày vàng cam.<br>
+      <span class="get">Tải gói .zip (11,0 MB)</span>
+    </a>
+    <a class="face" href="faces/LoiNangLuong.zip" download>
+      <span class="pics three"><span class="pic"><img src="img/loi_nang_luong_awake.jpg" data-gif="img/loi_nang_luong.gif" width="240" height="240" alt="Lõi Năng Lượng">Ban đêm</span><span class="pic"><img src="img/loi_nang_luong_day.jpg" width="240" height="240" alt="">Ban ngày</span><span class="pic"><img src="img/loi_nang_luong_asleep.jpg" width="240" height="240" alt="">Khi ngủ</span></span>
+      <b>Lõi Năng Lượng</b>Lõi năng lượng đập như nhịp tim, tia điện phóng ra ngoài. Ban đêm màu xanh, ban ngày vàng cam.<br>
+      <span class="get">Tải gói .zip (6,9 MB)</span>
+    </a>
     <a class="face" href="faces/ChristmasSnow.zip" download>
-      <span class="pics"><span class="pic"><img src="img/christmas.gif" width="240" height="240" alt="Christmas Snow">Lúc thức</span><span class="pic"><img src="img/christmas_asleep.jpg" width="240" height="240" alt="">Khi máy ngủ</span></span>
-      <b>Christmas Snow</b>Mặt Giáng sinh với bánh gừng, cây thông và tuyết rơi. Bản BClock cũ hơn 1.0.46 sẽ cho tuyết quay tròn.<br>
+      <span class="pics"><span class="pic"><img src="img/christmas_awake.jpg" data-gif="img/christmas.gif" width="240" height="240" alt="Christmas Snow">Lúc thức</span><span class="pic"><img src="img/christmas_asleep.jpg" width="240" height="240" alt="">Khi ngủ</span></span>
+      <b>Christmas Snow</b>Mặt Giáng sinh với bánh gừng, cây thông và tuyết rơi.<br>
       <span class="get">Tải gói .zip (982 KB)</span>
     </a>
   <ol class="steps">
@@ -126,9 +165,9 @@ h3 { font-size: 16px; font-weight: bold; margin: 18px 0 4px; color: #f2f3f5; }
   <h2 id="cai">CÀI ĐẶT</h2>
   <ol class="steps">
     <li>Máy cần được <b>root bằng AutoRoot</b>. BClock ghi vào app Đồng hồ bằng quyền root (công cụ <span class="k">/base/bin/u_root</span> của AutoRoot). </li>
-    <li>Tải file <b>BClock-1.0.46.bar</b> bằng nút ở trên.</li>
+    <li>Tải file <b>BClock-1.0.55.bar</b> bằng nút ở trên.</li>
     <li>Cài file đó bằng một trong hai cách:<br>
-      <b>Ngay trên điện thoại</b>: dùng app <a href="https://bberrylife.github.io/Pages/Bar-Installer.html">Bar Installer</a> (của tác giả Aleksandr, hướng dẫn trên trang BBerryLife). App này cũng cần máy đã root. Mở Bar Installer, chọn file <b>BClock-1.0.46.bar</b>, bấm <b>Install</b>.<br>
+      <b>Ngay trên điện thoại</b>: dùng app <a href="https://bberrylife.github.io/Pages/Bar-Installer.html">Bar Installer</a> (của tác giả Aleksandr, hướng dẫn trên trang BBerryLife). App này cũng cần máy đã root. Mở Bar Installer, chọn file <b>BClock-1.0.55.bar</b>, bấm <b>Install</b>.<br>
       <b>Từ máy tính</b>: bật <b>Development Mode</b> trên máy (Cài đặt (Settings) &rarr; Security and Privacy &rarr; Development Mode), rồi cài bằng một công cụ cài file .bar trên máy tính, qua cáp USB.</li>
     <li>Mở <b>BClock</b> trên màn hình chính.</li>
   </ol>
@@ -172,6 +211,9 @@ h3 { font-size: 16px; font-weight: bold; margin: 18px 0 4px; color: #f2f3f5; }
   <p class="cap">Mặt Sọc cam: bên trái lúc thức, bên phải khi máy ngủ</p>
   <p class="soft">Sau một lúc không dùng, máy ngủ và app Đồng hồ chuyển sang mặt tối hơn. Mặt bình thường được làm tối đi một nửa. Mặt nào có <b>mặt ngủ</b> riêng (như Sọc cam) thì hiện mặt ngủ đó, kim vẫn sáng và không có kim giây. Gói .zip tự tạo còn có thể kèm <b>kim riêng khi ngủ</b> (xem <a href="#tu-tao">Tự tạo mặt</a>).</p>
 
+  <h3>Mặt to</h3>
+  <p class="soft">Nút <b>Mặt to</b> có ở cả <b>Kim · ban ngày</b> và <b>Kim · ban đêm</b>, bật sẵn. Khi để đầu giường, mặt gần đầy màn hình, nên hàng báo thức ở dưới được ẩn đi. Muốn thấy hàng đó thì tắt <b>Mặt to</b> ở trang ban đêm rồi bấm <b>Áp dụng</b>.</p>
+
   <h3>Font và màu trên mặt kim</h3>
   <div class="box">
     <p><b>Font</b>: chọn một font thì app vẽ số lên mặt đồng hồ bằng font đó. Để <b>Gốc của BlackBerry</b> thì mặt giữ nguyên như ảnh.</p>
@@ -182,7 +224,7 @@ h3 { font-size: 16px; font-weight: bold; margin: 18px 0 4px; color: #f2f3f5; }
   <p class="soft">Ở mục <b>Thay từng ảnh</b>, bấm ô <b>Mặt</b>, <b>Kim giờ</b>, <b>Kim phút</b>, <b>Kim giây</b> (và <b>Khi ngủ</b> ở mặt ban đêm) để thay riêng ảnh đó. Muốn giữ mặt vừa ghép, bấm <b>Lưu vào bộ sưu tập</b>.</p>
 
   <h3>Xoá mặt</h3>
-  <p class="soft">Chọn một mặt bạn đã thêm, rồi bấm <b>Xoá mặt này khỏi bộ sưu tập</b>. Mặt có sẵn của app không xoá được. Bộ sưu tập giữ được tối đa <b>6 mặt của bạn</b>.</p>
+  <p class="soft">Chọn một mặt bạn đã thêm, rồi bấm <b>Xoá mặt này khỏi bộ sưu tập</b>. Mặt có sẵn của app không xoá được. Bộ sưu tập giữ được tối đa <b>10 mặt của bạn</b>. Khi đã đủ, bạn vẫn bấm <b>+</b> được để cập nhật mặt đang có: gói trùng tên sẽ thay mặt cũ.</p>
 
   <h2 id="tu-tao">TỰ TẠO MẶT ĐỒNG HỒ</h2>
   <h3>Cách đơn giản nhất: một ảnh</h3>
@@ -254,15 +296,19 @@ No large bright areas. No hands, no watch case, no bezel, no strap, no logo or t
     <tr><td class="f">led_khuon.png</td><td>mặt đồng hồ có các lỗ trong suốt, đứng yên ở trên</td><td class="r">phải có</td></tr>
     <tr><td class="f">led_quay.png</td><td>ảnh thứ hai cũng quay, nền trong suốt: chữ, mây, đàn chim…</td><td class="r">không bắt buộc</td></tr>
     <tr><td class="f">led_khuon_ngu.png</td><td>khuôn khi máy ngủ, lỗ mờ hơn. Thiếu thì khi ngủ đèn tắt.</td><td class="r">không bắt buộc</td></tr>
+    <tr><td class="f">led_dong_01.png<br>led_dong_02.png<br>…</td><td>phim: 2 đến 36 ảnh nền trong suốt chiếu lần lượt rồi lặp lại. Phim nằm trên <span class="k">led_quay.png</span> và quay cùng nó; ghi <span class="k">quay = 0</span> thì cả hai đứng yên.</td><td class="r">không bắt buộc</td></tr>
     <tr><td class="f">led.txt</td><td>tốc độ quay hoặc rơi, màu chữ ngày</td><td class="r">không bắt buộc</td></tr>
   </table>
+  <p class="soft"><b>Cảnh ban ngày</b>: thêm <span class="k">_ngay</span> vào tên ảnh, ảnh đó sẽ dùng từ 6 giờ sáng đến 6 giờ tối: <span class="k">mat_ngay.png</span>, <span class="k">ngu_ngay.png</span>, <span class="k">led_ngay.png</span>, <span class="k">led_quay_ngay.png</span>, <span class="k">led_khuon_ngay.png</span>, <span class="k">led_khuon_ngu_ngay.png</span>, <span class="k">led_dong_ngay_01.png</span>… Phim ban ngày phải có cùng số ảnh với phim ban đêm.</p>
+  <p class="soft"><b>Dấu báo thức</b> (mặt nào cũng dùng được, không cần LED): <span class="k">bao_thuc.png</span> cho buổi sáng, <span class="k">bao_thuc_chieu.png</span> cho buổi chiều, thêm <span class="k">_ngu</span> cho lúc máy ngủ. Ảnh tối đa 48 × 48 px, nền trong suốt.</p>
   <p class="soft">Nội dung <span class="k">led.txt</span>, mỗi dòng một mục:</p>
   <pre class="prompt" style="padding-top:12px">led = 16        số giây một vòng của led.png
 quay = -27      số giây một vòng của led_quay.png, dấu trừ là quay ngược
 mau = #DDE0FF   màu của ngày và SA/CH
 mau_ngu = #8A8CA0   màu chữ khi máy ngủ (thiếu thì lấy mau làm tối đi)
 led_roi = 22    led.png rơi xuống thay vì quay: số giây rơi hết một chiều cao ảnh
-quay_roi = 14   như trên, cho led_quay.png; dấu trừ là bay lên</pre>
+quay_roi = 14   như trên, cho led_quay.png; dấu trừ là bay lên
+dong = 6        số giây chiếu hết một vòng phim led_dong</pre>
   <div class="note"><b>Lưu ý</b><br>
     Trong file thật chỉ ghi phần <span class="k">led = 16</span>, đừng chép phần giải thích phía sau.<br>
     Vẫn cần <span class="k">mat.png</span>, vì bìa thu nhỏ của app Đồng hồ dùng ảnh này.<br>
@@ -273,7 +319,7 @@ quay_roi = 14   như trên, cho led_quay.png; dấu trừ là bay lên</pre>
 
   <h3 id="kich-thuoc">Kích thước ảnh hợp lệ</h3>
   <div class="box">
-    <p><b>Mọi ảnh</b>: PNG hoặc JPG, tối đa 8 MB, mỗi cạnh tối đa 4000 px. File .zip tối đa 32 MB.</p>
+    <p><b>Mọi ảnh</b>: PNG hoặc JPG, tối đa 8 MB, mỗi cạnh tối đa 4000 px. File .zip tối đa 32 MB, giải nén ra tối đa 64 MB.</p>
     <p><b>Ảnh mặt</b> (mat, ngu, hoặc ảnh lẻ): hình vuông, mỗi cạnh từ 300 px. Nên dùng 432 × 432 px trở lên.</p>
     <p><b>Ảnh kim</b>: vuông như ảnh mặt (từ 300 px), hoặc một dải hẹp dựng đứng cao ít nhất 100 px. Ảnh nằm ngang không được nhận.</p>
     <p>Ảnh sai quy định sẽ bị từ chối, app báo lý do kèm kích thước thật của ảnh. Ví dụ: <i>“ảnh mặt phải vuông (1086 x 1448 px)”</i>.</p>
@@ -289,6 +335,7 @@ quay_roi = 14   như trên, cho led_quay.png; dấu trừ là bay lên</pre>
 
   <h2>CÀI ĐẶT VÀ NGÔN NGỮ</h2>
   <p class="soft">Mục <b>Cài đặt</b> ở cuối thanh bên cho chọn <b>Tiếng Việt</b> hoặc <b>English</b>. Phiên bản app ghi ngay dưới mục này.</p>
+  <p class="soft">Nút <b>Chữ tiếng Anh trên đồng hồ</b> đổi chữ trong app Đồng hồ: “16 WED” và AM/PM thay cho “TH 4, 16” và SA/CH. Bấm <b>Áp dụng</b> để thấy.</p>
 
   <h2 id="goc">TRẢ VỀ GỐC</h2>
   <p class="soft">Bấm nút ba chấm ở thanh dưới, chọn <b>Trả tất cả về gốc</b>, rồi xác nhận <b>Trả về gốc</b>. Cả 4 mặt của app Đồng hồ trở về như ban đầu của BlackBerry. Các mặt trong bộ sưu tập vẫn được giữ, chọn lại lúc nào cũng được.</p>
@@ -299,10 +346,10 @@ quay_roi = 14   như trên, cho led_quay.png; dấu trừ là bay lên</pre>
     <p><b>Áp dụng xong nhưng app Đồng hồ chưa đổi?</b><br>BClock đóng app Đồng hồ khi áp dụng: mở lại app Đồng hồ là thấy. Nếu app báo “Áp dụng chưa xong”, bấm <b>Áp dụng</b> lần nữa.</p>
     <p><b>App báo “Máy chưa được root bằng AutoRoot”?</b><br>BClock cần công cụ root của AutoRoot để ghi vào app Đồng hồ. Không có quyền root thì chỉ xem trước được, không áp dụng được.</p>
     <p><b>Chọn font cho mặt kim nhưng số trên mặt bị chồng?</b><br>Mặt đã có số sẵn trong ảnh thì để font <b>Gốc của BlackBerry</b>. Font chỉ nên dùng cho mặt trơn, không có số.</p>
-    <p><b>Mặt LED có tốn pin không?</b><br>Có, vì màn hình vẽ lại liên tục. Đo trên Q20: khi mở app Đồng hồ, mặt LED dùng khoảng 35–45% một nhân CPU, khi máy ngủ ở chế độ đầu giường khoảng 20%, còn mặt thường khoảng 1%. Nên cắm sạc khi để đầu giường.</p>
-    <p><b>Mặt LED đứng yên?</b><br>Gói cần BClock 1.0.44 trở lên. Nếu app báo máy có bản app Đồng hồ khác thì mặt vẫn dùng được nhưng không chuyển động.</p>
+    <p><b>Mặt LED có tốn pin không?</b><br>Có, vì màn hình vẽ lại liên tục. Đo trên Q20: khi mở app Đồng hồ, mặt LED dùng khoảng 30–45% một nhân CPU, khi máy ngủ ở chế độ đầu giường khoảng 20–35%, còn mặt thường khoảng 1%. Nên cắm sạc khi để đầu giường.</p>
+    <p><b>Mặt LED đứng yên?</b><br>Cài BClock 1.0.55 rồi thêm lại gói và bấm <b>Áp dụng</b>. Nếu app báo máy có bản app Đồng hồ khác thì mặt vẫn dùng được nhưng không chuyển động.</p>
     <p><b>Thêm ảnh bị từ chối?</b><br>Xem phần <a href="#kich-thuoc">Kích thước ảnh hợp lệ</a>. Lỗi hay gặp nhất là ảnh mặt không vuông.</p>
-    <p><b>Bộ sưu tập báo đã đủ?</b><br>Bạn giữ được tối đa 6 mặt của mình. Chọn một mặt cũ, bấm <b>Xoá mặt này khỏi bộ sưu tập</b> để có chỗ.</p>
+    <p><b>Bộ sưu tập báo đã đủ?</b><br>Bạn giữ được tối đa 10 mặt của mình. Chọn một mặt cũ, bấm <b>Xoá mặt này khỏi bộ sưu tập</b> để có chỗ.</p>
   </div>
 
   <h2>CÙNG TÁC GIẢ</h2>
@@ -314,6 +361,7 @@ quay_roi = 14   như trên, cho led_quay.png; dấu trừ là bay lên</pre>
   <p class="foot">Tác giả: DangDHH &middot; Telegram <a href="https://t.me/dangdhh">@dangdhh</a></p>
 </div>
 <script src="https://danghhdang.github.io/apps.js"></script>
+<script src="faces.js"></script>
 <script>
 // Copies one prompt; old browsers (BB10) fall back to selecting the text for a manual copy.
 function copyPrompt(id, btn) {
