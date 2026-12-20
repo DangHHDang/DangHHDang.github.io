@@ -53,6 +53,15 @@
             icon: ROOT + 'icons/b-clock.png',
             color: '#7fd86a',
             newUntil: '2027-01-14'
+        },
+        {
+            id: 'bthemes',
+            name: 'BThemes',
+            desc: 'Sáu theme cho Phone, Hub, SMS, Danh bạ, Cài đặt và icon màn hình chính. Cần máy đã root.',
+            url: ROOT + 'bthemes/',
+            icon: ROOT + 'icons/bthemes.png',
+            color: '#e6b95c',
+            newUntil: '2027-01-20'
         }
     ];
 
