@@ -57,7 +57,7 @@
         {
             id: 'bthemes',
             name: 'BThemes',
-            desc: 'Sáu theme cho Phone, Hub, SMS, Danh bạ, Cài đặt và icon màn hình chính. Cần máy đã root.',
+            desc: 'Sáu bộ icon màn hình chính cho các app có sẵn. Cần máy đã root.',
             url: ROOT + 'bthemes/',
             icon: ROOT + 'icons/bthemes.png',
             color: '#e6b95c',
