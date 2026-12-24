@@ -72,9 +72,9 @@ h3 { font-size: 16px; font-weight: bold; margin: 18px 0 4px; color: #f2f3f5; }
     <img class="appicon" src="icon.png" alt="">
     <h1>BClock</h1>
     <p class="lead">New fonts, colours and faces for the Clock app built into BlackBerry 10</p>
-    <div class="pills"><span class="pill">Version 1.0.55</span><span class="pill">3.9 MB</span><span class="pill">Vietnamese · English</span><span class="pill">Free</span></div>
-    <a class="btn" href="BClock-1.0.55.bar">Download (.bar)</a>
-    <p class="req">BB10 10.3, rooted with AutoRoot &middot; tested on a BlackBerry Classic (Q20)</p>
+    <div class="pills"><span class="pill">Version 1.0.56</span><span class="pill">3.9 MB</span><span class="pill">Vietnamese · English</span><span class="pill">Free</span></div>
+    <a class="btn" href="BClock-1.0.56.bar">Download (.bar)</a>
+    <p class="req">BB10 10.3, rooted with AutoRoot &middot; tested on a BlackBerry Classic (Q20) &middot; Passport: supported since 1.0.56, not yet tested on a real one</p>
   </div>
 
   <h2>CONTENTS</h2>
@@ -94,6 +94,7 @@ h3 { font-size: 16px; font-weight: bold; margin: 18px 0 4px; color: #f2f3f5; }
 
   <h2 id="new">NEW SINCE 1.0.46</h2>
   <ul class="feat">
+    <li><b>Passport support (1.0.56)</b>Older versions said “Applied” on a Passport but the clock did not change. This one writes the Passport’s own files; it has not been tested on a real Passport yet.</li>
     <li><b>Five new LED faces</b>Nine Swords and the Moon, A Mortal’s Journey, Eight Trigrams, Black Hole, Energy Core. <a href="#animated">See and download them</a>.</li>
     <li><b>Day and night scenes</b>One face, two scenes: from 6 in the morning to 6 in the evening it shows its day scene by itself.</li>
     <li><b>Bigger face</b>A larger analog face in the Clock app, and one that nearly fills the screen at the bedside.</li>
@@ -113,7 +114,7 @@ h3 { font-size: 16px; font-weight: bold; margin: 18px 0 4px; color: #f2f3f5; }
   </ul>
 
   <h2 id="animated">GET ANIMATED LED FACES</h2>
-  <p class="soft">Tap a face to download its .zip pack. Use BClock <b>1.0.55</b>: older versions do not show the films, day scenes and alarm markers of the new faces.</p>
+  <p class="soft">Tap a face to download its .zip pack. Use BClock <b>1.0.56</b>: older versions do not show the films, day scenes and alarm markers of the new faces.</p>
     <a class="face" href="faces/CuuKiemVanNguyet.zip" download>
       <span class="pics three"><span class="pic"><img src="img/cuu_kiem_awake.jpg" data-gif="img/cuu_kiem.gif" width="240" height="240" alt="Nine Swords and the Moon">Night</span><span class="pic"><img src="img/cuu_kiem_day.jpg" width="240" height="240" alt="">Day</span><span class="pic"><img src="img/cuu_kiem_asleep.jpg" width="240" height="240" alt="">Asleep</span></span>
       <b>Nine Swords and the Moon</b>A swordsman rides a flying sword before a big moon, nine swords fly around the dial, and the hours are the 12 zodiac signs. By day: the sun, jade mountains and cranes.<br>
@@ -164,9 +165,9 @@ h3 { font-size: 16px; font-weight: bold; margin: 18px 0 4px; color: #f2f3f5; }
   <h2 id="install">INSTALL</h2>
   <ol class="steps">
     <li>The phone must be <b>rooted with AutoRoot</b>. BClock writes into the Clock app as root, through AutoRoot's tool <span class="k">/base/bin/u_root</span>. </li>
-    <li>Download <b>BClock-1.0.55.bar</b> with the button above.</li>
+    <li>Download <b>BClock-1.0.56.bar</b> with the button above.</li>
     <li>Install it in one of two ways:<br>
-      <b>On the phone itself</b>: with the <a href="https://bberrylife.github.io/Pages/Bar-Installer.html">Bar Installer</a> app (by Aleksandr; the guide on BBerryLife is in Vietnamese). It also needs a rooted phone. Open Bar Installer, choose <b>BClock-1.0.55.bar</b> and tap <b>Install</b>.<br>
+      <b>On the phone itself</b>: with the <a href="https://bberrylife.github.io/Pages/Bar-Installer.html">Bar Installer</a> app (by Aleksandr; the guide on BBerryLife is in Vietnamese). It also needs a rooted phone. Open Bar Installer, choose <b>BClock-1.0.56.bar</b> and tap <b>Install</b>.<br>
       <b>From a computer</b>: turn on <b>Development Mode</b> on the phone (Settings &rarr; Security and Privacy &rarr; Development Mode), then install with a .bar installer on the computer, over USB.</li>
     <li>Open <b>BClock</b> from the home screen.</li>
     <li>The app opens in Vietnamese. To switch: open the sidebar, choose <b>Cài đặt</b> (the last entry, with the gear), then <b>English</b>.</li>
@@ -348,7 +349,7 @@ film = 6          seconds for one round of the led_frame pictures</pre>
     <p><b>The app says “The phone is not rooted with AutoRoot”?</b><br>BClock needs AutoRoot's root tool to write into the Clock app. Without root you can only preview, not apply.</p>
     <p><b>I chose a font for an analog face and the numerals overlap?</b><br>When the dial picture already has numerals, keep the font at <b>BlackBerry stock</b>. Fonts are meant for plain dials without numerals.</p>
     <p><b>Do LED faces use more battery?</b><br>Yes, because the screen is redrawn all the time. Measured on a Q20: an LED face takes about 30–45% of one CPU core while the Clock app is open and about 20–35% while asleep in bedside mode; a normal face takes about 1%. Keep the phone on its charger at the bedside.</p>
-    <p><b>The LED face stands still?</b><br>Install BClock 1.0.55, add the pack again and tap <b>Apply</b>. If the app says that your phone has another version of the Clock app, the face works but does not move.</p>
+    <p><b>The LED face stands still?</b><br>Install BClock 1.0.56, add the pack again and tap <b>Apply</b>. If the app says that your phone has another version of the Clock app, the face works but does not move.</p>
     <p><b>My picture was refused?</b><br>See <a href="#sizes">Valid picture sizes</a>. The most common reason is a dial picture that is not square.</p>
     <p><b>The gallery says it is full?</b><br>You can keep up to 10 faces of your own. Choose an old one and tap <b>Delete this face from the gallery</b> to make room.</p>
   </div>
