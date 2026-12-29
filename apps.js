@@ -62,6 +62,15 @@
             icon: ROOT + 'icons/bthemes.png',
             color: '#e6b95c',
             newUntil: '2027-01-20'
+        },
+        {
+            id: 'mybb',
+            name: 'myBB',
+            desc: 'Đèn bàn phím nháy khi có cuộc gọi và tin nhắn SMS. Cần máy đã root.',
+            url: ROOT + 'mybb/',
+            icon: ROOT + 'icons/mybb.png',
+            color: '#ee7a68',
+            newUntil: '2027-01-29'
         }
     ];
 
