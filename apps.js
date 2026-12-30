@@ -57,7 +57,7 @@
         {
             id: 'bthemes',
             name: 'BThemes',
-            desc: 'Mười bốn bộ icon màn hình chính cho các app có sẵn. Cần máy đã root.',
+            desc: 'Mười sáu bộ icon màn hình chính cho các app có sẵn. Cần máy đã root.',
             url: ROOT + 'bthemes/',
             icon: ROOT + 'icons/bthemes.png',
             color: '#e6b95c',
