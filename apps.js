@@ -158,7 +158,7 @@
             if (APPS[i].id !== current) html += card(APPS[i], large);
         }
         if (!html) return; // nothing else to show: keep the page's own fallback
-        if (current) html += '<p class="ef-all"><a href="' + ROOT + '">' + t('Xem tất cả app cùng họ Encore', 'See all Encore apps') + ' &rsaquo;</a></p>';
+        if (current) html += '<p class="ef-all"><a href="' + ROOT + t('', 'en.html') + '">' + t('Xem tất cả app cùng họ Encore', 'See all Encore apps') + ' &rsaquo;</a></p>';
         addStyle();
         box.innerHTML = html;
     }

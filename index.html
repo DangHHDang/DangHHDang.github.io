@@ -4,7 +4,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Họ Encore · Ứng dụng cho BlackBerry 10</title>
-<meta name="description" content="Encore Music, Encore Flash, Lịch Việt, BClock, BThemes, myBB và các app khác cho BlackBerry 10. Miễn phí, không quảng cáo, không cần mạng.">
+<meta name="description" content="Encore Music, Encore Flash, Lịch Việt, BClock, BThemes, myBB, BHalo và các app khác cho BlackBerry 10. Miễn phí, không quảng cáo, không cần mạng.">
+<link rel="canonical" href="https://danghhdang.github.io/">
+<link rel="alternate" hreflang="vi" href="https://danghhdang.github.io/">
+<link rel="alternate" hreflang="en" href="https://danghhdang.github.io/en.html">
+<link rel="alternate" hreflang="x-default" href="https://danghhdang.github.io/en.html">
 <!--
   Plain CSS for the old BlackBerry 10 browser: floats and inline-blocks, no flexbox or grid; gradients have a plain
   colour first. The app cards come from apps.js, the one list of Encore apps.
@@ -14,6 +18,13 @@ body { background: #0b0d11; color: #f2f3f5; font-family: sans-serif; margin: 0; 
 .wrap { max-width: 560px; margin: 0 auto; padding: 0 16px 28px; }
 a { color: #ffc21a; }
 
+/* the languages: flag and letters, the current one lit */
+.bar { overflow: hidden; padding: 14px 0 10px; }
+.lang { float: right; border: 1px solid #262a33; border-radius: 18px; background: #13161c; font-size: 12px; font-weight: bold; overflow: hidden; }
+.lang a, .lang span { float: left; padding: 7px 9px; color: #c9ced6; line-height: 18px; text-decoration: none; }
+.lang span { background: #ffc21a; color: #1a1400; }
+.lang img { width: 24px; height: 16px; margin-right: 5px; border: 0; vertical-align: -3px; }
+
 .hero { position: relative; overflow: hidden; margin: 0 -16px; padding: 34px 20px 26px; text-align: center;
         background: #12151b;
         background: -webkit-radial-gradient(70% 0%, circle, rgba(255, 194, 26, 0.22), rgba(18, 21, 27, 0) 60%),
@@ -22,7 +33,7 @@ a { color: #ffc21a; }
                     radial-gradient(circle at 10% 100%, rgba(43, 217, 160, 0.20), rgba(18, 21, 27, 0) 60%), #12151b;
         border-bottom: 1px solid #1e222a; }
 .icons { height: 84px; margin-bottom: 14px; }
-.icons img { width: 60px; height: 60px; border-radius: 15px; margin: 0 -6px; vertical-align: middle;
+.icons img { width: 52px; height: 52px; border-radius: 13px; margin: 0 -6px; vertical-align: middle;
              box-shadow: 0 6px 18px rgba(0, 0, 0, 0.5); }
 .icons img.front { width: 72px; height: 72px; border-radius: 18px; position: relative; z-index: 1; }
 .kicker { font-size: 12px; font-weight: bold; letter-spacing: 2px; color: #ffc21a; margin: 0; }
@@ -47,9 +58,13 @@ h2 { font-size: 12px; font-weight: bold; letter-spacing: 1.5px; color: #8c93a3; 
 </head>
 <body>
 <div class="wrap">
+  <div class="bar">
+    <div class="lang"><span><img src="icons/co_vi.png" alt="">VI</span><a href="en.html" hreflang="en" lang="en" title="English"><img src="icons/co_en.png" alt="English">EN</a></div>
+  </div>
+
   <div class="hero">
     <div class="icons">
-      <img src="icons/encore-music.png" alt=""><img class="front" src="icons/encore-flash.png" alt=""><img src="icons/lich-viet.png" alt=""><img src="icons/b-clock.png" alt=""><img src="icons/bthemes.png" alt=""><img src="icons/mybb.png" alt="">
+      <img src="icons/encore-music.png" alt=""><img class="front" src="icons/encore-flash.png" alt=""><img src="icons/lich-viet.png" alt=""><img src="icons/b-clock.png" alt=""><img src="icons/bthemes.png" alt=""><img src="icons/mybb.png" alt=""><img src="icons/b-assistive.png" alt="">
     </div>
     <p class="kicker">HỌ ENCORE</p>
     <h1>Ứng dụng cho BlackBerry&nbsp;10</h1>

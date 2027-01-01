@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Encore · Apps for BlackBerry 10</title>
+<meta name="description" content="Encore Music, Encore Flash, Lịch Việt, BClock, BThemes, myBB, BHalo and more apps for BlackBerry 10. Free, no ads.">
+<link rel="canonical" href="https://danghhdang.github.io/en.html">
+<link rel="alternate" hreflang="vi" href="https://danghhdang.github.io/">
+<link rel="alternate" hreflang="en" href="https://danghhdang.github.io/en.html">
+<link rel="alternate" hreflang="x-default" href="https://danghhdang.github.io/en.html">
+<!--
+  Plain CSS for the old BlackBerry 10 browser: floats and inline-blocks, no flexbox or grid; gradients have a plain
+  colour first. The app cards come from apps.js, the one list of Encore apps.
+-->
+<style>
+body { background: #0b0d11; color: #f2f3f5; font-family: sans-serif; margin: 0; padding: 0; line-height: 1.5; }
+.wrap { max-width: 560px; margin: 0 auto; padding: 0 16px 28px; }
+a { color: #ffc21a; }
+
+/* the languages: flag and letters, the current one lit */
+.bar { overflow: hidden; padding: 14px 0 10px; }
+.lang { float: right; border: 1px solid #262a33; border-radius: 18px; background: #13161c; font-size: 12px; font-weight: bold; overflow: hidden; }
+.lang a, .lang span { float: left; padding: 7px 9px; color: #c9ced6; line-height: 18px; text-decoration: none; }
+.lang span { background: #ffc21a; color: #1a1400; }
+.lang img { width: 24px; height: 16px; margin-right: 5px; border: 0; vertical-align: -3px; }
+
+.hero { position: relative; overflow: hidden; margin: 0 -16px; padding: 34px 20px 26px; text-align: center;
+        background: #12151b;
+        background: -webkit-radial-gradient(70% 0%, circle, rgba(255, 194, 26, 0.22), rgba(18, 21, 27, 0) 60%),
+                    -webkit-radial-gradient(10% 100%, circle, rgba(43, 217, 160, 0.20), rgba(18, 21, 27, 0) 60%), #12151b;
+        background: radial-gradient(circle at 70% 0%, rgba(255, 194, 26, 0.22), rgba(18, 21, 27, 0) 60%),
+                    radial-gradient(circle at 10% 100%, rgba(43, 217, 160, 0.20), rgba(18, 21, 27, 0) 60%), #12151b;
+        border-bottom: 1px solid #1e222a; }
+.icons { height: 84px; margin-bottom: 14px; }
+.icons img { width: 52px; height: 52px; border-radius: 13px; margin: 0 -6px; vertical-align: middle;
+             box-shadow: 0 6px 18px rgba(0, 0, 0, 0.5); }
+.icons img.front { width: 72px; height: 72px; border-radius: 18px; position: relative; z-index: 1; }
+.kicker { font-size: 12px; font-weight: bold; letter-spacing: 2px; color: #ffc21a; margin: 0; }
+h1 { font-size: 28px; font-weight: normal; margin: 2px 0 8px; letter-spacing: -0.5px; line-height: 1.25; }
+.lead { color: #c9ced6; font-size: 16px; margin: 0 auto; max-width: 420px; }
+.pills { margin-top: 18px; }
+.pill { display: inline-block; margin: 3px 1px; padding: 4px 10px; border: 1px solid #2e333d; border-radius: 16px;
+        color: #c9ced6; font-size: 12px; background: rgba(255, 255, 255, 0.03); }
+
+h2 { font-size: 12px; font-weight: bold; letter-spacing: 1.5px; color: #8c93a3; margin: 30px 0 4px; }
+.soft { color: #98a0ac; font-size: 14px; }
+.steps { margin: 10px 0 0; padding: 0; list-style: none; counter-reset: step; }
+.steps li { position: relative; margin: 0 0 12px; padding: 0 0 0 40px; color: #c9ced6; font-size: 14px; }
+.steps li:before { counter-increment: step; content: counter(step); position: absolute; left: 0; top: -1px;
+                   width: 26px; height: 26px; line-height: 26px; text-align: center; border-radius: 13px;
+                   background: #1c2028; color: #ffc21a; font-weight: bold; font-size: 13px; }
+.note { margin-top: 26px; padding: 14px 16px; border-radius: 16px; background: #161920; color: #98a0ac;
+        font-size: 13px; }
+.foot { margin-top: 30px; text-align: center; color: #5e6672; font-size: 12px; }
+.foot a { color: #8c93a3; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="bar">
+    <div class="lang"><a href="./" hreflang="vi" lang="vi" title="Tiếng Việt"><img src="icons/co_vi.png" alt="Tiếng Việt">VI</a><span><img src="icons/co_en.png" alt="">EN</span></div>
+  </div>
+
+  <div class="hero">
+    <div class="icons">
+      <img src="icons/encore-music.png" alt=""><img class="front" src="icons/encore-flash.png" alt=""><img src="icons/lich-viet.png" alt=""><img src="icons/b-clock.png" alt=""><img src="icons/bthemes.png" alt=""><img src="icons/mybb.png" alt=""><img src="icons/b-assistive.png" alt="">
+    </div>
+    <p class="kicker">THE ENCORE FAMILY</p>
+    <h1>Apps for BlackBerry&nbsp;10</h1>
+    <p class="lead">Small, good-looking apps that do one thing and do it well. Made for the BlackBerry&nbsp;Classic and other BB10&nbsp;phones.</p>
+    <div class="pills">
+      <span class="pill">Free</span><span class="pill">No ads</span>
+    </div>
+  </div>
+
+  <h2>APPS</h2>
+  <div id="encore-family" data-current="" data-style="large">
+    <p><a href="https://danghhdang.github.io/encore-music/">Encore Music</a>: music player.</p>
+    <p><a href="https://danghhdang.github.io/encore-flash/">Encore Flash</a>: blinks the camera flash on calls and messages.</p>
+    <p><a href="https://danghhdang.github.io/lich-viet/">Lịch Việt</a>: Vietnamese lunar and solar calendar.</p>
+    <p><a href="https://danghhdang.github.io/b-clock/en.html">BClock</a>: fonts, colours and faces for the Clock app.</p>
+    <p><a href="https://danghhdang.github.io/bthemes/en.html">BThemes</a>: themes for the home screen icons and inside Phone, Hub, SMS, Contacts and Settings.</p>
+    <p><a href="https://danghhdang.github.io/mybb/">myBB</a>: blinks the keyboard light on calls and messages.</p>
+    <p><a href="https://danghhdang.github.io/b-assistive/en.html">BHalo</a>: a floating button like on an iPhone, and a light round the screen on calls.</p>
+  </div>
+  <p class="soft">The pages of Encore Music, Encore Flash, Lịch Việt and myBB are in Vietnamese only. The download button there says <b>Tải về</b>.</p>
+
+  <h2>INSTALL</h2>
+  <ol class="steps">
+    <li>Open this page in the browser of your BlackBerry, choose an app and tap <b>Download</b> (<b>Tải về</b>).</li>
+    <li>Open the file from Downloads and choose to install it.</li>
+    <li>If the phone does not allow it, go to Settings &rarr; App Manager &rarr; Installing Apps and allow apps from other sources.</li>
+    <li>For a new version, download it and install it over the old one. Your data stays.</li>
+  </ol>
+  <p class="soft"><b>BClock</b>, <b>BThemes</b>, <b>myBB</b> and <b>BHalo</b> are native BB10 apps (.bar files) and need a rooted phone, so they are installed in another way: see the install steps on the pages of <a href="https://danghhdang.github.io/b-clock/en.html#install">BClock</a>, <a href="https://danghhdang.github.io/bthemes/en.html#cai">BThemes</a>, <a href="https://danghhdang.github.io/mybb/#cai">myBB</a> and <a href="https://danghhdang.github.io/b-assistive/en.html#install">BHalo</a>.</p>
+
+  <h2>GUIDES</h2>
+  <p class="soft"><a href="https://danghhdang.github.io/guides/icon-changer/en.html">Make your own icon changer app for BlackBerry 10</a>: step by step, for people who have never programmed. Every file and every piece of code is explained.</p>
+
+  <div class="note">Tested on a BlackBerry Classic (Q20) with BB10 10.3.3. Other BB10 phones may work but have not been tried.</div>
+
+  <p class="foot">By: DangDHH &middot; <a href="https://github.com/DangHHDang">GitHub</a></p>
+</div>
+<script src="https://danghhdang.github.io/apps.js"></script>
+</body>
+</html>
