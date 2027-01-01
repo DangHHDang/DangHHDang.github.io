@@ -1,0 +1,583 @@
+<!DOCTYPE html>
+<html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Tự làm app đổi icon cho BlackBerry 10</title>
+<meta name="description" content="Hướng dẫn từng bước cho người không biết lập trình: tự tạo app đổi icon màn hình chính BB10, mỗi đoạn code đều có giải thích.">
+<link rel="canonical" href="https://danghhdang.github.io/guides/icon-changer/">
+<link rel="icon" href="https://danghhdang.github.io/icons/bthemes.png">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Tự làm app đổi icon cho BlackBerry 10">
+<meta property="og:description" content="Hướng dẫn từng bước cho người không biết lập trình: tự tạo app đổi icon màn hình chính BB10, mỗi đoạn code đều có giải thích.">
+<meta property="og:url" content="https://danghhdang.github.io/guides/icon-changer/">
+<meta property="og:image" content="https://danghhdang.github.io/guides/icon-changer/preview.png">
+<style>
+body{font:17px/1.65 "Segoe UI",system-ui,sans-serif;color:#1f2933;background:#fff;max-width:800px;margin:0 auto;padding:40px 20px 80px}
+h1{font-size:32px;line-height:1.25;margin:0 0 12px}h2{font-size:25px;margin:52px 0 10px;padding-top:22px;border-top:2px solid #1f2933}
+h3{font-size:20px;margin:32px 0 6px}h4{font-size:17px;margin:26px 0 2px}h4+p{margin-top:2px}
+code{font:15px Consolas,monospace;background:#eef2f5;padding:1px 5px;border-radius:4px;overflow-wrap:anywhere}h3 code{font-size:19px}
+pre{background:#1b2430;color:#e8eef4;padding:14px 16px;border-radius:8px;overflow-x:auto;margin:10px 0}pre.dai{max-height:340px;overflow-y:auto}
+pre code{background:none;color:inherit;padding:0;font-size:14px;line-height:1.5;overflow-wrap:normal}
+li{margin:7px 0}a{color:#0b62a8}.chuy{border-left:4px solid #c77700;background:#fff6e6;padding:10px 16px;margin:18px 0}
+table{border-collapse:collapse;width:100%}td,th{text-align:left;vertical-align:top;padding:9px 10px;border-bottom:1px solid #d9e0e6}th{background:#f4f7f9}
+.file{border-top:1px solid #d9e0e6;margin-top:36px;padding-top:4px}
+.chep{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center}button{font:600 16px "Segoe UI",sans-serif;background:#0b62a8;color:#fff;border:0;border-radius:6px;padding:9px 16px;cursor:pointer}button:hover{background:#084b82}
+.ve{font-size:15px;margin:0 0 18px}.cuoi{margin-top:48px;padding-top:16px;border-top:1px solid #d9e0e6;color:#52606d;font-size:15px}
+.ten{columns:2;column-gap:28px;padding-left:20px}.ten li{break-inside:avoid;margin:4px 0}@media(max-width:600px){.ten{columns:1}}
+</style></head><body>
+<p class="ve"><a href="https://danghhdang.github.io/">← Các app cho BlackBerry 10</a></p>
+<h1>Tự làm app đổi icon cho BlackBerry 10</h1>
+<p>Bạn sẽ tự tạo một app có hai nút: <b>Dùng bộ icon này</b> và <b>Trả về icon gốc</b>. App gồm sáu file chữ. Bạn tạo từng file một, và mỗi đoạn trong file đều có lời giải thích nó làm gì.</p>
+<p>Không cần biết lập trình, và không cần gõ code: mỗi file có nút chép sẵn. Phần giải thích là để bạn hiểu và biết chỗ nào sửa được.</p>
+
+<h2>Các phần của app nối với nhau thế nào</h2>
+<ol>
+<li>Bạn bấm nút trên màn hình. Màn hình nằm trong <code>main.qml</code>.</li>
+<li><code>main.qml</code> báo cho <code>main.cpp</code>.</li>
+<li><code>main.cpp</code> chạy <code>change_icons.sh</code> bằng quyền root.</li>
+<li><code>change_icons.sh</code> mở <code>icon_list.txt</code> để biết icon nằm ở đâu, rồi thay từng icon.</li>
+</ol>
+<p>Hai file còn lại dùng lúc tạo app: <code>bar-descriptor.xml</code> ghi tên và số bản của app, <code>build.ps1</code> gom tất cả thành một file để cài.</p>
+
+<h2>Cần có</h2>
+<ul>
+<li>Máy tính Windows 10 hoặc 11 (64-bit), trống khoảng 10 GB.</li>
+<li>Cáp USB nối được điện thoại với máy tính.</li>
+<li>Điện thoại BlackBerry 10 <b>đã root bằng AutoRoot</b>. Icon nằm trong vùng hệ thống, chưa root thì app không thay được.</li>
+</ul>
+<div class="chuy"><b>Về root:</b> hướng dẫn này không dạy root. Công cụ ở <a href="https://bb10.root.sx/">bb10.root.sx</a>, do một cá nhân làm. Root phải nạp lại hệ điều hành và có thể làm hỏng máy, nên hãy sao lưu và đọc kỹ trước khi làm.</div>
+
+<h2 id="o-dia">Chọn ổ đĩa</h2>
+<p>Hướng dẫn này làm trên ổ C, với hai thư mục dưới đây. Đó chỉ là ví dụ, bạn đặt ở ổ khác hoặc đổi tên tuỳ ý.</p>
+<table>
+<tr><th>Trong hướng dẫn</th><th>Chứa gì</th><th>Nếu bạn đổi chỗ</th></tr>
+<tr><td><code>C:\bbndk</code></td><td>Bộ công cụ BlackBerry và Java, khoảng 4 GB</td><td>Sửa hai chỗ: dòng <code>cd C:\bbndk</code> ở bước 1, và <code>C:\bbndk</code> ở dòng đầu tiên của file <code>build.ps1</code>.</td></tr>
+<tr><td><code>C:\icon-changer</code></td><td>App của bạn</td><td>Không phải sửa gì trong code. Chỉ cần mở đúng thư mục đó trong VS Code.</td></tr>
+</table>
+<p>Ví dụ bạn để bộ công cụ ở <code>D:\bbndk</code> thì dòng đầu của <code>build.ps1</code> sẽ là:</p>
+<pre><code>param([string]$Ndk = 'D:\bbndk', [string]$PhoneIp = '169.254.0.1', [switch]$Install)</code></pre>
+<p>Dù đặt ở đâu, đường dẫn cũng không được có chữ tiếng Việt có dấu. Riêng thư mục bộ công cụ cũng không được có dấu cách. Từ đây trở đi, thấy <code>C:\bbndk</code> hay <code>C:\icon-changer</code> thì bạn hiểu là chỗ mình đã chọn.</p>
+
+<h2>Bước 1. Cài công cụ</h2>
+<p>Chỉ làm một lần.</p>
+<h3>VS Code: nơi viết và chạy mọi thứ</h3>
+<p>VS Code là phần mềm soạn code miễn phí của Microsoft. Nó hiện cả thư mục ở bên trái, lưu đúng tên file, tô màu code cho dễ đọc và có sẵn cửa sổ gõ lệnh, nên bạn làm cả bài trong một chỗ.</p>
+<ol>
+<li>Tải ở <a href="https://code.visualstudio.com/">code.visualstudio.com</a>, rồi cài như phần mềm bình thường, cứ bấm <b>Next</b> đến hết.</li>
+<li>Không cần cài thêm gì trong VS Code. Nếu nó gợi ý cài “extension”, bạn có thể bỏ qua.</li>
+</ol>
+<h3>Bộ công cụ BlackBerry và Java</h3>
+<p>Hai file đầu là bộ công cụ làm app của BlackBerry, file thứ ba là Java mà bộ công cụ đó cần.</p>
+<ol>
+<li>Tạo thư mục <code>C:\bbndk</code>.</li>
+<li>Tải ba file sau vào đó, giữ nguyên tên. Trang của BlackBerry không còn bộ công cụ này, nên lấy từ kho lưu trữ archive.org:
+<ul>
+<li><a href="https://archive.org/download/bbdevtools/bbndk.win32.tools.10.3.1.12.zip">bbndk.win32.tools.10.3.1.12.zip</a> (305 MB)</li>
+<li><a href="https://archive.org/download/bbdevtools/bbndk.win32.libraries.10.3.1.995.zip">bbndk.win32.libraries.10.3.1.995.zip</a> (1,6 GB)</li>
+<li><a href="https://api.adoptium.net/v3/binary/latest/17/ga/windows/x64/jdk/hotspot/normal/eclipse">Java 17</a> (file zip, tên bắt đầu bằng <code>OpenJDK17U-jdk</code>)</li>
+</ul></li>
+<li>Bấm nút Start, gõ <code>powershell</code>, mở <b>Windows PowerShell</b>. Dán ba dòng này vào rồi nhấn Enter để giải nén:
+<pre><code>cd C:\bbndk
+Get-ChildItem *.zip | ForEach-Object { $_.Name; tar -xf $_.Name }
+Get-ChildItem -Directory | Select-Object Name</code></pre></li>
+</ol>
+<p><b>Đúng rồi nếu</b> sau vài phút hiện ba thư mục: <code>host_10_3_1_12</code>, <code>target_10_3_1_995</code> và một thư mục tên bắt đầu bằng <code>jdk-17</code>.</p>
+
+<h2>Bước 2. Mở thư mục app trong VS Code</h2>
+<ol>
+<li>Tạo thư mục <code>C:\icon-changer</code>.</li>
+<li>Mở VS Code, chọn <b>File → Open Folder</b>, rồi chọn thư mục đó. Nếu VS Code hỏi có tin tác giả của thư mục này không, chọn <b>Yes, I trust the authors</b>, vì tác giả là bạn.</li>
+<li>Cột bên trái tên là <b>Explorer</b>, hiện các file trong thư mục. Rê chuột vào tên thư mục ở đầu cột sẽ thấy các nút nhỏ. Bấm nút <b>New Folder</b>, gõ <code>assets</code>, nhấn Enter. Đây là nơi chứa những thứ đem theo lên điện thoại.</li>
+<li>Bấm vào khoảng trống bên dưới trong cột Explorer, rồi tạo thêm thư mục <code>my-icons</code> để chứa ảnh của bạn. Hai thư mục phải nằm ngang hàng, không nằm trong nhau.</li>
+</ol>
+<p>Làm xong cả bài, thư mục sẽ như sau:</p>
+<pre><code>C:\icon-changer
+├─ assets
+│  ├─ icon_list.txt
+│  ├─ change_icons.sh
+│  └─ main.qml
+├─ my-icons
+│  ├─ app.png
+│  └─ phone.png
+├─ main.cpp
+├─ bar-descriptor.xml
+└─ build.ps1</code></pre>
+
+<h2>Bước 3. Tạo sáu file</h2>
+<p>File nào cũng làm như nhau:</p>
+<ol>
+<li>Trong hướng dẫn này, bấm nút <b>Chép toàn bộ file này</b>.</li>
+<li>Trong VS Code, tạo file mới. File nằm trong <code>assets</code> thì bấm chuột phải vào thư mục <code>assets</code>, chọn <b>New File</b>. File nằm ngoài thì bấm chuột phải vào khoảng trống bên dưới trong cột Explorer, chọn <b>New File</b>.</li>
+<li>Gõ đúng tên file, kể cả phần đuôi như <code>.txt</code> hay <code>.sh</code>, rồi nhấn Enter.</li>
+<li>Bấm vào vùng soạn ở giữa, nhấn <b>Ctrl + V</b> để dán, rồi <b>Ctrl + S</b> để lưu. Chấm tròn cạnh tên file ở phía trên nghĩa là chưa lưu.</li>
+</ol>
+<p>Bên dưới mỗi nút, code được tách ra từng đoạn để giải thích. Bạn không cần chép từng đoạn.</p>
+<section class="file" id="f-danh_sach"><h3>File 1. <code>assets\icon_list.txt</code></h3><p>Đây là danh sách các icon sẽ được thay. Nó trả lời hai câu hỏi: icon của mỗi app nằm ở đâu trên điện thoại, và cỡ bao nhiêu.</p>
+<p>Mỗi dòng có bốn phần, cách nhau một dấu cách. Lấy dòng đầu làm ví dụ:</p>
+<table><tr><th>Phần</th><th>Nghĩa</th></tr>
+<tr><td><code>phone</code></td><td>Tên ảnh của bạn: <code>phone.png</code></td></tr>
+<tr><td><code>sys.phone</code></td><td>Tên thư mục của app Phone trên điện thoại</td></tr>
+<tr><td><code>native/app_icon_104x104.png</code></td><td>File icon bên trong thư mục đó</td></tr>
+<tr><td><code>104</code></td><td>Cỡ của icon: 104 × 104 điểm ảnh</td></tr></table>
+<p>Phone có bốn dòng vì BlackBerry chuẩn bị sẵn bốn cỡ cho các loại màn hình khác nhau. Bạn vẫn chỉ cần làm một ảnh.</p>
+<p class="chep"><button type="button" data-file="f-danh_sach">Chép toàn bộ file này</button> <span>Lưu thành <code>C:\icon-changer\assets\icon_list.txt</code></span></p><h4>Toàn bộ file</h4><p>Chép nguyên, không cần sửa.</p><pre class="dai"><code>phone sys.phone native/app_icon_104x104.png 104
+phone sys.phone native/app_icon_99x99.png 99
+phone sys.phone native/app_icon_120x120.png 120
+phone sys.phone native/app_icon_156x156.png 156
+contacts sys.pim.contacts native/contacts.png 120
+contacts sys.pim.contacts native/contacts_large.png 156
+hub sys.uri.bbhub uri/images/icon_8.png 104
+hub sys.uri.bbhub uri/images/icon_9.png 99
+hub sys.uri.bbhub uri/images/icon_10.png 120
+hub sys.uri.bbhub uri/images/icon_12.png 156
+sms sys.uri.textmessaging uri/images/icon_8.png 104
+sms sys.uri.textmessaging uri/images/icon_9.png 99
+sms sys.uri.textmessaging uri/images/icon_10.png 120
+sms sys.uri.textmessaging uri/images/icon_12.png 156
+browser sys.browser native/app_icon_browser.png 156
+camera sys.camera native/app_icon_camera.png 156
+pictures sys.pictures native/icon_8ppd.png 104
+pictures sys.pictures native/icon_9ppd.png 99
+pictures sys.pictures native/icon_10ppd.png 120
+pictures sys.pictures native/icon_12ppd.png 156
+music sys.airtunes native/icon_8ppd.png 104
+music sys.airtunes native/icon_9ppd.png 99
+music sys.airtunes native/icon_10ppd.png 120
+music sys.airtunes native/icon_12ppd.png 156
+videos sys.videoplayer native/icon_8ppd.png 104
+videos sys.videoplayer native/icon_9ppd.png 99
+videos sys.videoplayer native/icon_10ppd.png 120
+videos sys.videoplayer native/icon_12ppd.png 156
+calendar sys.pim.calendar native/icon_8.png 104
+calendar sys.pim.calendar native/icon_9.png 99
+calendar sys.pim.calendar native/icon_10.png 120
+calendar sys.pim.calendar native/icon_12.png 156
+clock sys.clock native/app_icon_clock_A.png 104
+clock sys.clock native/app_icon_clock_N.png 99
+clock sys.clock native/app_icon_clock_L.png 120
+clock sys.clock native/app_icon_clock_W.png 156
+calculator sys.calculator native/app_icon_calculator_A.png 104
+calculator sys.calculator native/app_icon_calculator_N.png 99
+calculator sys.calculator native/app_icon_calculator_L.png 120
+calculator sys.calculator native/app_icon_calculator_W.png 156
+settings sys.settings native/app_icon_settings.png 156
+weather sys.weather native/app_icon_weather_A.png 104
+weather sys.weather native/app_icon_weather_N.png 99
+weather sys.weather native/app_icon_weather_L.png 120
+weather sys.weather native/app_icon_weather_W.png 156
+files sys.perimeterbrowser native/icon_A.png 104
+files sys.perimeterbrowser native/icon_N.png 99
+files sys.perimeterbrowser native/icon_L.png 120
+files sys.perimeterbrowser native/icon_W.png 156
+remember sys.pim.remember native/icon_8.png 104
+remember sys.pim.remember native/icon_9.png 99
+remember sys.pim.remember native/icon_10.png 120
+remember sys.pim.remember native/icon_12.png 156
+compass sys.compass native/app_icon_compass_A.png 104
+compass sys.compass native/app_icon_compass_N.png 99
+compass sys.compass native/app_icon_compass_L.png 120
+compass sys.compass native/app_icon_compass_W.png 156
+bbm sys.bbm native/icon_10_3_X.png 104
+bbm sys.bbm native/icon_w.png 156
+world sys.appworld native/storeicon.png 156
+assistant sys.search native/app_icon_bbia_8.png 104
+assistant sys.search native/app_icon_bbia_9.png 99
+assistant sys.search native/app_icon_bbia_10.png 120
+assistant sys.search native/app_icon_bbia_12.png 156
+help sys.help native/app_icon_help.png 156
+password_keeper sys.rim.bb.app.passwordkeeper native/app_icon_passwordkeeper_8.png 104
+password_keeper sys.rim.bb.app.passwordkeeper native/app_icon_passwordkeeper_9.png 99
+password_keeper sys.rim.bb.app.passwordkeeper native/app_icon_passwordkeeper_10.png 120
+password_keeper sys.rim.bb.app.passwordkeeper native/app_icon_password_keeper_12.png 156
+docs sys.dxtg.launcher native/app_icon_dtg_8.png 104
+docs sys.dxtg.launcher native/app_icon_dtg_9.png 99
+docs sys.dxtg.launcher native/app_icon_dtg_10.png 120
+docs sys.dxtg.launcher native/app_icon_dtg_12.png 156
+adobe_reader com.rim.bb.app.adobeReader native/app_icon_adobe_reader_8.png 104
+adobe_reader com.rim.bb.app.adobeReader native/app_icon_adobe_reader_9.png 99
+adobe_reader com.rim.bb.app.adobeReader native/app_icon_adobe_reader_10.png 120
+adobe_reader com.rim.bb.app.adobeReader native/app_icon_adobe_reader_12.png 156
+blend sys.fuse native/assets/images/homescreen_icon.png 86
+setup sys.setupbuffet native/icon_A_Classic_Manitoba.png 104
+setup sys.setupbuffet native/icon_N_R_Khan.png 99
+setup sys.setupbuffet native/icon_L.png 120
+setup sys.setupbuffet native/icon_W.png 156
+smarttags sys.smarttags native/icon_8.png 104
+smarttags sys.smarttags native/icon_9.png 99
+smarttags sys.smarttags native/icon_10.png 120
+smarttags sys.smarttags native/icon_12.png 156
+story sys.mmagic native/icon_114_114.png 156
+tutorials sys.howto native/icon.png 156
+</code></pre></section>
+<section class="file" id="f-doi"><h3>File 2. <code>assets\change_icons.sh</code></h3><p>Đây là phần làm việc chính: những lệnh chạy <b>trên điện thoại</b> bằng quyền root để thay icon và trả icon về như cũ. File khác chỉ giúp nó chạy.</p>
+<p>Nguyên tắc quan trọng nhất là <b>luôn giữ lại icon gốc</b>. Trước khi thay một icon, nó chép icon gốc ra một file bên cạnh, thêm đuôi <code>.backup_icon</code>.</p>
+<p class="chep"><button type="button" data-file="f-doi">Chép toàn bộ file này</button> <span>Lưu thành <code>C:\icon-changer\assets\change_icons.sh</code></span></p><h4>Đoạn 1. Ghi nhớ vài đường dẫn</h4><p>Đặt tên ngắn cho những thứ dùng nhiều lần. <code>APPS</code> là nơi chứa các app. <code>HOME_LIST</code> là danh sách app mà màn hình chính đang đọc. Hai tên <code>ASSETS</code> (thư mục của app bạn) và <code>ACTION</code> (việc cần làm) không có ở đây, vì <code>main.cpp</code> sẽ gửi kèm.</p><pre class=""><code>APPS=/apps
+HOME_LIST=/pps/system/navigator/applications/applications
+TMP_FILE=/var/change_icons.$$
+CHANGED=''
+FAILED=''
+
+</code></pre><h4>Đoạn 2. Tìm icon trên máy</h4><p><code>find_icon</code> nhận tên app và tên file, rồi tìm đường dẫn thật, cất vào <code>ICON</code>. Phải tìm vì thư mục của app có thêm một đoạn mã ở đuôi, như <code>sys.phone.gYAB...</code>. <code>same</code> so sánh hai file xem có giống hệt nhau không.</p><pre class=""><code>find_icon() {
+  ICON=''
+  for x in $APPS/$1.gYAB*/$2; do [ -f "$x" ] &amp;&amp; ICON=$x; done
+  [ -n "$ICON" ]
+}
+same() { [ "$(cksum &lt; "$1")" = "$(cksum &lt; "$2")" ]; }
+
+</code></pre><h4>Đoạn 3. Đặt icon mới</h4><p><code>put_icon</code> làm lần lượt: nếu icon mới đã ở đó thì thôi; nếu chưa có bản giữ icon gốc thì chép ra và kiểm tra bản chép; sau đó mới ghi icon mới vào. Nếu ghi hỏng, nó trả lại icon gốc ngay. Lệnh <code>cat ... &gt;</code> ghi vào bên trong file cũ. Không thay bằng lệnh chép đè thông thường, vì màn hình chính đọc chính file cũ đó qua một tên thứ hai.</p><pre class=""><code>put_icon() {
+  same "$ICON" "$1" &amp;&amp; return 0
+  if [ ! -f "$ICON.backup_icon" ]; then
+    cp -p "$ICON" "$ICON.tmp_icon" &amp;&amp; same "$ICON" "$ICON.tmp_icon" &amp;&amp; mv "$ICON.tmp_icon" "$ICON.backup_icon" || { rm -f "$ICON.tmp_icon"; return 1; }
+  fi
+  cat "$1" &gt; "$ICON" &amp;&amp; same "$ICON" "$1" || { cat "$ICON.backup_icon" &gt; "$ICON"; return 1; }
+  CHANGED="$CHANGED $app"
+}
+
+</code></pre><h4>Đoạn 4. Trả icon gốc</h4><p><code>restore_icon</code> làm ngược lại với đoạn trên. Không có bản giữ thì icon chưa từng bị thay, bỏ qua. Bản giữ chỉ bị xoá sau khi đã kiểm tra là icon gốc trở lại đúng.</p><pre class=""><code>restore_icon() {
+  [ -f "$ICON.backup_icon" ] || return 0
+  cat "$ICON.backup_icon" &gt; "$ICON" &amp;&amp; same "$ICON" "$ICON.backup_icon" &amp;&amp; rm -f "$ICON.backup_icon" || return 1
+  CHANGED="$CHANGED $app"
+}
+
+</code></pre><h4>Đoạn 5. Báo màn hình chính nạp lại icon</h4><p>Màn hình chính nhớ icon cũ, nên thay file thôi thì chưa thấy gì. Trong danh sách của nó, mỗi app có một dòng kết thúc bằng một con số. Khi số đó tăng lên, nó nạp lại icon. <code>refresh_home</code> tìm dòng của app, cộng số thêm 1 rồi gửi lại. <b>Chú ý hai dấu <code>&gt;&gt;</code></b>: nghĩa là viết thêm vào. Nếu chỉ còn một dấu, cả danh sách app sẽ bị xoá.</p><pre class=""><code>refresh_home() {
+  cat $HOME_LIST &gt; $TMP_FILE
+  LINE=$(grep -E "^$1\.gYAB" $TMP_FILE)
+  COUNT=${LINE##*,}
+  case $COUNT in ''|*[!0-9]*) return;; esac
+  case $LINE in *::*,*) print -r -- "${LINE%,*},$((COUNT+1))" &gt;&gt; $HOME_LIST;; esac
+}
+
+</code></pre><h4>Đoạn 6. Xem trước khi làm</h4><p>Đi qua cả danh sách nhưng chỉ nhìn. File có đuôi <code>.orig</code> nghĩa là app BThemes đang đổi icon trên máy này, khi đó icon đang thấy không phải icon gốc, nên dừng lại. Nếu chỉ được hỏi “đang dùng icon nào” thì trả lời rồi kết thúc.</p><pre class=""><code>CURRENT=stock
+while read name app file size; do
+  find_icon $app $file || continue
+  [ ! -f "$ICON.orig" ] || { echo bthemes; exit; }
+  [ ! -f "$ICON.backup_icon" ] || CURRENT=custom
+done &lt; $ASSETS/icon_list.txt
+[ $ACTION != check ] || { echo $CURRENT; exit; }
+
+</code></pre><h4>Đoạn 7. Làm thật, rồi trả lời</h4><p>Đi qua danh sách lần nữa. App nào có ảnh mới thì đặt ảnh mới, không có thì trả về gốc. Sau đó báo màn hình chính, rồi in ra một chữ để <code>main.cpp</code> biết kết quả: <code>custom</code>, <code>stock</code> hoặc <code>error</code>.</p><pre class=""><code>while read name app file size; do
+  find_icon $app $file || continue
+  NEW=$ASSETS/icons/$app/$file
+  if [ $ACTION = apply ] &amp;&amp; [ -f "$NEW" ]; then put_icon "$NEW"; else restore_icon; fi || FAILED=yes
+done &lt; $ASSETS/icon_list.txt
+LAST=''
+for app in $CHANGED; do [ $app = "$LAST" ] || refresh_home $app; LAST=$app; done
+rm -f $TMP_FILE
+if [ -n "$FAILED" ]; then echo error
+elif [ $ACTION = restore ]; then echo stock
+else echo custom; fi
+</code></pre></section>
+<section class="file" id="f-main_cpp"><h3>File 3. <code>main.cpp</code></h3><p>Đây là phần nối giữa màn hình và <code>change_icons.sh</code>. Khi bạn bấm nút, nó chạy <code>change_icons.sh</code> bằng quyền root, đợi kết quả, rồi đổi dòng chữ trên màn hình. File này viết bằng ngôn ngữ C++.</p>
+<p class="chep"><button type="button" data-file="f-main_cpp">Chép toàn bộ file này</button> <span>Lưu thành <code>C:\icon-changer\main.cpp</code></span></p><h4>Đoạn 1. Gọi các phần có sẵn</h4><p>Mỗi dòng <code>#include</code> mượn một phần do BlackBerry và Qt viết sẵn: màn hình, file, chữ... Hai dòng <code>extern</code> cho phép dùng lệnh mở chương trình khác. Hàm <code>utf8</code> giúp chữ tiếng Việt có dấu hiện đúng.</p><pre class=""><code>#include &lt;bb/cascades/AbstractPane&gt;
+#include &lt;bb/cascades/Application&gt;
+#include &lt;bb/cascades/QmlDocument&gt;
+#include &lt;QDir&gt;
+#include &lt;QFile&gt;
+#include &lt;QThread&gt;
+#include &lt;stdio.h&gt;
+using namespace bb::cascades;
+
+extern "C" FILE *popen(const char *, const char *);
+extern "C" int pclose(FILE *);
+
+static QString utf8(const char *text) { return QString::fromUtf8(text); }
+
+</code></pre><h4>Đoạn 2. Người chạy việc bằng quyền root</h4><p><code>u_root</code> là công cụ có sẵn trên máy đã root bằng AutoRoot: đưa lệnh vào, nó chạy lệnh đó với quyền root. Việc này mất vài giây, nên được giao cho một “người làm riêng” (<code>QThread</code>). Nếu không, màn hình sẽ bị đứng trong lúc chờ.</p><pre class=""><code>class RootTask : public QThread {
+    Q_OBJECT
+public:
+    QString script;
+protected:
+    void run() {
+        FILE *pipe = popen("/base/bin/u_root", "w");
+        if (!pipe) return;
+        const QByteArray bytes = script.toUtf8();
+        fwrite(bytes.constData(), 1, bytes.size(), pipe);
+        pclose(pipe);
+    }
+};
+
+</code></pre><h4>Đoạn 3. Những gì màn hình được dùng</h4><p>Hai dòng <code>Q_PROPERTY</code> đưa ra cho màn hình hai thông tin: <code>busy</code> (app có đang làm việc không) và <code>message</code> (dòng chữ cần hiện). Dòng <code>changed</code> là tiếng chuông báo “có gì mới, hãy vẽ lại”. Ngay khi mở, app chạy việc <code>check</code> để biết máy đang dùng icon nào.</p><pre class=""><code>class IconChanger : public QObject {
+    Q_OBJECT
+    Q_PROPERTY(bool busy READ busy NOTIFY changed)
+    Q_PROPERTY(QString message READ message NOTIFY changed)
+public:
+    IconChanger() : working(false) {
+        connect(&amp;task, SIGNAL(finished()), this, SLOT(done()));
+        doAction("check");
+    }
+    bool busy() const { return working; }
+    QString message() const { return text; }
+
+</code></pre><h4>Đoạn 4. Bắt đầu một việc</h4><p>Màn hình gọi <code>doAction</code> khi bạn bấm nút. Nó kiểm tra máy đã root chưa, đọc nội dung <code>change_icons.sh</code>, gắn thêm ở đầu hai thông tin <code>ASSETS</code> và <code>ACTION</code>, rồi giao cho người làm riêng. Dòng <code>exec</code> bảo ghi câu trả lời vào file <code>answer.txt</code>.</p><pre class=""><code>    Q_INVOKABLE void doAction(const QString &amp;action) {
+        if (working) return;
+        if (!QFile::exists("/base/bin/u_root")) {
+            text = utf8("Máy này chưa root bằng AutoRoot nên không đổi icon được.");
+            emit changed();
+            return;
+        }
+        const QString assets = QDir::currentPath() + "/app/native/assets";
+        answerFile = QDir::homePath() + "/answer.txt";
+        QFile::remove(answerFile);
+        task.script = "exec &gt; '" + answerFile + "' 2&gt;/dev/null\nchmod 644 '" + answerFile + "'\n"
+                  + "ASSETS='" + assets + "'\nACTION=" + action + "\n" + readFile(assets + "/change_icons.sh") + "\nexit\n";
+        working = true;
+        text = utf8("Đang làm, chờ một chút...");
+        task.start();
+        emit changed();
+    }
+
+</code></pre><h4>Đoạn 5. Khi việc xong</h4><p>Đọc câu trả lời của <code>change_icons.sh</code> và đổi thành câu cho người dùng. Đây là chỗ để sửa nếu bạn muốn app nói khác đi: chỉ sửa phần chữ nằm giữa hai dấu <code>"</code>.</p><pre class=""><code>signals:
+    void changed();
+private slots:
+    void done() {
+        task.wait();
+        working = false;
+        const QString answer = readFile(answerFile).trimmed();
+        if (answer == "custom") text = utf8("Máy đang dùng bộ icon mới.");
+        else if (answer == "stock") text = utf8("Máy đang dùng icon gốc.");
+        else if (answer == "bthemes") text = utf8("BThemes đang đổi icon trên máy này. Mở BThemes, chọn Gốc và bấm Áp dụng, rồi quay lại đây.");
+        else text = utf8("Có lỗi, chưa làm xong. Hãy bấm lại lần nữa.");
+        emit changed();
+    }
+private:
+    static QString readFile(const QString &amp;path) {
+        QFile f(path);
+        return f.open(QIODevice::ReadOnly) ? QString::fromUtf8(f.readAll()) : QString();
+    }
+    RootTask task;
+    bool working;
+    QString text, answerFile;
+};
+
+</code></pre><h4>Đoạn 6. Nơi app bắt đầu</h4><p>Khi bạn mở app, điện thoại chạy từ <code>main</code>. Nó đọc <code>main.qml</code> để dựng màn hình, và đặt tên <code>app</code> cho phần ở trên để màn hình gọi tới. Dòng <code>main.moc</code> là phần do công cụ tự sinh ra lúc build, bạn không phải tạo.</p><pre class=""><code>#include "main.moc"
+
+Q_DECL_EXPORT int main(int argc, char **argv) {
+    Application application(argc, argv);
+    QmlDocument *qml = QmlDocument::create("asset:///main.qml").parent(&amp;application);
+    if (qml-&gt;hasErrors()) return 1;
+    qml-&gt;setContextProperty("app", new IconChanger);
+    application.setScene(qml-&gt;createRootObject&lt;AbstractPane&gt;());
+    return Application::exec();
+}
+</code></pre></section>
+<section class="file" id="f-main_qml"><h3>File 4. <code>assets\main.qml</code></h3><p>Đây là màn hình của app: có gì trên đó, màu gì, bấm vào thì gọi việc nào. Muốn đổi giao diện thì sửa file này. Mỗi khối <code>Tên { ... }</code> là một thứ trên màn hình, khối nằm trong khối khác thì hiện bên trong khối đó.</p>
+<p class="chep"><button type="button" data-file="f-main_qml">Chép toàn bộ file này</button> <span>Lưu thành <code>C:\icon-changer\assets\main.qml</code></span></p><h4>Đoạn 1. Khung màn hình</h4><p><code>Page</code> là cả trang, <code>Container</code> là cái hộp xếp mọi thứ từ trên xuống. Các dòng <code>Padding</code> chừa lề. Muốn đổi màu nền thì thay mã <code>#1B2430</code>, lấy mã màu khác ở bất kỳ trang “color picker” nào.</p><pre class=""><code>import bb.cascades 1.3
+
+Page {
+    Container {
+        horizontalAlignment: HorizontalAlignment.Fill
+        verticalAlignment: VerticalAlignment.Fill
+        topPadding: 60
+        leftPadding: 40
+        rightPadding: 40
+        background: Color.create("#1B2430")
+
+</code></pre><h4>Đoạn 2. Hai dòng chữ</h4><p><code>Label</code> là một dòng chữ. Dòng đầu là tên bộ icon, bạn đổi tuỳ ý. Dòng sau lấy chữ từ <code>app.message</code> trong <code>main.cpp</code>, nên tự đổi theo tình trạng của máy.</p><pre class=""><code>        Label {
+            text: "Bộ icon của tôi"
+            textStyle.base: SystemDefaults.TextStyles.BigText
+            textStyle.color: Color.create("#FFFFFF")
+        }
+        Label {
+            text: app.message
+            multiline: true
+            textStyle.color: Color.create("#B8C4D0")
+            bottomMargin: 40
+        }
+
+</code></pre><h4>Đoạn 3. Hai nút và vòng xoay chờ</h4><p><code>onClicked</code> là việc xảy ra khi bấm: nút đầu gọi <code>apply</code>, nút sau gọi <code>restore</code>. Dòng <code>enabled</code> khoá nút khi app đang làm, để không bấm hai lần. <code>ActivityIndicator</code> là vòng xoay, chỉ hiện khi app đang làm.</p><pre class=""><code>        Button {
+            text: "Dùng bộ icon này"
+            horizontalAlignment: HorizontalAlignment.Fill
+            enabled: ! app.busy
+            onClicked: app.doAction("apply")
+        }
+        Button {
+            text: "Trả về icon gốc"
+            horizontalAlignment: HorizontalAlignment.Fill
+            enabled: ! app.busy
+            onClicked: app.doAction("restore")
+        }
+        ActivityIndicator {
+            running: app.busy
+            preferredWidth: 100
+            horizontalAlignment: HorizontalAlignment.Center
+        }
+    }
+}
+</code></pre></section>
+<section class="file" id="f-bar"><h3>File 5. <code>bar-descriptor.xml</code></h3><p>Đây là tờ khai của app: tên, số bản, icon và những file được gói vào. Điện thoại đọc nó khi cài.</p>
+<p class="chep"><button type="button" data-file="f-bar">Chép toàn bộ file này</button> <span>Lưu thành <code>C:\icon-changer\bar-descriptor.xml</code></span></p><h4>Đoạn 1. Tên và số bản</h4><p>Ba dòng bạn nên sửa: <code>id</code> là mã riêng của app, chữ thường không dấu, ví dụ <code>com.lananh.flowericons</code>; hai app trùng mã sẽ đè lên nhau. <code>name</code> là tên hiện dưới icon. <code>versionNumber</code> là số bản, mỗi lần ra bản mới thì tăng lên.</p><pre class=""><code>&lt;?xml version="1.0" encoding="utf-8" standalone="no"?&gt;
+&lt;qnx xmlns="http://www.qnx.com/schemas/application/1.0"&gt;
+  &lt;id&gt;com.example.iconchanger&lt;/id&gt;
+  &lt;name&gt;Icon Changer&lt;/name&gt;
+  &lt;versionNumber&gt;1.0.0&lt;/versionNumber&gt;
+  &lt;buildId&gt;1&lt;/buildId&gt;
+  &lt;description&gt;Change the home screen icons&lt;/description&gt;
+
+</code></pre><h4>Đoạn 2. Cách app hiện lên</h4><p>App không tự xoay, và dùng giao diện tối. Giữ nguyên.</p><pre class=""><code>  &lt;initialWindow&gt;
+    &lt;autoOrients&gt;false&lt;/autoOrients&gt;
+    &lt;systemChrome&gt;none&lt;/systemChrome&gt;
+    &lt;transparent&gt;false&lt;/transparent&gt;
+  &lt;/initialWindow&gt;
+  &lt;env var="CASCADES_THEME" value="dark"/&gt;
+
+</code></pre><h4>Đoạn 3. Những gì được gói vào app</h4><p>Mỗi dòng <code>asset</code> là một file hay thư mục đem theo: icon của app, thư mục <code>assets</code>, và <code>iconchanger</code>, tức <code>main.cpp</code> sau khi được dịch sang ngôn ngữ máy. Chữ <code>entry="true"</code> nghĩa là “mở app thì chạy file này”. Dòng cuối xin phép chạy app loại này.</p><pre class=""><code>  &lt;icon&gt;&lt;image&gt;icon.png&lt;/image&gt;&lt;/icon&gt;
+  &lt;asset path="icon.png"&gt;icon.png&lt;/asset&gt;
+  &lt;asset path="assets"&gt;assets&lt;/asset&gt;
+  &lt;asset path="iconchanger" entry="true" type="Qnx/Elf"&gt;iconchanger&lt;/asset&gt;
+  &lt;permission&gt;run_native&lt;/permission&gt;
+&lt;/qnx&gt;
+</code></pre></section>
+<section class="file" id="f-build"><h3>File 6. <code>build.ps1</code></h3><p>File này chạy <b>trên máy tính</b>. Nó gom mọi thứ bạn vừa tạo thành một file app <code>IconChanger.bar</code>, và cài lên điện thoại nếu bạn muốn. Chữ trong file này không có dấu, vì PowerShell có sẵn trong Windows dễ đọc sai tiếng Việt có dấu.</p>
+<p class="chep"><button type="button" data-file="f-build">Chép toàn bộ file này</button> <span>Lưu thành <code>C:\icon-changer\build.ps1</code></span></p><h4>Đoạn 1. Cài đặt chung</h4><p><code>$Ndk</code> là nơi bạn giải nén công cụ ở bước 1: nếu không để ở <code>C:\bbndk</code> thì sửa tại đây. <code>-Install</code> là tuỳ chọn “cài luôn lên máy”. <code>169.254.0.1</code> là địa chỉ của điện thoại BlackBerry khi cắm cáp USB. Hàm <code>Stop-Build</code> in chữ đỏ rồi dừng, mỗi khi có gì không ổn.</p><pre class=""><code>param([string]$Ndk = 'C:\bbndk', [string]$PhoneIp = '169.254.0.1', [switch]$Install)
+$ErrorActionPreference = 'Stop'
+Set-Location $PSScriptRoot
+function Stop-Build($Text) { Write-Host "DUNG: $Text" -ForegroundColor Red; exit 1 }
+
+</code></pre><h4>Đoạn 2. Kiểm tra trước khi làm</h4><p>Xem tên các thư mục có dùng được không, và bạn đã tạo đủ các file chưa. Nó cũng nhận ra một lỗi hay gặp: file bị lưu nhầm thành <code>main.qml.txt</code>.</p><pre class=""><code>Write-Host '[1/5] Kiem tra'
+if ($PSScriptRoot -match '[^\x20-\x7E]') { Stop-Build 'ten thu muc app co dau tieng Viet. Hay doi sang ten khong dau' }
+if ($Ndk -match '[^\x21-\x7E]') { Stop-Build "duong dan bo cong cu khong duoc co dau cach hay dau tieng Viet: $Ndk" }
+foreach ($f in 'main.cpp', 'bar-descriptor.xml', 'assets\main.qml', 'assets\change_icons.sh', 'assets\icon_list.txt', 'my-icons\app.png') {
+    if (Test-Path "$f.txt") { Stop-Build "file $f bi luu thanh $f.txt. Hay doi lai ten" }
+    if (-not (Test-Path $f)) { Stop-Build "chua co file $f" }
+}
+$HostDir = "$Ndk\host_10_3_1_12\win32\x86"
+$TargetDir = "$Ndk\target_10_3_1_995\qnx6"
+$JavaDir = (Get-ChildItem $Ndk -Filter 'jdk-17*' -ErrorAction SilentlyContinue | Where-Object PSIsContainer | Select-Object -First 1).FullName
+if (-not (Test-Path "$HostDir\usr\bin\qcc.exe")) { Stop-Build "khong thay thu muc host_10_3_1_12 trong $Ndk" }
+if (-not (Test-Path "$TargetDir\usr\include\qt4")) { Stop-Build "khong thay thu muc target_10_3_1_995 trong $Ndk" }
+if (-not $JavaDir) { Stop-Build "khong thay thu muc jdk-17 trong $Ndk" }
+
+</code></pre><h4>Đoạn 3. Chuẩn bị công cụ</h4><p>Chỉ cho máy tính biết công cụ nằm ở đâu. Điện thoại BB10 đã cũ và chỉ hiểu cách kết nối an toàn đời cũ, Java mới mặc định từ chối, nên phần giữa cho phép lại, chỉ trong lần chạy này. Hai dòng cuối sửa kiểu xuống dòng của Windows thành kiểu điện thoại hiểu được.</p><pre class=""><code>New-Item -ItemType Directory -Force temp | Out-Null
+$env:QNX_HOST = $HostDir
+$env:QNX_TARGET = $TargetDir
+$env:JAVA_HOME = $JavaDir
+$env:PATH = "$HostDir\usr\bin;$JavaDir\bin;$env:PATH"
+Set-Content temp\java.security -Encoding ascii -Value 'jdk.tls.disabledAlgorithms=', 'jdk.certpath.disabledAlgorithms=', 'jdk.security.legacyAlgorithms=', 'keystore.type.compat=true'
+$env:JAVA_TOOL_OPTIONS = '--add-exports=java.xml/com.sun.org.apache.xerces.internal.parsers=ALL-UNNAMED ' +
+    '--add-opens=java.base/java.lang=ALL-UNNAMED --add-opens=java.base/java.util=ALL-UNNAMED ' +
+    '-Djava.security.properties=temp/java.security -Djdk.tls.client.protocols=TLSv1,TLSv1.1,TLSv1.2'
+foreach ($f in 'change_icons.sh', 'icon_list.txt') {
+    [IO.File]::WriteAllText("$PSScriptRoot\assets\$f", [IO.File]::ReadAllText("$PSScriptRoot\assets\$f").Replace("`r", ''))
+}
+
+</code></pre><h4>Đoạn 4. Thu nhỏ ảnh</h4><p>Đọc <code>icon_list.txt</code>, với mỗi dòng thì lấy ảnh tương ứng trong <code>my-icons</code>, thu về đúng cỡ và cất vào <code>assets\icons</code> với đúng tên file gốc. App nào bạn không có ảnh thì bỏ qua. Ảnh không vuông hoặc sai tên thì báo.</p><pre class=""><code>Write-Host '[2/5] Thu nho anh'
+Add-Type -AssemblyName System.Drawing
+function Resize-Icon($Image, [int]$Size, $Output) {
+    $source = [Drawing.Image]::FromFile("$PSScriptRoot\my-icons\$Image")
+    if ($source.Width -ne $source.Height) { Stop-Build "anh $Image phai vuong, anh nay $($source.Width) x $($source.Height)" }
+    $small = New-Object Drawing.Bitmap $Size, $Size
+    $canvas = [Drawing.Graphics]::FromImage($small)
+    $canvas.InterpolationMode = 'HighQualityBicubic'
+    $canvas.PixelOffsetMode = 'HighQuality'
+    $canvas.DrawImage($source, 0, 0, $Size, $Size)
+    New-Item -ItemType Directory -Force (Split-Path $Output) | Out-Null
+    $small.Save($Output, [Drawing.Imaging.ImageFormat]::Png)
+    $canvas.Dispose(); $small.Dispose(); $source.Dispose()
+}
+if (Test-Path assets\icons) { Remove-Item -Recurse -Force assets\icons }
+$used = @('app')
+foreach ($line in Get-Content assets\icon_list.txt) {
+    $name, $package, $file, $size = $line.Trim() -split ' '
+    if (-not $size -or -not (Test-Path "my-icons\$name.png")) { continue }
+    Resize-Icon "$name.png" $size "$PSScriptRoot\assets\icons\$package\$file"
+    $used += $name
+}
+foreach ($img in Get-ChildItem my-icons -File) {
+    if ($img.Extension -ne '.png' -or $used -notcontains $img.BaseName) { Stop-Build "anh $($img.Name) sai ten, xem danh sach ten anh trong huong dan" }
+}
+if ($used.Count -eq 1) { Stop-Build 'chua co anh nao ngoai app.png' }
+Resize-Icon 'app.png' 144 "$PSScriptRoot\icon.png"
+
+</code></pre><h4>Đoạn 5. Dịch code</h4><p>Điện thoại không hiểu C++, nên phải dịch <code>main.cpp</code> thành file <code>iconchanger</code> mà nó chạy được. <code>moc</code> sinh ra phần <code>main.moc</code> đã nhắc ở trên, <code>qcc</code> làm việc dịch. Các chữ bắt đầu bằng <code>-I</code> và <code>-l</code> chỉ chỗ lấy những phần có sẵn.</p><pre class=""><code>Write-Host '[3/5] Dich code'
+$inc = "$TargetDir\usr\include\qt4"
+$lib = "$TargetDir\armle-v7\usr\lib\qt4\lib"
+&amp; "$HostDir\usr\bin\moc.exe" main.cpp -o temp\main.moc
+if ($LASTEXITCODE -ne 0) { Stop-Build 'main.cpp co loi, xem dong phia tren' }
+&amp; "$HostDir\usr\bin\qcc.exe" -Vgcc_ntoarmv7le '-Wc,-std=c++0x' -O2 -Itemp "-I$inc" "-I$inc\QtCore" "-I$inc\QtGui" "-I$inc\QtDeclarative" `
+    -o iconchanger main.cpp -lbbcascades "-L$lib" -lQtDeclarative -lQtXmlPatterns -lQtSvg -lQtNetwork -lQtXml -lQtScript -lQtSql `
+    -lQtGui -lQtCore -lbps -lm "-Wl,-rpath-link,$lib"
+if ($LASTEXITCODE -ne 0) { Stop-Build 'main.cpp co loi, xem dong co chu error phia tren' }
+
+</code></pre><h4>Đoạn 6. Đóng gói</h4><p>Gói tất cả thành một file <code>IconChanger.bar</code>, theo tờ khai <code>bar-descriptor.xml</code>. <code>-devMode</code> nghĩa là app tự làm, không có chữ ký của BlackBerry. Máy đã root mới cài được loại này.</p><pre class=""><code>Write-Host '[4/5] Dong goi'
+if (Test-Path IconChanger.bar) { Remove-Item IconChanger.bar }
+cmd /c "blackberry-nativepackager -package IconChanger.bar bar-descriptor.xml -devMode 2&gt;&amp;1" | Where-Object { $_ -notmatch 'Picked up|WARNING' }
+if (-not (Test-Path IconChanger.bar)) { Stop-Build 'khong dong goi duoc, thuong do sua nham bar-descriptor.xml' }
+Write-Host "XONG: $PSScriptRoot\IconChanger.bar" -ForegroundColor Green
+
+</code></pre><h4>Đoạn 7. Cài lên điện thoại</h4><p>Chỉ chạy khi bạn thêm <code>-Install</code>. Nó hỏi mật khẩu Development Mode, gửi app sang điện thoại rồi mở app.</p><pre class=""><code>if ($Install) {
+    Write-Host '[5/5] Cai len dien thoai'
+    $password = Read-Host 'Mat khau Development Mode'
+    $answer = cmd /c "blackberry-deploy -installApp -launchApp $PhoneIp -password `"$password`" -package IconChanger.bar 2&gt;&amp;1" | Where-Object { $_ -notmatch 'Picked up|WARNING' }
+    $answer
+    if ($answer -match 'result::success') { Write-Host 'DA CAI. Xem tren dien thoai.' -ForegroundColor Green } else { Stop-Build 'chua cai duoc' }
+}
+</code></pre></section>
+
+<h2>Bước 4. Làm hai ảnh đầu tiên</h2>
+<p>Bắt đầu với hai ảnh thôi, để xem app chạy được chưa:</p>
+<ul>
+<li><code>app.png</code>: icon của chính app bạn đang làm.</li>
+<li><code>phone.png</code>: icon mới cho app Phone.</li>
+</ul>
+<p>Mở Paint, đặt cỡ ảnh 512 × 512 điểm ảnh, vẽ hoặc dán hình vào, rồi lưu dạng <b>PNG</b> vào <code>C:\icon-changer\my-icons</code>. Ảnh phải vuông. Muốn icon bo góc thì phần ngoài góc phải trong suốt, khi đó nên dùng phần mềm vẽ có nền trong suốt.</p>
+
+<h2>Bước 5. Tạo app</h2>
+<ol>
+<li>Trong VS Code, chọn <b>Terminal → New Terminal</b>. Phía dưới hiện ra cửa sổ gõ lệnh, đang đứng sẵn ở <code>C:\icon-changer</code>.</li>
+<li>Dán dòng này vào đó rồi nhấn Enter:
+<pre><code>powershell -ExecutionPolicy Bypass -File build.ps1</code></pre></li>
+</ol>
+<p>Phần <code>-ExecutionPolicy Bypass</code> là vì Windows mặc định không cho chạy file <code>.ps1</code>; nó chỉ cho phép đúng lần này.</p>
+<p><b>Đúng rồi nếu</b> hiện dòng xanh <code>XONG: C:\icon-changer\IconChanger.bar</code>. Đó là app của bạn. Nếu hiện dòng đỏ <code>DUNG: ...</code>, xem phần <a href="#loi">Khi gặp lỗi</a>.</p>
+
+<h2>Bước 6. Cài và thử</h2>
+<ol>
+<li>Trên điện thoại, vào <b>Settings → Security and Privacy → Development Mode</b>, bật lên và đặt mật khẩu.</li>
+<li>Mở khoá điện thoại, cắm cáp USB vào máy tính.</li>
+<li>Trong cửa sổ gõ lệnh của VS Code, chạy lại với <code>-Install</code> ở cuối, và nhập mật khẩu vừa đặt khi được hỏi:
+<pre><code>powershell -ExecutionPolicy Bypass -File build.ps1 -Install</code></pre></li>
+<li>App tự mở trên điện thoại. Nếu máy đang dùng BThemes, mở BThemes, chọn <b>Gốc</b> và bấm <b>Áp dụng</b> trước, vì hai app không dùng cùng lúc được.</li>
+<li>Bấm <b>Dùng bộ icon này</b>, chờ app báo xong, rồi về màn hình chính xem icon Phone.</li>
+<li>Bấm <b>Trả về icon gốc</b> và xem icon cũ đã trở lại chưa. Hãy thử nút này trước khi làm cả bộ.</li>
+</ol>
+
+<h2>Bước 7. Làm cả bộ icon</h2>
+<p>Thêm ảnh vào <code>my-icons</code> với tên dưới đây. Không cần làm đủ, app nào không có ảnh thì giữ icon gốc. Chỉ dùng ảnh bạn tự làm hoặc được phép dùng, nhất là khi định chia sẻ.</p>
+<ul class="ten"><li><code>phone.png</code> Phone</li><li><code>contacts.png</code> Contacts</li><li><code>hub.png</code> BlackBerry Hub</li><li><code>sms.png</code> Text Messages</li><li><code>browser.png</code> Browser</li><li><code>camera.png</code> Camera</li><li><code>pictures.png</code> Pictures</li><li><code>music.png</code> Music</li><li><code>videos.png</code> Videos</li><li><code>calendar.png</code> Calendar</li><li><code>clock.png</code> Clock</li><li><code>calculator.png</code> Calculator</li><li><code>settings.png</code> Settings</li><li><code>weather.png</code> Weather</li><li><code>files.png</code> File Manager</li><li><code>remember.png</code> Remember</li><li><code>compass.png</code> Compass</li><li><code>bbm.png</code> BBM</li><li><code>world.png</code> BlackBerry World</li><li><code>assistant.png</code> BlackBerry Assistant</li><li><code>help.png</code> Help</li><li><code>password_keeper.png</code> Password Keeper</li><li><code>docs.png</code> Documents To Go</li><li><code>adobe_reader.png</code> Adobe Reader</li><li><code>blend.png</code> BlackBerry Blend</li><li><code>setup.png</code> Setup</li><li><code>smarttags.png</code> Smart Tags</li><li><code>story.png</code> Story Maker</li><li><code>tutorials.png</code> Tutorials</li></ul>
+<p>Riêng <code>calendar.png</code>: điện thoại tự viết thứ và ngày đè lên icon này. Nên để phần trên tối màu, phần dưới sáng và trống.</p>
+<p>Sau đó tăng <code>versionNumber</code> trong <code>bar-descriptor.xml</code>, ví dụ thành <code>1.0.1</code>, chạy lại lệnh ở bước 6 và bấm <b>Dùng bộ icon này</b>.</p>
+
+<h2>Chia sẻ cho người khác</h2>
+<p>Đổi <code>id</code> trong <code>bar-descriptor.xml</code> thành mã của riêng bạn trước, rồi gửi file <code>IconChanger.bar</code>. Trước khi đổi <code>id</code>, hãy trả icon về gốc và gỡ app cũ trên máy bạn. Máy của người nhận cũng phải root bằng AutoRoot và bật Development Mode.</p>
+<div class="chuy">Dặn họ bấm <b>Trả về icon gốc</b> trước khi gỡ app hoặc chuyển sang app đổi icon khác. Lỡ gỡ rồi thì cài lại app và bấm nút đó: icon gốc vẫn được giữ trên máy.</div>
+
+<h2 id="loi">Khi gặp lỗi</h2>
+<table>
+<tr><th>Bạn thấy</th><th>Cách xử lý</th></tr>
+<tr><td>Chưa có file, hoặc file bị lưu thành <code>.txt</code></td><td>So cột Explorer trong VS Code với hình ở bước 2. Sai tên thì bấm vào file, nhấn <b>F2</b> rồi gõ lại. Sai chỗ thì kéo file sang đúng thư mục.</td></tr>
+<tr><td>Không thấy thư mục <code>host</code>, <code>target</code> hoặc <code>jdk-17</code></td><td>Ba thư mục này phải nằm ngay trong <code>C:\bbndk</code>. Nếu bạn để bộ công cụ ở chỗ khác, xem lại phần <a href="#o-dia">Chọn ổ đĩa</a>. Nếu giải nén báo lỗi, file tải về thường bị thiếu: so dung lượng rồi tải lại.</td></tr>
+<tr><td>Đã sửa mà kết quả vẫn như cũ</td><td>File có thể chưa lưu. Nhấn <b>Ctrl + S</b> ở từng file có chấm tròn, rồi chạy lại.</td></tr>
+<tr><td>VS Code gạch đỏ trong <code>main.cpp</code></td><td>Không sao. VS Code không biết bộ công cụ BlackBerry nên báo nhầm. Chỉ cần xem kết quả khi chạy <code>build.ps1</code>.</td></tr>
+<tr><td>Ảnh phải vuông, hoặc ảnh sai tên</td><td>Sửa đúng ảnh được nêu tên. Trong <code>my-icons</code> chỉ để ảnh PNG có tên trong danh sách ở bước 7.</td></tr>
+<tr><td><code>main.cpp</code> có lỗi, không đóng gói được, hoặc app vừa mở đã tắt</td><td>Thường do lúc sửa chữ đã xoá mất một dấu như <code>"</code> hoặc <code>&lt;</code>. Chép lại <code>main.cpp</code>, <code>bar-descriptor.xml</code> hoặc <code>main.qml</code> từ hướng dẫn này rồi sửa lại. App vừa mở đã tắt thì lỗi thường ở <code>main.qml</code>.</td></tr>
+<tr><td>Chưa cài được</td><td>Mở khoá điện thoại, rút cáp cắm lại, xem Development Mode còn bật không. Gõ <code>ping 169.254.0.1</code>: không có trả lời thì máy tính chưa nhận điện thoại, thường do thiếu driver USB của BlackBerry (có trong BlackBerry Desktop Software). Quên mật khẩu thì đặt mật khẩu mới, đừng thử nhiều lần.</td></tr>
+<tr><td>App báo máy chưa root</td><td>App cần công cụ <code>u_root</code> của AutoRoot. Root bằng cách khác thì không dùng được.</td></tr>
+<tr><td>Icon vẫn như cũ</td><td>Xem tên ảnh, rồi build, cài và bấm <b>Dùng bộ icon này</b> lần nữa. Vẫn vậy thì khởi động lại máy.</td></tr>
+</table>
+
+<h2>Giới hạn nên biết</h2>
+<div class="chuy"><b>Dừng ở icon.</b> Nếu sau này bạn muốn đổi cả giao diện bên trong, đừng sửa các file khác của Phone hay Hub. Chỉ một thay đổi nhỏ trong đó cũng làm máy không hiện màn hình cuộc gọi đến sau khi khởi động lại. Vì vậy cũng đừng thêm vào <code>icon_list.txt</code> file nào không phải icon.</div>
+<p>Bài này đã được làm thử trọn vẹn trên BlackBerry Classic (Q20), hệ điều hành 10.3.3, và danh sách icon cũng lấy từ máy đó. Trên máy khác, icon nào không nằm đúng chỗ đó sẽ được bỏ qua.</p>
+<p class="cuoi">Không muốn tự làm? <a href="https://danghhdang.github.io/bthemes/">BThemes</a> có sẵn nhiều bộ icon để tải.<br>Tác giả: DangDHH · <a href="https://github.com/DangHHDang">GitHub</a></p>
+<script>
+// nút chép: nối mọi đoạn code của một file lại
+function layCode(id) { return Array.prototype.map.call(document.querySelectorAll('#' + id + ' pre code'), function (c) { return c.textContent; }).join(''); }
+Array.prototype.forEach.call(document.querySelectorAll('button[data-file]'), function (nut) {
+  nut.onclick = function () {
+    var o = document.createElement('textarea'); o.value = layCode(nut.getAttribute('data-file'));
+    o.style.position = 'fixed'; o.style.opacity = '0'; document.body.appendChild(o); o.select();
+    var duoc = document.execCommand('copy'); o.remove();
+    nut.textContent = duoc ? 'Đã chép, giờ dán vào VS Code' : 'Chưa chép được, hãy bấm lại';
+    setTimeout(function () { nut.textContent = 'Chép toàn bộ file này'; }, 4000);
+  };
+});
+</script>
+</body></html>
