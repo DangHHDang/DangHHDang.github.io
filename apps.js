@@ -78,6 +78,7 @@
             desc: 'Đèn bàn phím nháy khi có cuộc gọi và tin nhắn SMS. Cần máy đã root.',
             descEn: 'Blinks the keyboard light on calls and SMS messages. Needs a rooted phone.',
             url: ROOT + 'mybb/',
+            urlEn: ROOT + 'mybb/en.html',
             icon: ROOT + 'icons/mybb.png',
             color: '#ee7a68',
             newUntil: '2027-01-29'

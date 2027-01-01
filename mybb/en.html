@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>myBB for BlackBerry 10</title>
+<meta name="description" content="Blinks the keyboard light on incoming calls and text messages on rooted BlackBerry 10 phones.">
+<link rel="canonical" href="https://danghhdang.github.io/mybb/en.html">
+<link rel="alternate" hreflang="vi" href="https://danghhdang.github.io/mybb/">
+<link rel="alternate" hreflang="en" href="https://danghhdang.github.io/mybb/en.html">
+<link rel="alternate" hreflang="x-default" href="https://danghhdang.github.io/mybb/en.html">
+<!-- The look is shared by every app page (app-page.css); here only the accent and the two pictures. -->
+<link rel="stylesheet" href="https://danghhdang.github.io/app-page.css">
+<style>
+.hero { background: #12151b;
+        background: -webkit-radial-gradient(50% 0%, circle, rgba(238, 122, 104, 0.24), rgba(18, 21, 27, 0) 65%), #12151b;
+        background: radial-gradient(circle at 50% 0%, rgba(238, 122, 104, 0.24), rgba(18, 21, 27, 0) 65%), #12151b; }
+.btn { background: #ee7a68; color: #210a05; }
+a, .steps li:before { color: #ee7a68; }
+.feat li:before { background: #ee7a68; }
+/* the languages: flag and letters, the current one lit */
+.lang { float: right; border: 1px solid #262a33; border-radius: 18px; background: #13161c; font-size: 12px; font-weight: bold; overflow: hidden; }
+.lang a, .lang span { float: left; padding: 7px 9px; color: #c9ced6; line-height: 18px; text-decoration: none; }
+.lang span { background: #ee7a68; color: #210a05; }
+.lang img { width: 24px; height: 16px; margin-right: 5px; border: 0; vertical-align: -3px; }
+.tiles { margin: 8px -1% 0; overflow: hidden; }
+.tile { float: left; width: 48%; margin: 0 1% 8px; text-align: center; color: #98a0ac; font-size: 12px; }
+.tile img { display: block; width: 100%; margin-bottom: 4px; border-radius: 10px; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="bar">
+    <a class="fam" href="https://danghhdang.github.io/en.html"><span class="dots"><i class="d1"></i><i class="d2"></i><i class="d3"></i></span>Encore</a>
+    <div class="lang"><a href="./" hreflang="vi" lang="vi" title="Tiếng Việt"><img src="img/co_vi.png" alt="Tiếng Việt">VI</a><span><img src="img/co_en.png" alt="">EN</span></div>
+  </div>
+
+  <div class="hero">
+    <img class="appicon" src="icon.png" alt="">
+    <h1>myBB</h1>
+    <p class="lead">The keyboard light blinks on incoming calls and text messages</p>
+    <div class="pills"><span class="pill">Version 1.0.6</span><span class="pill">2.7 MB</span><span class="pill">English, Tiếng Việt</span></div>
+    <a class="btn" href="myBB-1.0.6.bar">Download (.bar)</a>
+    <p class="req">Needs a phone rooted with AutoRoot, BB10 10.3 or later &middot; only tested on the BlackBerry Classic (Q20)</p>
+  </div>
+
+  <h2>WHAT IT DOES</h2>
+  <ul class="feat">
+    <li><b>Incoming calls</b>The keyboard light blinks while the phone rings.</li>
+    <li><b>Text messages</b>A new SMS makes it blink for about 4 seconds, or about 7 in the Slow spread style.</li>
+    <li><b>Choose how it blinks</b>Even, Double flash, Breathing, Chasing, Slow spread or Heartbeat. Calls and messages each have their own style.</li>
+    <li><b>Preview</b>Your phone's keyboard is shown at the top and blinks in the style you choose.</li>
+    <li><b>Night time</b>Switch it on and nothing blinks from 23:00 to 6:00.</li>
+  </ul>
+  <div class="tiles">
+    <div class="tile"><img src="img/en_off.png" alt="myBB with everything switched off">Just installed</div>
+    <div class="tile"><img src="img/en_on.png" alt="myBB with calls and text messages switched on">Switched on, with a style chosen</div>
+  </div>
+
+  <h2 id="install">INSTALL</h2>
+  <ol class="steps">
+    <li>The phone must be <b>rooted with AutoRoot</b>: only root can control the keyboard light.</li>
+    <li>Download <b>myBB-1.0.6.bar</b> with the button above.</li>
+    <li>Install the file in one of two ways:<br>
+      <b>On the phone</b>: open the <a href="https://bberrylife.github.io/Pages/Bar-Installer.html">Bar Installer</a> app, choose the file and tap <b>Install</b>.<br>
+      <b>From a computer</b>: turn on <b>Development Mode</b> (Settings &rarr; Security and Privacy &rarr; Development Mode) and use a .bar installer over USB.</li>
+    <li>The phone asks to let myBB Service <b>run in the background</b>: tap <b>OK</b>. myBB cannot open until you do.</li>
+    <li>Open <b>myBB</b>, switch on what you want and choose a style. You do not need to keep the app open.</li>
+  </ol>
+  <div class="note"><b>Development Mode:</b> the app is not signed by BlackBerry, and the phone turns Development Mode off at every restart. So while blinking is switched on, myBB turns Development Mode on again after each restart to be able to run.</div>
+
+  <h2>QUESTIONS</h2>
+  <div class="box">
+    <p><b>Does it work on the Q10 and the Passport?</b><br>The app is prepared for both, but nobody has tried it on a real one yet. The Chasing style is hidden there, because these phones do not have the row of call keys that the Classic has. If you try it, please tell me how it went, with a picture of the lines about your phone: tap the version number at the top right of the app to show them.</p>
+    <p><b>Does it blink for WhatsApp or email?</b><br>No, only for phone calls and SMS/MMS messages.</p>
+    <p><b>My phone has no physical keyboard.</b><br>Then myBB cannot work: there is no keyboard light to blink.</p>
+    <p><b>How do I remove myBB?</b><br>Delete the app as usual. The part that runs at startup removes itself the next time the phone starts.</p>
+  </div>
+
+  <h2>BY THE SAME AUTHOR</h2>
+  <!-- Filled from the shared list at danghhdang.github.io/apps.js; the link stays when scripts are off. -->
+  <div id="encore-family" data-current="mybb">
+    <p><a href="https://danghhdang.github.io/en.html">See the Encore family of apps</a></p>
+  </div>
+
+  <p class="foot">Unofficial app, not connected with BlackBerry.<br>By: DangDHH &middot; Telegram <a href="https://t.me/dangdhh">@dangdhh</a></p>
+</div>
+<script src="https://danghhdang.github.io/apps.js"></script>
+</body>
+</html>
