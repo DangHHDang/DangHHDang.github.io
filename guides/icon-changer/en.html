@@ -1,0 +1,586 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Make your own icon changer app for BlackBerry 10</title>
+<meta name="description" content="A step-by-step guide for people who do not program: build an app that changes the BB10 home screen icons, with every piece of code explained.">
+<link rel="canonical" href="https://danghhdang.github.io/guides/icon-changer/en.html">
+<link rel="alternate" hreflang="vi" href="https://danghhdang.github.io/guides/icon-changer/">
+<link rel="alternate" hreflang="en" href="https://danghhdang.github.io/guides/icon-changer/en.html">
+<link rel="alternate" hreflang="x-default" href="https://danghhdang.github.io/guides/icon-changer/en.html">
+<link rel="icon" href="https://danghhdang.github.io/icons/bthemes.png">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Make your own icon changer app for BlackBerry 10">
+<meta property="og:description" content="A step-by-step guide for people who do not program: build an app that changes the BB10 home screen icons, with every piece of code explained.">
+<meta property="og:url" content="https://danghhdang.github.io/guides/icon-changer/en.html">
+<meta property="og:image" content="https://danghhdang.github.io/guides/icon-changer/preview_en.png">
+<style>
+body{font:17px/1.65 "Segoe UI",system-ui,sans-serif;color:#1f2933;background:#fff;max-width:800px;margin:0 auto;padding:40px 20px 80px}
+h1{font-size:32px;line-height:1.25;margin:0 0 12px}h2{font-size:25px;margin:52px 0 10px;padding-top:22px;border-top:2px solid #1f2933}
+h3{font-size:20px;margin:32px 0 6px}h4{font-size:17px;margin:26px 0 2px}h4+p{margin-top:2px}
+code{font:15px Consolas,monospace;background:#eef2f5;padding:1px 5px;border-radius:4px;overflow-wrap:anywhere}h3 code{font-size:19px}
+pre{background:#1b2430;color:#e8eef4;padding:14px 16px;border-radius:8px;overflow-x:auto;margin:10px 0}pre.dai{max-height:340px;overflow-y:auto}
+pre code{background:none;color:inherit;padding:0;font-size:14px;line-height:1.5;overflow-wrap:normal}
+li{margin:7px 0}a{color:#0b62a8}.chuy{border-left:4px solid #c77700;background:#fff6e6;padding:10px 16px;margin:18px 0}
+table{border-collapse:collapse;width:100%}td,th{text-align:left;vertical-align:top;padding:9px 10px;border-bottom:1px solid #d9e0e6}th{background:#f4f7f9}
+.file{border-top:1px solid #d9e0e6;margin-top:36px;padding-top:4px}
+.chep{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center}button{font:600 16px "Segoe UI",sans-serif;background:#0b62a8;color:#fff;border:0;border-radius:6px;padding:9px 16px;cursor:pointer}button:hover{background:#084b82}
+.ve{font-size:15px;margin:0 0 18px}.cuoi{margin-top:48px;padding-top:16px;border-top:1px solid #d9e0e6;color:#52606d;font-size:15px}
+.ten{columns:2;column-gap:28px;padding-left:20px}.ten li{break-inside:avoid;margin:4px 0}@media(max-width:600px){.ten{columns:1}}
+</style></head><body>
+<p class="ve"><a href="https://danghhdang.github.io/">← Apps for BlackBerry 10</a> · <a href="https://danghhdang.github.io/guides/icon-changer/">Tiếng Việt</a></p>
+<h1>Make your own icon changer app for BlackBerry 10</h1>
+<p>You will make an app with two buttons: <b>Use these icons</b> and <b>Restore stock icons</b>. The app is made of six text files. You create them one by one, and every piece in them comes with an explanation of what it does.</p>
+<p>You do not need to know how to program, and you do not have to type any code: each file has a copy button. The explanations are there so that you understand it and know what you can change.</p>
+
+<h2>How the parts work together</h2>
+<ol>
+<li>You tap a button on the screen. The screen is in <code>main.qml</code>.</li>
+<li><code>main.qml</code> tells <code>main.cpp</code>.</li>
+<li><code>main.cpp</code> runs <code>change_icons.sh</code> as root.</li>
+<li><code>change_icons.sh</code> opens <code>icon_list.txt</code> to learn where the icons are, then replaces them one by one.</li>
+</ol>
+<p>The other two files are used to make the app: <code>bar-descriptor.xml</code> holds its name and version, and <code>build.ps1</code> puts everything into one file you can install.</p>
+
+<h2>What you need</h2>
+<ul>
+<li>A computer with Windows 10 or 11 (64-bit) and about 10 GB free.</li>
+<li>A USB cable that connects the phone to the computer.</li>
+<li>A BlackBerry 10 phone <b>rooted with AutoRoot</b>. The icons are in the system area, so the app cannot replace them on a phone that is not rooted.</li>
+</ul>
+<div class="chuy"><b>About rooting:</b> this guide does not teach it. The tool is at <a href="https://bb10.root.sx/">bb10.root.sx</a> and is the work of one person. Rooting means installing the system again and can break the phone, so back up and read carefully first.</div>
+
+<h2 id="drive">Choose a drive</h2>
+<p>This guide works on drive C, with the two folders below. They are only examples: use another drive or other names if you like.</p>
+<table>
+<tr><th>In this guide</th><th>What is in it</th><th>If you put it elsewhere</th></tr>
+<tr><td><code>C:\bbndk</code></td><td>The BlackBerry tools and Java, about 4 GB</td><td>Change two places: the line <code>cd C:\bbndk</code> in step 1, and <code>C:\bbndk</code> in the first line of <code>build.ps1</code>.</td></tr>
+<tr><td><code>C:\icon-changer</code></td><td>Your app</td><td>Nothing to change in the code. Just open the right folder in VS Code.</td></tr>
+</table>
+<p>For example, with the tools in <code>D:\bbndk</code> the first line of <code>build.ps1</code> becomes:</p>
+<pre><code>param([string]$Ndk = 'D:\bbndk', [string]$PhoneIp = '169.254.0.1', [switch]$Install)</code></pre>
+<p>Wherever you put them, use only plain English letters in the path, without accents. The path of the tools may not have spaces either. From here on, read <code>C:\bbndk</code> and <code>C:\icon-changer</code> as the places you chose.</p>
+
+<h2>Step 1. Get the tools</h2>
+<p>You do this only once.</p>
+<h3>VS Code: where you write and run everything</h3>
+<p>VS Code is a free code editor from Microsoft. It shows the whole folder on the left, saves files under the right name, colours the code so it is easier to read, and has a window for commands. You can do nearly everything in one place.</p>
+<ol>
+<li>Download it from <a href="https://code.visualstudio.com/">code.visualstudio.com</a> and install it like any other program. Clicking <b>Next</b> to the end is fine.</li>
+<li>You do not need to add anything to it. If it suggests “extensions”, you can ignore that.</li>
+</ol>
+<h3>The BlackBerry tools and Java</h3>
+<p>The first two files are BlackBerry’s tools for making apps. The third is Java, which those tools need.</p>
+<ol>
+<li>Create the folder <code>C:\bbndk</code>.</li>
+<li>Download these three files into it and keep their names. BlackBerry no longer offers the tools, so they come from archive.org:
+<ul>
+<li><a href="https://archive.org/download/bbdevtools/bbndk.win32.tools.10.3.1.12.zip">bbndk.win32.tools.10.3.1.12.zip</a> (305 MB)</li>
+<li><a href="https://archive.org/download/bbdevtools/bbndk.win32.libraries.10.3.1.995.zip">bbndk.win32.libraries.10.3.1.995.zip</a> (1.6 GB)</li>
+<li><a href="https://api.adoptium.net/v3/binary/latest/17/ga/windows/x64/jdk/hotspot/normal/eclipse">Java 17</a> (a zip file, its name starts with <code>OpenJDK17U-jdk</code>)</li>
+</ul></li>
+<li>Click Start, type <code>powershell</code> and open <b>Windows PowerShell</b>. Paste these three lines and press Enter to unpack the files:
+<pre><code>cd C:\bbndk
+Get-ChildItem *.zip | ForEach-Object { $_.Name; tar -xf $_.Name }
+Get-ChildItem -Directory | Select-Object Name</code></pre></li>
+</ol>
+<p><b>It worked if</b> after a few minutes you see three folders: <code>host_10_3_1_12</code>, <code>target_10_3_1_995</code> and one that starts with <code>jdk-17</code>.</p>
+
+<h2>Step 2. Open the app folder in VS Code</h2>
+<ol>
+<li>Create the folder <code>C:\icon-changer</code>.</li>
+<li>Open VS Code, choose <b>File → Open Folder</b> and pick that folder. If VS Code asks whether you trust the authors, choose <b>Yes, I trust the authors</b>: the author is you.</li>
+<li>The column on the left is called <b>Explorer</b> and shows the files in the folder. Move the mouse over the folder name at its top and small buttons appear. Click <b>New Folder</b>, type <code>assets</code> and press Enter. This folder holds what goes along to the phone.</li>
+<li>Click the empty space further down in Explorer, then make another folder, <code>my-icons</code>, for your pictures. The two folders must be side by side, not one inside the other.</li>
+</ol>
+<p>When you have finished the whole guide, the folder looks like this:</p>
+<pre><code>C:\icon-changer
+├─ assets
+│  ├─ icon_list.txt
+│  ├─ change_icons.sh
+│  └─ main.qml
+├─ my-icons
+│  ├─ app.png
+│  └─ phone.png
+├─ main.cpp
+├─ bar-descriptor.xml
+└─ build.ps1</code></pre>
+
+<h2>Step 3. Create the six files</h2>
+<p>It is the same for every file:</p>
+<ol>
+<li>In this guide, click <b>Copy this whole file</b>.</li>
+<li>In VS Code, make a new file. If it belongs in <code>assets</code>, right-click the <code>assets</code> folder and choose <b>New File</b>. If not, right-click the empty space further down in Explorer and choose <b>New File</b>.</li>
+<li>Type the exact file name, with its ending such as <code>.txt</code> or <code>.sh</code>, and press Enter.</li>
+<li>Click into the editor in the middle, press <b>Ctrl + V</b> to paste and <b>Ctrl + S</b> to save. A dot next to the file name at the top means it is not saved yet.</li>
+</ol>
+<p>Below each button the code is split into parts to explain it. You do not need to copy the parts one by one.</p>
+<section class="file" id="f-danh_sach"><h3>File 1. <code>assets\icon_list.txt</code></h3><p>This is the list of icons that will be replaced. It answers two questions: where each app keeps its icon on the phone, and how big that icon is.</p>
+<p>Each line has four parts with one space between them. Take the first line as an example:</p>
+<table><tr><th>Part</th><th>Meaning</th></tr>
+<tr><td><code>phone</code></td><td>The name of your picture: <code>phone.png</code></td></tr>
+<tr><td><code>sys.phone</code></td><td>The folder of the Phone app on the phone</td></tr>
+<tr><td><code>native/app_icon_104x104.png</code></td><td>The icon file inside that folder</td></tr>
+<tr><td><code>104</code></td><td>The size of the icon: 104 × 104 pixels</td></tr></table>
+<p>Phone has four lines because BlackBerry prepared four sizes for different screens. You still make only one picture.</p>
+<p class="chep"><button type="button" data-file="f-danh_sach">Copy this whole file</button> <span>Save it as <code>C:\icon-changer\assets\icon_list.txt</code></span></p><h4>The whole file</h4><p>Copy it as it is. Nothing to change.</p><pre class="dai"><code>phone sys.phone native/app_icon_104x104.png 104
+phone sys.phone native/app_icon_99x99.png 99
+phone sys.phone native/app_icon_120x120.png 120
+phone sys.phone native/app_icon_156x156.png 156
+contacts sys.pim.contacts native/contacts.png 120
+contacts sys.pim.contacts native/contacts_large.png 156
+hub sys.uri.bbhub uri/images/icon_8.png 104
+hub sys.uri.bbhub uri/images/icon_9.png 99
+hub sys.uri.bbhub uri/images/icon_10.png 120
+hub sys.uri.bbhub uri/images/icon_12.png 156
+sms sys.uri.textmessaging uri/images/icon_8.png 104
+sms sys.uri.textmessaging uri/images/icon_9.png 99
+sms sys.uri.textmessaging uri/images/icon_10.png 120
+sms sys.uri.textmessaging uri/images/icon_12.png 156
+browser sys.browser native/app_icon_browser.png 156
+camera sys.camera native/app_icon_camera.png 156
+pictures sys.pictures native/icon_8ppd.png 104
+pictures sys.pictures native/icon_9ppd.png 99
+pictures sys.pictures native/icon_10ppd.png 120
+pictures sys.pictures native/icon_12ppd.png 156
+music sys.airtunes native/icon_8ppd.png 104
+music sys.airtunes native/icon_9ppd.png 99
+music sys.airtunes native/icon_10ppd.png 120
+music sys.airtunes native/icon_12ppd.png 156
+videos sys.videoplayer native/icon_8ppd.png 104
+videos sys.videoplayer native/icon_9ppd.png 99
+videos sys.videoplayer native/icon_10ppd.png 120
+videos sys.videoplayer native/icon_12ppd.png 156
+calendar sys.pim.calendar native/icon_8.png 104
+calendar sys.pim.calendar native/icon_9.png 99
+calendar sys.pim.calendar native/icon_10.png 120
+calendar sys.pim.calendar native/icon_12.png 156
+clock sys.clock native/app_icon_clock_A.png 104
+clock sys.clock native/app_icon_clock_N.png 99
+clock sys.clock native/app_icon_clock_L.png 120
+clock sys.clock native/app_icon_clock_W.png 156
+calculator sys.calculator native/app_icon_calculator_A.png 104
+calculator sys.calculator native/app_icon_calculator_N.png 99
+calculator sys.calculator native/app_icon_calculator_L.png 120
+calculator sys.calculator native/app_icon_calculator_W.png 156
+settings sys.settings native/app_icon_settings.png 156
+weather sys.weather native/app_icon_weather_A.png 104
+weather sys.weather native/app_icon_weather_N.png 99
+weather sys.weather native/app_icon_weather_L.png 120
+weather sys.weather native/app_icon_weather_W.png 156
+files sys.perimeterbrowser native/icon_A.png 104
+files sys.perimeterbrowser native/icon_N.png 99
+files sys.perimeterbrowser native/icon_L.png 120
+files sys.perimeterbrowser native/icon_W.png 156
+remember sys.pim.remember native/icon_8.png 104
+remember sys.pim.remember native/icon_9.png 99
+remember sys.pim.remember native/icon_10.png 120
+remember sys.pim.remember native/icon_12.png 156
+compass sys.compass native/app_icon_compass_A.png 104
+compass sys.compass native/app_icon_compass_N.png 99
+compass sys.compass native/app_icon_compass_L.png 120
+compass sys.compass native/app_icon_compass_W.png 156
+bbm sys.bbm native/icon_10_3_X.png 104
+bbm sys.bbm native/icon_w.png 156
+world sys.appworld native/storeicon.png 156
+assistant sys.search native/app_icon_bbia_8.png 104
+assistant sys.search native/app_icon_bbia_9.png 99
+assistant sys.search native/app_icon_bbia_10.png 120
+assistant sys.search native/app_icon_bbia_12.png 156
+help sys.help native/app_icon_help.png 156
+password_keeper sys.rim.bb.app.passwordkeeper native/app_icon_passwordkeeper_8.png 104
+password_keeper sys.rim.bb.app.passwordkeeper native/app_icon_passwordkeeper_9.png 99
+password_keeper sys.rim.bb.app.passwordkeeper native/app_icon_passwordkeeper_10.png 120
+password_keeper sys.rim.bb.app.passwordkeeper native/app_icon_password_keeper_12.png 156
+docs sys.dxtg.launcher native/app_icon_dtg_8.png 104
+docs sys.dxtg.launcher native/app_icon_dtg_9.png 99
+docs sys.dxtg.launcher native/app_icon_dtg_10.png 120
+docs sys.dxtg.launcher native/app_icon_dtg_12.png 156
+adobe_reader com.rim.bb.app.adobeReader native/app_icon_adobe_reader_8.png 104
+adobe_reader com.rim.bb.app.adobeReader native/app_icon_adobe_reader_9.png 99
+adobe_reader com.rim.bb.app.adobeReader native/app_icon_adobe_reader_10.png 120
+adobe_reader com.rim.bb.app.adobeReader native/app_icon_adobe_reader_12.png 156
+blend sys.fuse native/assets/images/homescreen_icon.png 86
+setup sys.setupbuffet native/icon_A_Classic_Manitoba.png 104
+setup sys.setupbuffet native/icon_N_R_Khan.png 99
+setup sys.setupbuffet native/icon_L.png 120
+setup sys.setupbuffet native/icon_W.png 156
+smarttags sys.smarttags native/icon_8.png 104
+smarttags sys.smarttags native/icon_9.png 99
+smarttags sys.smarttags native/icon_10.png 120
+smarttags sys.smarttags native/icon_12.png 156
+story sys.mmagic native/icon_114_114.png 156
+tutorials sys.howto native/icon.png 156
+</code></pre></section>
+<section class="file" id="f-doi"><h3>File 2. <code>assets\change_icons.sh</code></h3><p>This does the real work: commands that run <b>on the phone</b>, as root, to replace the icons and to put them back. The other files only help it run.</p>
+<p>Its most important rule is to <b>always keep the stock icon</b>. Before it replaces an icon, it copies the stock one to a file next to it, with <code>.backup_icon</code> added to the name.</p>
+<p class="chep"><button type="button" data-file="f-doi">Copy this whole file</button> <span>Save it as <code>C:\icon-changer\assets\change_icons.sh</code></span></p><h4>Part 1. Remember a few paths</h4><p>Short names for things used again and again. <code>APPS</code> is where the apps live. <code>HOME_LIST</code> is the list of apps the home screen reads. Two more names, <code>ASSETS</code> (the folder of your app) and <code>ACTION</code> (what to do), are not set here because <code>main.cpp</code> sends them along.</p><pre class=""><code>APPS=/apps
+HOME_LIST=/pps/system/navigator/applications/applications
+TMP_FILE=/var/change_icons.$$
+CHANGED=''
+FAILED=''
+
+</code></pre><h4>Part 2. Find an icon on the phone</h4><p><code>find_icon</code> takes an app name and a file name, looks for the real path and keeps it in <code>ICON</code>. It has to look because every app folder ends in a code, such as <code>sys.phone.gYAB...</code>. <code>same</code> checks whether two files are exactly alike.</p><pre class=""><code>find_icon() {
+  ICON=''
+  for x in $APPS/$1.gYAB*/$2; do [ -f "$x" ] &amp;&amp; ICON=$x; done
+  [ -n "$ICON" ]
+}
+same() { [ "$(cksum &lt; "$1")" = "$(cksum &lt; "$2")" ]; }
+
+</code></pre><h4>Part 3. Put a new icon in</h4><p><code>put_icon</code> goes step by step. If the new icon is already there, it stops. If the stock icon has no backup yet, it makes one and checks the copy. Only then does it write the new icon. If writing fails, it puts the stock icon back at once. <code>cat ... &gt;</code> writes into the existing file. An ordinary copy and replace would not do, because the home screen reads that same file through a second name.</p><pre class=""><code>put_icon() {
+  same "$ICON" "$1" &amp;&amp; return 0
+  if [ ! -f "$ICON.backup_icon" ]; then
+    cp -p "$ICON" "$ICON.tmp_icon" &amp;&amp; same "$ICON" "$ICON.tmp_icon" &amp;&amp; mv "$ICON.tmp_icon" "$ICON.backup_icon" || { rm -f "$ICON.tmp_icon"; return 1; }
+  fi
+  cat "$1" &gt; "$ICON" &amp;&amp; same "$ICON" "$1" || { cat "$ICON.backup_icon" &gt; "$ICON"; return 1; }
+  CHANGED="$CHANGED $app"
+}
+
+</code></pre><h4>Part 4. Put the stock icon back</h4><p><code>restore_icon</code> is the opposite. No backup means the icon was never replaced, so there is nothing to do. The backup is deleted only after checking that the stock icon is back.</p><pre class=""><code>restore_icon() {
+  [ -f "$ICON.backup_icon" ] || return 0
+  cat "$ICON.backup_icon" &gt; "$ICON" &amp;&amp; same "$ICON" "$ICON.backup_icon" &amp;&amp; rm -f "$ICON.backup_icon" || return 1
+  CHANGED="$CHANGED $app"
+}
+
+</code></pre><h4>Part 5. Tell the home screen to reload</h4><p>The home screen remembers old icons, so replacing the file alone shows nothing. In its list every app has a line that ends in a number. When that number goes up, the icon is loaded again. <code>refresh_home</code> finds the line of the app, adds 1 and sends it back. <b>Mind the two signs <code>&gt;&gt;</code></b>: they mean “add to the end”. With only one, the whole list of apps would be wiped.</p><pre class=""><code>refresh_home() {
+  cat $HOME_LIST &gt; $TMP_FILE
+  LINE=$(grep -E "^$1\.gYAB" $TMP_FILE)
+  COUNT=${LINE##*,}
+  case $COUNT in ''|*[!0-9]*) return;; esac
+  case $LINE in *::*,*) print -r -- "${LINE%,*},$((COUNT+1))" &gt;&gt; $HOME_LIST;; esac
+}
+
+</code></pre><h4>Part 6. Look before doing anything</h4><p>This goes through the list and only looks. A file ending in <code>.orig</code> means the app BThemes is changing the icons on this phone. What you see then is not the stock icon, so the script stops. If the question was only “which icons are in use?”, it answers and ends here.</p><pre class=""><code>CURRENT=stock
+while read name app file size; do
+  find_icon $app $file || continue
+  [ ! -f "$ICON.orig" ] || { echo bthemes; exit; }
+  [ ! -f "$ICON.backup_icon" ] || CURRENT=custom
+done &lt; $ASSETS/icon_list.txt
+[ $ACTION != check ] || { echo $CURRENT; exit; }
+
+</code></pre><h4>Part 7. Do the work, then answer</h4><p>It goes through the list again. Apps with a new picture get it, all others go back to stock. Then it tells the home screen and prints one word, so that <code>main.cpp</code> knows the result: <code>custom</code>, <code>stock</code> or <code>error</code>.</p><pre class=""><code>while read name app file size; do
+  find_icon $app $file || continue
+  NEW=$ASSETS/icons/$app/$file
+  if [ $ACTION = apply ] &amp;&amp; [ -f "$NEW" ]; then put_icon "$NEW"; else restore_icon; fi || FAILED=yes
+done &lt; $ASSETS/icon_list.txt
+LAST=''
+for app in $CHANGED; do [ $app = "$LAST" ] || refresh_home $app; LAST=$app; done
+rm -f $TMP_FILE
+if [ -n "$FAILED" ]; then echo error
+elif [ $ACTION = restore ]; then echo stock
+else echo custom; fi
+</code></pre></section>
+<section class="file" id="f-main_cpp"><h3>File 3. <code>main.cpp</code></h3><p>This connects the screen and <code>change_icons.sh</code>. When you tap a button, it runs <code>change_icons.sh</code> as root, waits for the result and changes the text on the screen. It is written in C++.</p>
+<p class="chep"><button type="button" data-file="f-main_cpp">Copy this whole file</button> <span>Save it as <code>C:\icon-changer\main.cpp</code></span></p><h4>Part 1. Bring in ready-made parts</h4><p>Each <code>#include</code> line borrows something BlackBerry and Qt have already written: screens, files, text and so on. The two <code>extern</code> lines let us start another program. <code>utf8</code> makes letters with accents show correctly, in case you write the texts in your own language.</p><pre class=""><code>#include &lt;bb/cascades/AbstractPane&gt;
+#include &lt;bb/cascades/Application&gt;
+#include &lt;bb/cascades/QmlDocument&gt;
+#include &lt;QDir&gt;
+#include &lt;QFile&gt;
+#include &lt;QThread&gt;
+#include &lt;stdio.h&gt;
+using namespace bb::cascades;
+
+extern "C" FILE *popen(const char *, const char *);
+extern "C" int pclose(FILE *);
+
+static QString utf8(const char *text) { return QString::fromUtf8(text); }
+
+</code></pre><h4>Part 2. The helper that works as root</h4><p><code>u_root</code> is a tool on phones rooted with AutoRoot: give it commands and it runs them as root. That takes a few seconds, so a separate helper (<code>QThread</code>) does it. Otherwise the screen would freeze while you wait.</p><pre class=""><code>class RootTask : public QThread {
+    Q_OBJECT
+public:
+    QString script;
+protected:
+    void run() {
+        FILE *pipe = popen("/base/bin/u_root", "w");
+        if (!pipe) return;
+        const QByteArray bytes = script.toUtf8();
+        fwrite(bytes.constData(), 1, bytes.size(), pipe);
+        pclose(pipe);
+    }
+};
+
+</code></pre><h4>Part 3. What the screen may use</h4><p>The two <code>Q_PROPERTY</code> lines offer the screen two things: <code>busy</code> (is the app working?) and <code>message</code> (the text to show). <code>changed</code> is a bell that says “something is new, draw again”. As soon as the app opens, it runs <code>check</code> to learn which icons the phone is using.</p><pre class=""><code>class IconChanger : public QObject {
+    Q_OBJECT
+    Q_PROPERTY(bool busy READ busy NOTIFY changed)
+    Q_PROPERTY(QString message READ message NOTIFY changed)
+public:
+    IconChanger() : working(false) {
+        connect(&amp;task, SIGNAL(finished()), this, SLOT(done()));
+        doAction("check");
+    }
+    bool busy() const { return working; }
+    QString message() const { return text; }
+
+</code></pre><h4>Part 4. Start a job</h4><p>The screen calls <code>doAction</code> when you tap a button. It checks that the phone is rooted, reads <code>change_icons.sh</code>, puts <code>ASSETS</code> and <code>ACTION</code> in front of it, and hands everything to the helper. The <code>exec</code> line has the answer written to <code>answer.txt</code>.</p><pre class=""><code>    Q_INVOKABLE void doAction(const QString &amp;action) {
+        if (working) return;
+        if (!QFile::exists("/base/bin/u_root")) {
+            text = utf8("This phone is not rooted with AutoRoot, so the icons cannot be changed.");
+            emit changed();
+            return;
+        }
+        const QString assets = QDir::currentPath() + "/app/native/assets";
+        answerFile = QDir::homePath() + "/answer.txt";
+        QFile::remove(answerFile);
+        task.script = "exec &gt; '" + answerFile + "' 2&gt;/dev/null\nchmod 644 '" + answerFile + "'\n"
+                  + "ASSETS='" + assets + "'\nACTION=" + action + "\n" + readFile(assets + "/change_icons.sh") + "\nexit\n";
+        working = true;
+        text = utf8("Working, please wait...");
+        task.start();
+        emit changed();
+    }
+
+</code></pre><h4>Part 5. When the job is done</h4><p>It reads the answer of <code>change_icons.sh</code> and turns it into a sentence for people. To make the app say something else, change only the words between the two <code>"</code> signs.</p><pre class=""><code>signals:
+    void changed();
+private slots:
+    void done() {
+        task.wait();
+        working = false;
+        const QString answer = readFile(answerFile).trimmed();
+        if (answer == "custom") text = utf8("The phone is using the new icons.");
+        else if (answer == "stock") text = utf8("The phone is using the stock icons.");
+        else if (answer == "bthemes") text = utf8("BThemes is changing the icons on this phone. Open BThemes, choose BlackBerry Stock and tap Restore, then come back here.");
+        else text = utf8("Something went wrong and it is not finished. Please tap again.");
+        emit changed();
+    }
+private:
+    static QString readFile(const QString &amp;path) {
+        QFile f(path);
+        return f.open(QIODevice::ReadOnly) ? QString::fromUtf8(f.readAll()) : QString();
+    }
+    RootTask task;
+    bool working;
+    QString text, answerFile;
+};
+
+</code></pre><h4>Part 6. Where the app starts</h4><p>When you open the app, the phone starts at <code>main</code>. It reads <code>main.qml</code> to build the screen, and gives the part above the name <code>app</code> so that the screen can call it. <code>main.moc</code> is made by the tools during the build; you do not create it.</p><pre class=""><code>#include "main.moc"
+
+Q_DECL_EXPORT int main(int argc, char **argv) {
+    Application application(argc, argv);
+    QmlDocument *qml = QmlDocument::create("asset:///main.qml").parent(&amp;application);
+    if (qml-&gt;hasErrors()) return 1;
+    qml-&gt;setContextProperty("app", new IconChanger);
+    application.setScene(qml-&gt;createRootObject&lt;AbstractPane&gt;());
+    return Application::exec();
+}
+</code></pre></section>
+<section class="file" id="f-main_qml"><h3>File 4. <code>assets\main.qml</code></h3><p>This is the screen of the app: what is on it, in which colours, and what each tap does. To change the look, change this file. Every block <code>Name { ... }</code> is one thing on the screen, and a block inside another one is shown inside it.</p>
+<p class="chep"><button type="button" data-file="f-main_qml">Copy this whole file</button> <span>Save it as <code>C:\icon-changer\assets\main.qml</code></span></p><h4>Part 1. The frame</h4><p><code>Page</code> is the whole page. <code>Container</code> is a box that stacks things from top to bottom. The <code>Padding</code> lines leave a margin. To change the background, replace the colour code <code>#1B2430</code>; any “color picker” page gives you others.</p><pre class=""><code>import bb.cascades 1.3
+
+Page {
+    Container {
+        horizontalAlignment: HorizontalAlignment.Fill
+        verticalAlignment: VerticalAlignment.Fill
+        topPadding: 60
+        leftPadding: 40
+        rightPadding: 40
+        background: Color.create("#1B2430")
+
+</code></pre><h4>Part 2. Two lines of text</h4><p>A <code>Label</code> is a line of text. The first is the name of your icon set, so write what you like. The second takes its text from <code>app.message</code> in <code>main.cpp</code> and changes by itself.</p><pre class=""><code>        Label {
+            text: "My icon set"
+            textStyle.base: SystemDefaults.TextStyles.BigText
+            textStyle.color: Color.create("#FFFFFF")
+        }
+        Label {
+            text: app.message
+            multiline: true
+            textStyle.color: Color.create("#B8C4D0")
+            bottomMargin: 40
+        }
+
+</code></pre><h4>Part 3. Two buttons and a spinner</h4><p><code>onClicked</code> is what happens on a tap: the first button calls <code>apply</code>, the second <code>restore</code>. <code>enabled</code> locks the buttons while the app is working, so nobody taps twice. <code>ActivityIndicator</code> is the spinner, shown only while it works.</p><pre class=""><code>        Button {
+            text: "Use these icons"
+            horizontalAlignment: HorizontalAlignment.Fill
+            enabled: ! app.busy
+            onClicked: app.doAction("apply")
+        }
+        Button {
+            text: "Restore stock icons"
+            horizontalAlignment: HorizontalAlignment.Fill
+            enabled: ! app.busy
+            onClicked: app.doAction("restore")
+        }
+        ActivityIndicator {
+            running: app.busy
+            preferredWidth: 100
+            horizontalAlignment: HorizontalAlignment.Center
+        }
+    }
+}
+</code></pre></section>
+<section class="file" id="f-bar"><h3>File 5. <code>bar-descriptor.xml</code></h3><p>This is the form that describes your app: its name, version, icon and the files that go into it. The phone reads it when installing.</p>
+<p class="chep"><button type="button" data-file="f-bar">Copy this whole file</button> <span>Save it as <code>C:\icon-changer\bar-descriptor.xml</code></span></p><h4>Part 1. Name and version</h4><p>Three lines you should change. <code>id</code> is the app’s own code in plain small letters, for example <code>com.anna.flowericons</code>; two apps with the same id overwrite each other. <code>name</code> is shown under the icon. <code>versionNumber</code> goes up with every new version.</p><pre class=""><code>&lt;?xml version="1.0" encoding="utf-8" standalone="no"?&gt;
+&lt;qnx xmlns="http://www.qnx.com/schemas/application/1.0"&gt;
+  &lt;id&gt;com.example.iconchanger&lt;/id&gt;
+  &lt;name&gt;Icon Changer&lt;/name&gt;
+  &lt;versionNumber&gt;1.0.0&lt;/versionNumber&gt;
+  &lt;buildId&gt;1&lt;/buildId&gt;
+  &lt;description&gt;Change the home screen icons&lt;/description&gt;
+
+</code></pre><h4>Part 2. How the app appears</h4><p>The app does not rotate and uses the dark style. Leave this as it is.</p><pre class=""><code>  &lt;initialWindow&gt;
+    &lt;autoOrients&gt;false&lt;/autoOrients&gt;
+    &lt;systemChrome&gt;none&lt;/systemChrome&gt;
+    &lt;transparent&gt;false&lt;/transparent&gt;
+  &lt;/initialWindow&gt;
+  &lt;env var="CASCADES_THEME" value="dark"/&gt;
+
+</code></pre><h4>Part 3. What goes into the app</h4><p>Each <code>asset</code> line is a file or folder to take along: the app icon, the <code>assets</code> folder, and <code>iconchanger</code>, which is <code>main.cpp</code> after it has been translated for the phone. <code>entry="true"</code> means “run this when the app opens”. The last line asks for permission to run this kind of app.</p><pre class=""><code>  &lt;icon&gt;&lt;image&gt;icon.png&lt;/image&gt;&lt;/icon&gt;
+  &lt;asset path="icon.png"&gt;icon.png&lt;/asset&gt;
+  &lt;asset path="assets"&gt;assets&lt;/asset&gt;
+  &lt;asset path="iconchanger" entry="true" type="Qnx/Elf"&gt;iconchanger&lt;/asset&gt;
+  &lt;permission&gt;run_native&lt;/permission&gt;
+&lt;/qnx&gt;
+</code></pre></section>
+<section class="file" id="f-build"><h3>File 6. <code>build.ps1</code></h3><p>This runs <b>on your computer</b>. It turns everything you have made into one app file, <code>IconChanger.bar</code>, and installs it on the phone if you want. If you change the messages in it, use plain letters without accents: the PowerShell that comes with Windows easily misreads others.</p>
+<p class="chep"><button type="button" data-file="f-build">Copy this whole file</button> <span>Save it as <code>C:\icon-changer\build.ps1</code></span></p><h4>Part 1. Settings</h4><p><code>$Ndk</code> is where you unpacked the tools in step 1: if that is not <code>C:\bbndk</code>, change it here. <code>-Install</code> is the option “install it on the phone too”. <code>169.254.0.1</code> is the address of a BlackBerry connected by USB. <code>Stop-Build</code> prints a red line and stops when something is wrong.</p><pre class=""><code>param([string]$Ndk = 'C:\bbndk', [string]$PhoneIp = '169.254.0.1', [switch]$Install)
+$ErrorActionPreference = 'Stop'
+Set-Location $PSScriptRoot
+function Stop-Build($Text) { Write-Host "STOPPED: $Text" -ForegroundColor Red; exit 1 }
+
+</code></pre><h4>Part 2. Check first</h4><p>Are the folder names usable, and have you made all the files? It also notices a common slip: a file saved as <code>main.qml.txt</code>.</p><pre class=""><code>Write-Host '[1/5] Checking'
+if ($PSScriptRoot -match '[^\x20-\x7E]') { Stop-Build 'the app folder has a letter outside plain A-Z in its path. Please rename it' }
+if ($Ndk -match '[^\x21-\x7E]') { Stop-Build "the tools folder may not have spaces or letters outside plain A-Z in its path: $Ndk" }
+foreach ($f in 'main.cpp', 'bar-descriptor.xml', 'assets\main.qml', 'assets\change_icons.sh', 'assets\icon_list.txt', 'my-icons\app.png') {
+    if (Test-Path "$f.txt") { Stop-Build "$f was saved as $f.txt. Please rename it" }
+    if (-not (Test-Path $f)) { Stop-Build "$f is missing" }
+}
+$HostDir = "$Ndk\host_10_3_1_12\win32\x86"
+$TargetDir = "$Ndk\target_10_3_1_995\qnx6"
+$JavaDir = (Get-ChildItem $Ndk -Filter 'jdk-17*' -ErrorAction SilentlyContinue | Where-Object PSIsContainer | Select-Object -First 1).FullName
+if (-not (Test-Path "$HostDir\usr\bin\qcc.exe")) { Stop-Build "no folder host_10_3_1_12 in $Ndk" }
+if (-not (Test-Path "$TargetDir\usr\include\qt4")) { Stop-Build "no folder target_10_3_1_995 in $Ndk" }
+if (-not $JavaDir) { Stop-Build "no folder jdk-17 in $Ndk" }
+
+</code></pre><h4>Part 3. Prepare the tools</h4><p>This tells Windows where the tools are. BB10 phones are old and only know old kinds of secure connection, which new Java refuses, so the middle part allows them again, for this run only. The last lines change Windows line ends into the kind the phone understands.</p><pre class=""><code>New-Item -ItemType Directory -Force temp | Out-Null
+$env:QNX_HOST = $HostDir
+$env:QNX_TARGET = $TargetDir
+$env:JAVA_HOME = $JavaDir
+$env:PATH = "$HostDir\usr\bin;$JavaDir\bin;$env:PATH"
+Set-Content temp\java.security -Encoding ascii -Value 'jdk.tls.disabledAlgorithms=', 'jdk.certpath.disabledAlgorithms=', 'jdk.security.legacyAlgorithms=', 'keystore.type.compat=true'
+$env:JAVA_TOOL_OPTIONS = '--add-exports=java.xml/com.sun.org.apache.xerces.internal.parsers=ALL-UNNAMED ' +
+    '--add-opens=java.base/java.lang=ALL-UNNAMED --add-opens=java.base/java.util=ALL-UNNAMED ' +
+    '-Djava.security.properties=temp/java.security -Djdk.tls.client.protocols=TLSv1,TLSv1.1,TLSv1.2'
+foreach ($f in 'change_icons.sh', 'icon_list.txt') {
+    [IO.File]::WriteAllText("$PSScriptRoot\assets\$f", [IO.File]::ReadAllText("$PSScriptRoot\assets\$f").Replace("`r", ''))
+}
+
+</code></pre><h4>Part 4. Resize the pictures</h4><p>It reads <code>icon_list.txt</code>, takes the matching picture from <code>my-icons</code> for each line, resizes it and saves it in <code>assets\icons</code> under the name of the stock file. Apps without a picture are skipped. Pictures that are not square or have a wrong name are reported.</p><pre class=""><code>Write-Host '[2/5] Resizing pictures'
+Add-Type -AssemblyName System.Drawing
+function Resize-Icon($Image, [int]$Size, $Output) {
+    $source = [Drawing.Image]::FromFile("$PSScriptRoot\my-icons\$Image")
+    if ($source.Width -ne $source.Height) { Stop-Build "$Image must be square, this one is $($source.Width) x $($source.Height)" }
+    $small = New-Object Drawing.Bitmap $Size, $Size
+    $canvas = [Drawing.Graphics]::FromImage($small)
+    $canvas.InterpolationMode = 'HighQualityBicubic'
+    $canvas.PixelOffsetMode = 'HighQuality'
+    $canvas.DrawImage($source, 0, 0, $Size, $Size)
+    New-Item -ItemType Directory -Force (Split-Path $Output) | Out-Null
+    $small.Save($Output, [Drawing.Imaging.ImageFormat]::Png)
+    $canvas.Dispose(); $small.Dispose(); $source.Dispose()
+}
+if (Test-Path assets\icons) { Remove-Item -Recurse -Force assets\icons }
+$used = @('app')
+foreach ($line in Get-Content assets\icon_list.txt) {
+    $name, $package, $file, $size = $line.Trim() -split ' '
+    if (-not $size -or -not (Test-Path "my-icons\$name.png")) { continue }
+    Resize-Icon "$name.png" $size "$PSScriptRoot\assets\icons\$package\$file"
+    $used += $name
+}
+foreach ($img in Get-ChildItem my-icons -File) {
+    if ($img.Extension -ne '.png' -or $used -notcontains $img.BaseName) { Stop-Build "$($img.Name) has a wrong name, see the list of picture names in the guide" }
+}
+if ($used.Count -eq 1) { Stop-Build 'there is no picture besides app.png yet' }
+Resize-Icon 'app.png' 144 "$PSScriptRoot\icon.png"
+
+</code></pre><h4>Part 5. Translate the code</h4><p>The phone does not understand C++, so <code>main.cpp</code> has to be translated into the file <code>iconchanger</code>, which it can run. <code>moc</code> makes the <code>main.moc</code> mentioned above and <code>qcc</code> does the translating. The parts starting with <code>-I</code> and <code>-l</code> say where the ready-made pieces are.</p><pre class=""><code>Write-Host '[3/5] Compiling'
+$inc = "$TargetDir\usr\include\qt4"
+$lib = "$TargetDir\armle-v7\usr\lib\qt4\lib"
+&amp; "$HostDir\usr\bin\moc.exe" main.cpp -o temp\main.moc
+if ($LASTEXITCODE -ne 0) { Stop-Build 'main.cpp has an error, see the line above' }
+&amp; "$HostDir\usr\bin\qcc.exe" -Vgcc_ntoarmv7le '-Wc,-std=c++0x' -O2 -Itemp "-I$inc" "-I$inc\QtCore" "-I$inc\QtGui" "-I$inc\QtDeclarative" `
+    -o iconchanger main.cpp -lbbcascades "-L$lib" -lQtDeclarative -lQtXmlPatterns -lQtSvg -lQtNetwork -lQtXml -lQtScript -lQtSql `
+    -lQtGui -lQtCore -lbps -lm "-Wl,-rpath-link,$lib"
+if ($LASTEXITCODE -ne 0) { Stop-Build 'main.cpp has an error, see the line with the word error above' }
+
+</code></pre><h4>Part 6. Package</h4><p>Everything goes into one file, <code>IconChanger.bar</code>, as described in <code>bar-descriptor.xml</code>. <code>-devMode</code> means the app is home-made and not signed by BlackBerry. Only a rooted phone installs such an app.</p><pre class=""><code>Write-Host '[4/5] Packaging'
+if (Test-Path IconChanger.bar) { Remove-Item IconChanger.bar }
+cmd /c "blackberry-nativepackager -package IconChanger.bar bar-descriptor.xml -devMode 2&gt;&amp;1" | Where-Object { $_ -notmatch 'Picked up|WARNING' }
+if (-not (Test-Path IconChanger.bar)) { Stop-Build 'packaging failed, most often because of a slip in bar-descriptor.xml' }
+Write-Host "DONE: $PSScriptRoot\IconChanger.bar" -ForegroundColor Green
+
+</code></pre><h4>Part 7. Install on the phone</h4><p>This runs only when you add <code>-Install</code>. It asks for the Development Mode password, sends the app to the phone and opens it.</p><pre class=""><code>if ($Install) {
+    Write-Host '[5/5] Installing on the phone'
+    $password = Read-Host 'Development Mode password'
+    $answer = cmd /c "blackberry-deploy -installApp -launchApp $PhoneIp -password `"$password`" -package IconChanger.bar 2&gt;&amp;1" | Where-Object { $_ -notmatch 'Picked up|WARNING' }
+    $answer
+    if ($answer -match 'result::success') { Write-Host 'INSTALLED. Look at the phone.' -ForegroundColor Green } else { Stop-Build 'the app was not installed' }
+}
+</code></pre></section>
+
+<h2>Step 4. Make your first two pictures</h2>
+<p>Start with just two, to see whether the app works:</p>
+<ul>
+<li><code>app.png</code>: the icon of the app you are making.</li>
+<li><code>phone.png</code>: the new icon for the Phone app.</li>
+</ul>
+<p>Open Paint, set the picture size to 512 × 512 pixels, draw or paste something, and save it as <b>PNG</b> in <code>C:\icon-changer\my-icons</code>. The pictures must be square. For rounded corners the area outside them has to be transparent, so use a drawing program that supports transparency.</p>
+
+<h2>Step 5. Build the app</h2>
+<ol>
+<li>In VS Code, choose <b>Terminal → New Terminal</b>. A window for commands opens at the bottom, already in <code>C:\icon-changer</code>.</li>
+<li>Paste this line into it and press Enter:
+<pre><code>powershell -ExecutionPolicy Bypass -File build.ps1</code></pre></li>
+</ol>
+<p><code>-ExecutionPolicy Bypass</code> is there because Windows does not run <code>.ps1</code> files by default. It allows this one run only.</p>
+<p><b>It worked if</b> you see a green line <code>DONE: C:\icon-changer\IconChanger.bar</code>. That file is your app. If you see a red line <code>STOPPED: ...</code>, look at <a href="#problems">If something goes wrong</a>.</p>
+
+<h2>Step 6. Install and try it</h2>
+<ol>
+<li>On the phone, go to <b>Settings → Security and Privacy → Development Mode</b>, turn it on and set a password.</li>
+<li>Unlock the phone and connect it to the computer with the USB cable.</li>
+<li>In the VS Code terminal, run the command again with <code>-Install</code> at the end, and type the password you just set when it asks:
+<pre><code>powershell -ExecutionPolicy Bypass -File build.ps1 -Install</code></pre></li>
+<li>The app opens on the phone by itself. If you use BThemes, first open BThemes, choose <b>BlackBerry Stock</b> and tap <b>Restore</b>: the two apps cannot be used at the same time.</li>
+<li>Tap <b>Use these icons</b>, wait until the app says it is done, then look at the Phone icon on the home screen.</li>
+<li>Tap <b>Restore stock icons</b> and check that the old icon is back. Try this button before you make a whole set.</li>
+</ol>
+
+<h2>Step 7. Make the whole set</h2>
+<p>Add pictures to <code>my-icons</code> with the names below. You do not need all of them: an app without a picture keeps its stock icon. Use only pictures you made or are allowed to use, above all if you want to share the app.</p>
+<ul class="ten"><li><code>phone.png</code> Phone</li><li><code>contacts.png</code> Contacts</li><li><code>hub.png</code> BlackBerry Hub</li><li><code>sms.png</code> Text Messages</li><li><code>browser.png</code> Browser</li><li><code>camera.png</code> Camera</li><li><code>pictures.png</code> Pictures</li><li><code>music.png</code> Music</li><li><code>videos.png</code> Videos</li><li><code>calendar.png</code> Calendar</li><li><code>clock.png</code> Clock</li><li><code>calculator.png</code> Calculator</li><li><code>settings.png</code> Settings</li><li><code>weather.png</code> Weather</li><li><code>files.png</code> File Manager</li><li><code>remember.png</code> Remember</li><li><code>compass.png</code> Compass</li><li><code>bbm.png</code> BBM</li><li><code>world.png</code> BlackBerry World</li><li><code>assistant.png</code> BlackBerry Assistant</li><li><code>help.png</code> Help</li><li><code>password_keeper.png</code> Password Keeper</li><li><code>docs.png</code> Documents To Go</li><li><code>adobe_reader.png</code> Adobe Reader</li><li><code>blend.png</code> BlackBerry Blend</li><li><code>setup.png</code> Setup</li><li><code>smarttags.png</code> Smart Tags</li><li><code>story.png</code> Story Maker</li><li><code>tutorials.png</code> Tutorials</li></ul>
+<p>A note on <code>calendar.png</code>: the phone writes the weekday and the date on top of this icon. Keep its upper part dark, and its lower part light and empty.</p>
+<p>Then raise <code>versionNumber</code> in <code>bar-descriptor.xml</code>, for example to <code>1.0.1</code>, run the command from step 6 again and tap <b>Use these icons</b>.</p>
+
+<h2>Share it with others</h2>
+<p>First change <code>id</code> in <code>bar-descriptor.xml</code> to one of your own, then send the file <code>IconChanger.bar</code>. Before you change the <code>id</code>, restore the stock icons and remove the old app from your phone. The other person’s phone must also be rooted with AutoRoot and have Development Mode on.</p>
+<div class="chuy">Tell them to tap <b>Restore stock icons</b> before they remove the app or switch to another icon app. If they forgot, they can install the app again and tap that button: the stock icons are still kept on the phone.</div>
+
+<h2 id="problems">If something goes wrong</h2>
+<table>
+<tr><th>You see</th><th>What to do</th></tr>
+<tr><td>A file is missing, or was saved as <code>.txt</code></td><td>Compare Explorer in VS Code with the picture in step 2. Wrong name: click the file, press <b>F2</b> and type it again. Wrong place: drag it to the right folder.</td></tr>
+<tr><td>No folder <code>host</code>, <code>target</code> or <code>jdk-17</code></td><td>These three folders must be directly inside <code>C:\bbndk</code>. If you put the tools elsewhere, see <a href="#drive">Choose a drive</a>. If unpacking gave an error, the download is probably incomplete: compare the sizes and download again.</td></tr>
+<tr><td>You changed something, but the result is the same</td><td>The file may not be saved. Press <b>Ctrl + S</b> in every file that shows a dot, then run the command again.</td></tr>
+<tr><td>VS Code underlines things in red in <code>main.cpp</code></td><td>That is fine. VS Code does not know the BlackBerry tools. Only the result of <code>build.ps1</code> counts.</td></tr>
+<tr><td>A picture must be square, or has a wrong name</td><td>Fix the picture named in the message. Keep only PNG pictures with names from the list in step 7 in <code>my-icons</code>.</td></tr>
+<tr><td><code>main.cpp</code> has an error, packaging failed, or the app closes as soon as it opens</td><td>Most often a sign such as <code>"</code> or <code>&lt;</code> was deleted while changing a text. Copy <code>main.cpp</code>, <code>bar-descriptor.xml</code> or <code>main.qml</code> from this guide again and redo your change. If the app closes at once, the mistake is usually in <code>main.qml</code>.</td></tr>
+<tr><td>The app was not installed</td><td>Unlock the phone, plug the cable in again and check that Development Mode is still on. Type <code>ping 169.254.0.1</code>: without a reply the computer does not see the phone, usually because the BlackBerry USB driver is missing (it comes with BlackBerry Desktop Software). If you forgot the password, set a new one instead of guessing many times.</td></tr>
+<tr><td>The app says the phone is not rooted</td><td>It needs <code>u_root</code>, a tool that comes with AutoRoot. It does not work with other ways of rooting.</td></tr>
+<tr><td>An icon stays the same</td><td>Check the name of the picture, then build, install and tap <b>Use these icons</b> again. If that does not help, restart the phone.</td></tr>
+</table>
+
+<h2>Know the limits</h2>
+<div class="chuy"><b>Stop at the icons.</b> If you later want to change how apps look inside, do not edit the other files of Phone or the Hub. Even a tiny change there keeps the phone from showing the incoming call screen after a restart. For the same reason, never add a file that is not an icon to <code>icon_list.txt</code>.</div>
+<p>This guide was tried from start to finish on a BlackBerry Classic (Q20) with system 10.3.3, and the list of icons comes from that phone. On other phones, icons that are not in the same place are skipped.</p>
+<p class="cuoi">Rather not make your own? <a href="https://danghhdang.github.io/bthemes/en.html">BThemes</a> has many icon sets to download.<br>By DangDHH · <a href="https://github.com/DangHHDang">GitHub</a></p>
+<script>
+// copy button: joins all parts of one file
+function layCode(id) { return Array.prototype.map.call(document.querySelectorAll('#' + id + ' pre code'), function (c) { return c.textContent; }).join(''); }
+Array.prototype.forEach.call(document.querySelectorAll('button[data-file]'), function (nut) {
+  nut.onclick = function () {
+    var o = document.createElement('textarea'); o.value = layCode(nut.getAttribute('data-file'));
+    o.style.position = 'fixed'; o.style.opacity = '0'; document.body.appendChild(o); o.select();
+    var duoc = document.execCommand('copy'); o.remove();
+    nut.textContent = duoc ? 'Copied, now paste it into VS Code' : 'Not copied, please click again';
+    setTimeout(function () { nut.textContent = 'Copy this whole file'; }, 4000);
+  };
+});
+</script>
+</body></html>

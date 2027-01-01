@@ -3,6 +3,9 @@
 <title>Tự làm app đổi icon cho BlackBerry 10</title>
 <meta name="description" content="Hướng dẫn từng bước cho người không biết lập trình: tự tạo app đổi icon màn hình chính BB10, mỗi đoạn code đều có giải thích.">
 <link rel="canonical" href="https://danghhdang.github.io/guides/icon-changer/">
+<link rel="alternate" hreflang="vi" href="https://danghhdang.github.io/guides/icon-changer/">
+<link rel="alternate" hreflang="en" href="https://danghhdang.github.io/guides/icon-changer/en.html">
+<link rel="alternate" hreflang="x-default" href="https://danghhdang.github.io/guides/icon-changer/en.html">
 <link rel="icon" href="https://danghhdang.github.io/icons/bthemes.png">
 <meta property="og:type" content="article">
 <meta property="og:title" content="Tự làm app đổi icon cho BlackBerry 10">
@@ -23,7 +26,7 @@ table{border-collapse:collapse;width:100%}td,th{text-align:left;vertical-align:t
 .ve{font-size:15px;margin:0 0 18px}.cuoi{margin-top:48px;padding-top:16px;border-top:1px solid #d9e0e6;color:#52606d;font-size:15px}
 .ten{columns:2;column-gap:28px;padding-left:20px}.ten li{break-inside:avoid;margin:4px 0}@media(max-width:600px){.ten{columns:1}}
 </style></head><body>
-<p class="ve"><a href="https://danghhdang.github.io/">← Các app cho BlackBerry 10</a></p>
+<p class="ve"><a href="https://danghhdang.github.io/">← Các app cho BlackBerry 10</a> · <a href="https://danghhdang.github.io/guides/icon-changer/en.html">English</a></p>
 <h1>Tự làm app đổi icon cho BlackBerry 10</h1>
 <p>Bạn sẽ tự tạo một app có hai nút: <b>Dùng bộ icon này</b> và <b>Trả về icon gốc</b>. App gồm sáu file chữ. Bạn tạo từng file một, và mỗi đoạn trong file đều có lời giải thích nó làm gì.</p>
 <p>Không cần biết lập trình, và không cần gõ code: mỗi file có nút chép sẵn. Phần giải thích là để bạn hiểu và biết chỗ nào sửa được.</p>
@@ -333,7 +336,7 @@ private slots:
         const QString answer = readFile(answerFile).trimmed();
         if (answer == "custom") text = utf8("Máy đang dùng bộ icon mới.");
         else if (answer == "stock") text = utf8("Máy đang dùng icon gốc.");
-        else if (answer == "bthemes") text = utf8("BThemes đang đổi icon trên máy này. Mở BThemes, chọn Gốc và bấm Áp dụng, rồi quay lại đây.");
+        else if (answer == "bthemes") text = utf8("BThemes đang đổi icon trên máy này. Mở BThemes, chọn Gốc BlackBerry và bấm Về gốc, rồi quay lại đây.");
         else text = utf8("Có lỗi, chưa làm xong. Hãy bấm lại lần nữa.");
         emit changed();
     }
@@ -534,7 +537,7 @@ Write-Host "XONG: $PSScriptRoot\IconChanger.bar" -ForegroundColor Green
 <li>Mở khoá điện thoại, cắm cáp USB vào máy tính.</li>
 <li>Trong cửa sổ gõ lệnh của VS Code, chạy lại với <code>-Install</code> ở cuối, và nhập mật khẩu vừa đặt khi được hỏi:
 <pre><code>powershell -ExecutionPolicy Bypass -File build.ps1 -Install</code></pre></li>
-<li>App tự mở trên điện thoại. Nếu máy đang dùng BThemes, mở BThemes, chọn <b>Gốc</b> và bấm <b>Áp dụng</b> trước, vì hai app không dùng cùng lúc được.</li>
+<li>App tự mở trên điện thoại. Nếu máy đang dùng BThemes, mở BThemes, chọn <b>Gốc BlackBerry</b> và bấm <b>Về gốc</b> trước, vì hai app không dùng cùng lúc được.</li>
 <li>Bấm <b>Dùng bộ icon này</b>, chờ app báo xong, rồi về màn hình chính xem icon Phone.</li>
 <li>Bấm <b>Trả về icon gốc</b> và xem icon cũ đã trở lại chưa. Hãy thử nút này trước khi làm cả bộ.</li>
 </ol>
