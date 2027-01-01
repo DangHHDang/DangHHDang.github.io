@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BAssistiveTouch for BlackBerry 10</title>
+<meta name="description" content="A floating iPhone-style AssistiveTouch button and an edge light for incoming calls, for rooted BlackBerry 10 phones.">
+<link rel="canonical" href="https://danghhdang.github.io/b-assistive/en.html">
+<link rel="alternate" hreflang="vi" href="https://danghhdang.github.io/b-assistive/">
+<link rel="alternate" hreflang="en" href="https://danghhdang.github.io/b-assistive/en.html">
+<link rel="alternate" hreflang="x-default" href="https://danghhdang.github.io/b-assistive/en.html">
+<!-- The look is shared by every app page (app-page.css); here only the accent and the pictures. -->
+<link rel="stylesheet" href="https://danghhdang.github.io/app-page.css">
+<style>
+.hero { background: #12151b;
+        background: -webkit-radial-gradient(50% 0%, circle, rgba(85, 183, 255, 0.24), rgba(18, 21, 27, 0) 65%), #12151b;
+        background: radial-gradient(circle at 50% 0%, rgba(85, 183, 255, 0.24), rgba(18, 21, 27, 0) 65%), #12151b; }
+.btn { background: #55b7ff; color: #04182b; }
+a, .steps li:before { color: #55b7ff; }
+.feat li:before { background: #55b7ff; }
+/* the languages: flag and letters, the current one lit */
+.lang { float: right; border: 1px solid #262a33; border-radius: 18px; background: #13161c; font-size: 12px; font-weight: bold; overflow: hidden; }
+.lang a, .lang span { float: left; padding: 7px 9px; color: #c9ced6; line-height: 18px; text-decoration: none; }
+.lang span { background: #55b7ff; color: #04182b; }
+.lang img { width: 24px; height: 16px; margin-right: 5px; border: 0; vertical-align: -3px; }
+.tiles { margin: 8px -1% 0; overflow: hidden; }
+.tile { float: left; width: 48%; margin: 0 1% 8px; text-align: center; color: #98a0ac; font-size: 12px; }
+.tile img { display: block; width: 100%; margin-bottom: 4px; border-radius: 10px; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="bar">
+    <a class="fam" href="https://danghhdang.github.io/"><span class="dots"><i class="d1"></i><i class="d2"></i><i class="d3"></i></span>Encore</a>
+    <div class="lang"><a href="./" hreflang="vi" lang="vi" title="Tiếng Việt"><img src="img/co_vi.png" alt="Tiếng Việt">VI</a><span><img src="img/co_en.png" alt="">EN</span></div>
+  </div>
+
+  <div class="hero">
+    <img class="appicon" src="icon.png" alt="">
+    <h1>BAssistiveTouch</h1>
+    <p class="lead">A floating button on every screen, like on an iPhone</p>
+    <div class="pills"><span class="pill">Version 1.2.0</span><span class="pill">0.3 MB</span><span class="pill">English, Tiếng Việt</span></div>
+    <a class="btn" href="BAssistiveTouch-1.2.0.bar">Download (.bar)</a>
+    <p class="req">Needs a phone rooted with AutoRoot &middot; only tested on the BlackBerry Classic (Q20), BB10 10.3.3</p>
+  </div>
+
+  <h2>WHAT IT DOES</h2>
+  <ul class="feat">
+    <li><b>A button that is always there</b>On the home screen, in every app and on the lock screen. Drag it anywhere; let go and it settles at the nearest side.</li>
+    <li><b>Quick menu</b>Tap the button to go to the home screen, open the Hub or open quick settings.</li>
+    <li><b>Device</b>Lock the phone, change the volume, mute, take a screenshot, restart.</li>
+    <li><b>Custom and Gestures</b>Open Phone, Messages, Camera, Settings or Browser, switch on the flashlight, or let the button swipe up, down, left or right for you.</li>
+    <li><b>Edge light on calls</b>A rainbow light runs round the screen while the phone rings. It has its own switch and a preview.</li>
+  </ul>
+  <div class="tiles">
+    <div class="tile"><img src="img/en_app.png" alt="The BAssistiveTouch app">The app</div>
+    <div class="tile"><img src="img/en_menu.png" alt="Main menu of the floating button">Main menu</div>
+    <div class="tile"><img src="img/en_device.png" alt="Device page of the menu">Device page</div>
+    <div class="tile"><img src="img/en_edge.png" alt="Rainbow light round the edge of the screen">Edge light on calls</div>
+  </div>
+
+  <h2 id="install">INSTALL</h2>
+  <ol class="steps">
+    <li>The phone must be <b>rooted with AutoRoot</b>: only root can draw a button on top of every screen.</li>
+    <li>Download <b>BAssistiveTouch-1.2.0.bar</b> with the button above.</li>
+    <li>Install the file in one of two ways:<br>
+      <b>On the phone</b>: open the <a href="https://bberrylife.github.io/Pages/Bar-Installer.html">Bar Installer</a> app, choose the file and tap <b>Install</b>.<br>
+      <b>From a computer</b>: turn on <b>Development Mode</b> (Settings &rarr; Security and Privacy &rarr; Development Mode) and use a .bar installer over USB.</li>
+    <li>Open <b>BAssistiveTouch</b>. The first time, the button switches itself on after a few seconds. You do not need to keep the app open.</li>
+  </ol>
+  <div class="note"><b>After a restart:</b> the button comes back by itself in about 3 to 4 minutes, without opening the app. The app window is different: it is not signed by BlackBerry, and the phone turns Development Mode off at every restart. If the app will not open when you want to change a setting, turn Development Mode on again.</div>
+
+  <h2>QUESTIONS</h2>
+  <div class="box">
+    <p><b>Does it work on the Q10, Z10, Z30 or Passport?</b><br>Nobody has tried it on one yet. On sharper screens such as the Passport's, the button and the menu may look small. If you try it, please tell me how it went.</p>
+    <p><b>Does the button get in the way of typing or answering calls?</b><br>Typing works as usual. The button only takes touches where it sits, so drag it aside if it covers something. The edge light takes no touches at all.</p>
+    <p><b>Don't like the edge light?</b><br>Turn off <b>Edge light on calls</b> in the app. The button keeps working.</p>
+    <p><b>How do I remove it?</b><br>Delete the app as usual. The button goes away by itself after about 3 minutes.</p>
+  </div>
+
+  <h2>BY THE SAME AUTHOR</h2>
+  <!-- Filled from the shared list at danghhdang.github.io/apps.js; the link stays when scripts are off. -->
+  <div id="encore-family" data-current="b-assistive">
+    <p><a href="https://danghhdang.github.io/">See the Encore family of apps</a></p>
+  </div>
+
+  <p class="foot">Unofficial app, not connected with BlackBerry or Apple.<br>By: DangDHH &middot; Telegram <a href="https://t.me/dangdhh">@dangdhh</a></p>
+</div>
+<script src="https://danghhdang.github.io/apps.js"></script>
+</body>
+</html>
