@@ -71,6 +71,15 @@
             icon: ROOT + 'icons/mybb.png',
             color: '#ee7a68',
             newUntil: '2027-01-29'
+        },
+        {
+            id: 'b-assistive',
+            name: 'BAssistiveTouch',
+            desc: 'Nút Trợ năng nổi trên mọi màn hình như iPhone, viền sáng chạy khi có cuộc gọi. Cần máy đã root.',
+            url: ROOT + 'b-assistive/',
+            icon: ROOT + 'icons/b-assistive.png',
+            color: '#55b7ff',
+            newUntil: '2027-02-01'
         }
     ];
 

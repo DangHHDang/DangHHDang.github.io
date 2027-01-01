@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BAssistiveTouch cho BlackBerry 10</title>
+<meta name="description" content="Nút Trợ năng nổi kiểu iPhone và viền sáng khi có cuộc gọi cho BlackBerry 10 đã root.">
+<!-- The look is shared by every app page (app-page.css); here only the accent and the pictures. -->
+<link rel="stylesheet" href="https://danghhdang.github.io/app-page.css">
+<style>
+.hero { background: #12151b;
+        background: -webkit-radial-gradient(50% 0%, circle, rgba(85, 183, 255, 0.24), rgba(18, 21, 27, 0) 65%), #12151b;
+        background: radial-gradient(circle at 50% 0%, rgba(85, 183, 255, 0.24), rgba(18, 21, 27, 0) 65%), #12151b; }
+.btn { background: #55b7ff; color: #04182b; }
+a, .steps li:before { color: #55b7ff; }
+.feat li:before { background: #55b7ff; }
+.tiles { margin: 8px -1% 0; overflow: hidden; }
+.tile { float: left; width: 48%; margin: 0 1% 8px; text-align: center; color: #98a0ac; font-size: 12px; }
+.tile img { display: block; width: 100%; margin-bottom: 4px; border-radius: 10px; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="bar">
+    <a class="fam" href="https://danghhdang.github.io/"><span class="dots"><i class="d1"></i><i class="d2"></i><i class="d3"></i></span>Họ Encore</a>
+  </div>
+
+  <div class="hero">
+    <img class="appicon" src="icon.png" alt="">
+    <h1>BAssistiveTouch</h1>
+    <p class="lead">Nút Trợ năng nổi trên mọi màn hình, giống iPhone</p>
+    <div class="pills"><span class="pill">Phiên bản 1.2.0</span><span class="pill">0,3 MB</span><span class="pill">Tiếng Việt, English</span></div>
+    <a class="btn" href="BAssistiveTouch-1.2.0.bar">Tải về (.bar)</a>
+    <p class="req">Máy đã root bằng AutoRoot &middot; mới chỉ thử trên BlackBerry Classic (Q20), BB10 10.3.3</p>
+  </div>
+
+  <h2>LÀM ĐƯỢC GÌ</h2>
+  <ul class="feat">
+    <li><b>Nút nổi ở mọi nơi</b>Hiện trên màn hình chính, trong app và cả màn hình khóa. Kéo đi đâu cũng được, thả ra nút tự dạt vào mép.</li>
+    <li><b>Menu nhanh</b>Chạm vào nút để về màn hình chính, mở Hub hoặc bảng cài đặt nhanh.</li>
+    <li><b>Thiết bị</b>Khóa máy, tăng giảm âm lượng, tắt tiếng, chụp màn hình, khởi động lại.</li>
+    <li><b>Tùy chỉnh và Cử chỉ</b>Mở Điện thoại, Tin nhắn, Máy ảnh, Cài đặt, Trình duyệt, bật đèn pin; vuốt lên, xuống, trái, phải thay ngón tay.</li>
+    <li><b>Viền sáng khi có cuộc gọi</b>Vệt cầu vồng chạy quanh màn hình lúc đổ chuông. Có công tắc riêng và nút xem thử.</li>
+  </ul>
+  <div class="tiles">
+    <div class="tile"><img src="img/app.png" alt="Cửa sổ app BAssistiveTouch">Cửa sổ app</div>
+    <div class="tile"><img src="img/menu.png" alt="Menu chính của nút Trợ năng">Menu chính</div>
+    <div class="tile"><img src="img/thiet_bi.png" alt="Trang Thiết bị trong menu">Trang Thiết bị</div>
+    <div class="tile"><img src="img/vien.png" alt="Viền sáng cầu vồng quanh màn hình">Viền sáng khi có cuộc gọi</div>
+  </div>
+
+  <h2 id="cai">CÀI ĐẶT</h2>
+  <ol class="steps">
+    <li>Máy cần được <b>root bằng AutoRoot</b>, vì chỉ quyền root mới vẽ được nút đè lên mọi màn hình.</li>
+    <li>Tải file <b>BAssistiveTouch-1.2.0.bar</b> bằng nút ở trên.</li>
+    <li>Cài file đó bằng một trong hai cách:<br>
+      <b>Ngay trên điện thoại</b>: dùng app <a href="https://bberrylife.github.io/Pages/Bar-Installer.html">Bar Installer</a>, chọn file rồi bấm <b>Install</b>.<br>
+      <b>Từ máy tính</b>: bật <b>Development Mode</b> (Settings &rarr; Security and Privacy &rarr; Development Mode), rồi cài bằng một công cụ cài file .bar qua cáp USB.</li>
+    <li>Mở <b>BAssistiveTouch</b>. Lần đầu mở, nút tự bật sau vài giây. Không cần giữ app mở.</li>
+  </ol>
+  <div class="note"><b>Sau khi khởi động lại máy:</b> nút tự hiện lại sau khoảng 3 đến 4 phút, không cần mở app. Riêng cửa sổ app không có chữ ký của BlackBerry, còn máy thì tự tắt Development Mode mỗi lần khởi động. Muốn mở lại app để đổi cài đặt mà máy không cho, hãy bật lại Development Mode.</div>
+
+  <h2>HỎI ĐÁP</h2>
+  <div class="box">
+    <p><b>Q10, Z10, Z30 và Passport dùng được không?</b><br>Chưa ai thử trên máy thật. Trên màn hình nét hơn như Passport, nút và menu có thể hiện nhỏ. Bạn thử được thì nhắn tôi kết quả.</p>
+    <p><b>Nút có cản tay khi gõ phím hay nghe máy không?</b><br>Bàn phím vẫn gõ bình thường. Nút chỉ nhận chạm ở đúng chỗ của nó, vướng thì kéo sang chỗ khác. Viền sáng không nhận chạm.</p>
+    <p><b>Không thích viền sáng?</b><br>Tắt công tắc <b>Viền sáng khi có cuộc gọi</b> trong app, nút vẫn dùng như thường.</p>
+    <p><b>Muốn gỡ?</b><br>Xóa app như bình thường. Nút tự mất sau khoảng 3 phút.</p>
+  </div>
+
+  <h2>CÙNG TÁC GIẢ</h2>
+  <!-- Filled from the shared list at danghhdang.github.io/apps.js; the link stays when scripts are off. -->
+  <div id="encore-family" data-current="b-assistive">
+    <p><a href="https://danghhdang.github.io/">Xem các app cùng họ Encore</a></p>
+  </div>
+
+  <p class="foot">App không chính thức, không liên quan đến BlackBerry hay Apple.<br>Tác giả: DangDHH &middot; Telegram <a href="https://t.me/dangdhh">@dangdhh</a></p>
+</div>
+<script src="https://danghhdang.github.io/apps.js"></script>
+</body>
+</html>
