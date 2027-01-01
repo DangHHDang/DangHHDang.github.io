@@ -74,7 +74,7 @@
         },
         {
             id: 'b-assistive',
-            name: 'BAssistiveTouch',
+            name: 'BHalo',
             desc: 'Nút Trợ năng nổi trên mọi màn hình như iPhone, viền sáng chạy khi có cuộc gọi. Cần máy đã root.',
             url: ROOT + 'b-assistive/',
             icon: ROOT + 'icons/b-assistive.png',
