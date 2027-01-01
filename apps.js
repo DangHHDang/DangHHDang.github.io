@@ -10,6 +10,8 @@
  *
  * data-current hides the page's own app; leave it empty to list every app. The link inside stays as it is
  * when scripts are off or this file cannot load. To add an app, add one entry below: every page picks it up.
+ * A page whose <html lang> is not Vietnamese gets the English texts (descEn) and, where an app has an English page,
+ * the link to it (urlEn).
  * newUntil (YYYY-MM-DD) shows a "Mới" badge until that day. color is the app's own accent; data-style="large"
  * (the family page) draws bigger cards in it. On an app's page the cards end with a link back to
  * the family page, so every app page leads home without editing it.
@@ -23,6 +25,7 @@
             id: 'encore-music',
             name: 'Encore Music',
             desc: 'Trình phát nhạc cho BlackBerry 10. Bộ chỉnh âm 10 dải, lời bài hát, playlist.',
+            descEn: 'Music player for BlackBerry 10. 10-band equalizer, lyrics, playlists.',
             url: ROOT + 'encore-music/',
             icon: ROOT + 'icons/encore-music.png',
             color: '#2bd9a0'
@@ -31,6 +34,7 @@
             id: 'encore-flash',
             name: 'Encore Flash',
             desc: 'Nháy đèn flash khi có cuộc gọi và tin nhắn, kể cả khi màn hình tắt.',
+            descEn: 'Blinks the camera flash on calls and messages, even with the screen off.',
             url: ROOT + 'encore-flash/',
             icon: ROOT + 'icons/encore-flash.png',
             color: '#ffc21a',
@@ -40,6 +44,7 @@
             id: 'lich-viet',
             name: 'Lịch Việt',
             desc: 'Lịch âm dương Việt Nam. Ngày lễ có hình theo dịp, giỗ và rằm lặp theo âm lịch, nhắc qua Hub.',
+            descEn: 'Vietnamese lunar and solar calendar. Holiday pictures, memorial days and full moons repeated by the lunar calendar, reminders in the Hub.',
             url: ROOT + 'lich-viet/',
             icon: ROOT + 'icons/lich-viet.png',
             color: '#e5483b',
@@ -49,7 +54,9 @@
             id: 'b-clock',
             name: 'BClock',
             desc: 'Đổi font, màu và mặt cho app Đồng hồ của BB10; tự tạo mặt từ một ảnh. Cần máy đã root.',
+            descEn: 'Fonts, colours and faces for the BB10 Clock app; make your own face from a picture. Needs a rooted phone.',
             url: ROOT + 'b-clock/',
+            urlEn: ROOT + 'b-clock/en.html',
             icon: ROOT + 'icons/b-clock.png',
             color: '#7fd86a',
             newUntil: '2027-01-14'
@@ -58,7 +65,9 @@
             id: 'bthemes',
             name: 'BThemes',
             desc: 'Mười sáu theme cho icon màn hình chính và bên trong Phone, Hub, SMS, Danh bạ, Cài đặt. Cần máy đã root.',
+            descEn: 'Sixteen themes for the home screen icons and inside Phone, Hub, SMS, Contacts and Settings. Needs a rooted phone.',
             url: ROOT + 'bthemes/',
+            urlEn: ROOT + 'bthemes/en.html',
             icon: ROOT + 'icons/bthemes.png',
             color: '#e6b95c',
             newUntil: '2027-01-20'
@@ -67,6 +76,7 @@
             id: 'mybb',
             name: 'myBB',
             desc: 'Đèn bàn phím nháy khi có cuộc gọi và tin nhắn SMS. Cần máy đã root.',
+            descEn: 'Blinks the keyboard light on calls and SMS messages. Needs a rooted phone.',
             url: ROOT + 'mybb/',
             icon: ROOT + 'icons/mybb.png',
             color: '#ee7a68',
@@ -76,7 +86,9 @@
             id: 'b-assistive',
             name: 'BHalo',
             desc: 'Nút Trợ năng nổi trên mọi màn hình như iPhone, viền sáng chạy khi có cuộc gọi. Cần máy đã root.',
+            descEn: 'A floating button on every screen like on an iPhone, and a light round the screen on calls. Needs a rooted phone.',
             url: ROOT + 'b-assistive/',
+            urlEn: ROOT + 'b-assistive/en.html',
             icon: ROOT + 'icons/b-assistive.png',
             color: '#55b7ff',
             newUntil: '2027-02-01'
@@ -105,6 +117,10 @@
         return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
     }
 
+    var lang = document.documentElement.getAttribute('lang') || 'vi';
+    var english = lang.slice(0, 2).toLowerCase() !== 'vi';
+    function t(vi, en) { return english && en ? en : vi; }
+
     function isNew(app) {
         if (!app.newUntil) return false;
         var p = app.newUntil.split('-');
@@ -113,12 +129,12 @@
 
     function card(app, large) {
         var color = app.color || '#ffc21a';
-        return '<a class="ef-app' + (large ? ' ef-large' : '') + '" href="' + esc(app.url) + '"' +
+        return '<a class="ef-app' + (large ? ' ef-large' : '') + '" href="' + esc(t(app.url, app.urlEn)) + '"' +
             (large ? ' style="border-top-color:' + esc(color) + '"' : '') + '>' +
             '<img src="' + esc(app.icon) + '" alt="">' +
-            '<b>' + esc(app.name) + '</b>' + (isNew(app) ? '<span class="ef-new">Mới</span>' : '') +
-            '<span class="ef-desc">' + esc(app.desc) + '</span>' +
-            (large ? '<span class="ef-go" style="color:' + esc(color) + '">Xem chi tiết và tải về &rsaquo;</span>' : '') +
+            '<b>' + esc(app.name) + '</b>' + (isNew(app) ? '<span class="ef-new">' + t('Mới', 'New') + '</span>' : '') +
+            '<span class="ef-desc">' + esc(t(app.desc, app.descEn)) + '</span>' +
+            (large ? '<span class="ef-go" style="color:' + esc(color) + '">' + t('Xem chi tiết và tải về', 'Details and download') + ' &rsaquo;</span>' : '') +
             '</a>';
     }
 
@@ -142,7 +158,7 @@
             if (APPS[i].id !== current) html += card(APPS[i], large);
         }
         if (!html) return; // nothing else to show: keep the page's own fallback
-        if (current) html += '<p class="ef-all"><a href="' + ROOT + '">Xem tất cả app cùng họ Encore &rsaquo;</a></p>';
+        if (current) html += '<p class="ef-all"><a href="' + ROOT + '">' + t('Xem tất cả app cùng họ Encore', 'See all Encore apps') + ' &rsaquo;</a></p>';
         addStyle();
         box.innerHTML = html;
     }
